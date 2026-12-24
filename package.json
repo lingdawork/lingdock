@@ -1,7 +1,7 @@
 {
-  "name": "dsh-desktop",
-  "version": "0.12.1",
-  "description": "A cross-platform desktop client for the DeepSeek Harness runtime.",
+  "name": "lingdock",
+  "version": "0.13.0",
+  "description": "LingDock (灵坞) — a cross-platform desktop host for the DeepSeek Harness runtime, formerly DSH Desktop.",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -9,18 +9,21 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-desktop.git"
+    "url": "git+https://github.com/lingdawork/lingdock.git"
   },
   "bugs": {
-    "url": "https://github.com/lingda-aient/dsh-desktop/issues"
+    "url": "https://github.com/lingdawork/lingdock/issues"
   },
-  "homepage": "https://github.com/lingda-ai/dsh-desktop#readme",
+  "homepage": "https://github.com/lingdawork/lingdock#readme",
   "keywords": [
     "deepseek",
     "harness",
     "electron",
     "desktop",
-    "agent"
+    "agent",
+    "lingdock",
+    "lingwu",
+    "dsh-desktop"
   ],
   "scripts": {
     "postinstall": "patch-package && node scripts/release/install-brand-assets.mjs && install-electron --no",
@@ -325,7 +328,7 @@
   },
   "build": {
     "appId": "ai.lingda.dsh.desktop",
-    "productName": "Lingda DSH Desktop",
+    "productName": "LingDock",
     "asar": true,
     "asarUnpack": [
       "**/*.{node,dylib,dll,so,exe}",
@@ -500,8 +503,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "lingda-ai",
-        "repo": "dsh-desktop"
+        "owner": "lingdawork",
+        "repo": "lingdock"
       }
     ],
     "detectUpdateChannel": false,
@@ -595,15 +598,15 @@
     "afterSign": "scripts/release/notarize-macos.mjs",
     "extraMetadata": {
       "dshDesktopIdentity": {
-        "productName": "Lingda DSH Desktop",
+        "productName": "灵坞 LingDock",
         "userDataDirectory": "lingda-dsh-desktop",
         "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
       },
-      "productName": "Lingda DSH Desktop"
+      "productName": "LingDock"
     }
   },
   "dshDesktopIdentity": {
-    "productName": "Lingda DSH Desktop",
+    "productName": "灵坞 LingDock",
     "userDataDirectory": "lingda-dsh-desktop",
     "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
   }

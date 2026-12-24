@@ -305,7 +305,7 @@ jobs:
       - name: Verify signed and notarized ${{ matrix.label }} app
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'signed' || inputs.mode == 'prerelease'))
         run: |
-          app_path="dist/${{ matrix.app-directory }}/DSH Desktop.app"
+          app_path="dist/${{ matrix.app-directory }}/LingDock.app"
           codesign --verify --deep --strict --verbose=2 "$app_path"
           spctl --assess --type execute --verbose=4 "$app_path"
           for attempt in 1 2 3 4 5 6; do
@@ -326,7 +326,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'signed' || inputs.mode == 'prerelease'))
         run: |
           set -euo pipefail
-          resources="dist/${{ matrix.app-directory }}/DSH Desktop.app/Contents/Resources"
+          resources="dist/${{ matrix.app-directory }}/LingDock.app/Contents/Resources"
           sidecar="dist/dsh-desktop-mac-${{ matrix.arch }}.runtime.json"
           node scripts/release/final-runtime-manifest.cjs create "$resources" "$sidecar" darwin ${{ matrix.arch }}
           node scripts/release/final-runtime-manifest.cjs verify "$resources" "$sidecar" darwin ${{ matrix.arch }}
@@ -474,7 +474,7 @@ jobs:
         if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.checks == 'extended')
         shell: pwsh
         env:
-          SMOKE_EXE: ${{ (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'signed' || inputs.mode == 'prerelease'))) && 'dist\win-unpacked\DSH Desktop.exe' || 'dist-dev\win-unpacked\DSH Desktop Dev.exe' }}
+          SMOKE_EXE: ${{ (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'signed' || inputs.mode == 'prerelease'))) && 'dist\win-unpacked\LingDock.exe' || 'dist-dev\win-unpacked\LingDock Dev.exe' }}
         run: |
           # Run outside the checkout: otherwise Node can silently resolve a
           # missing packaged dependency from the repository's node_modules.
@@ -694,7 +694,7 @@ jobs:
               --tsmode RFC3161 \
               --tsretries 3 \
               --tsretrywait 10 \
-              --name 'DSH Desktop' \
+              --name 'LingDock' \
               --verbose \
               "$installer"; then
               break
@@ -967,7 +967,7 @@ jobs:
             gh release create "$RELEASE_TAG" release-assets/* \
               --verify-tag \
               --notes-file "$notes" \
-              --title "DSH Desktop $RELEASE_TAG" \
+              --title "LingDock $RELEASE_TAG" \
               --repo "$GITHUB_REPOSITORY"
           fi
       - name: Mirror release assets to ModelScope
@@ -1143,7 +1143,7 @@ jobs:
               --prerelease \
               --target "$GITHUB_SHA" \
               --generate-notes \
-              --title "DSH Desktop $RELEASE_TAG（预发布）" \
+              --title "LingDock $RELEASE_TAG（预发布）" \
               --repo "$GITHUB_REPOSITORY"
           fi
       - name: Mirror pre-release assets to ModelScope

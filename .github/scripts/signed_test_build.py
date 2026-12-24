@@ -171,7 +171,7 @@ TEST_SUGGESTIONS = """\
 """
 
 
-def build_notification(version: str, installers: list[tuple[str, Path]], repo_id: str, prefix: str, run_url: str, changes: str = "", product: str = "DSH Desktop") -> str:
+def build_notification(version: str, installers: list[tuple[str, Path]], repo_id: str, prefix: str, run_url: str, changes: str = "", product: str = "LingDock") -> str:
     product = product_name(product)
     links = "\n".join(f"- [{label}]({download_url(repo_id, prefix, file.name)})" for label, file in installers)
     if len(changes) > 9000:
@@ -195,7 +195,7 @@ def main() -> None:
     parser.add_argument("--version", required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--artifact-prefix", type=artifact_prefix, default="dsh-desktop")
-    parser.add_argument("--product-name", type=product_name, default="DSH Desktop")
+    parser.add_argument("--product-name", type=product_name, default="LingDock")
     args = parser.parse_args()
     prefix = test_prefix(args.version, args.run_id)
     repo_id = os.environ["MODELSCOPE_REPO_ID"]

@@ -13,7 +13,7 @@ The runtime pins `@deepseek-ai/dsh@0.2.3-alpha.3`. In `upstream-baseline.json`, 
 ## Local setup
 
 ```bash
-git clone https://github.com/lingda-aient/dsh-desktop.git
+git clone https://github.com/lingdawork/lingdock.git
 cd dsh-desktop
 npm ci
 npm run dev
