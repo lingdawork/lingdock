@@ -102,6 +102,6 @@ const messages: Record<DesktopLocale, Record<DesktopDailyMessageKey, string>> = 
 }
 
 /** Daily native-shell feedback; does not require the client locale service. */
-export function desktopDailyText(locale: DesktopLocale, key: DesktopDailyMessageKey): string {
-  return messages[locale][key]
+export function desktopDailyText(locale: DesktopLocale, key: DesktopDailyMessageKey, appName = 'LingDock'): string {
+  return messages[locale][key].replaceAll('DSH Desktop', appName)
 }

@@ -109,8 +109,8 @@ export function buildJsignArgs({
   pinFile,
   targetFile,
   tsaUrl = 'http://timestamp.digicert.com',
-  name = 'Lingda DSH Desktop',
-  url = 'https://github.com/lingda-ai/dsh-desktop'
+  name = 'LingDock',
+  url = 'https://github.com/lingdawork/lingdock'
 }) {
   if (typeof name !== 'string' || name.trim() !== name || !/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,79}$/u.test(name)) {
     throw new Error('Invalid signing product name')

@@ -1,7 +1,7 @@
 {
-  "name": "lingwu",
+  "name": "lingdock",
   "version": "1.0.0",
-  "description": "灵坞（Lingda Dock）—— 基于 DeepSeek Harness 的跨平台桌面 Agent 客户端。",
+  "description": "LingDock (灵坞) — 基于 DeepSeek Harness 的跨平台桌面 Agent 客户端。",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -9,18 +9,21 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-desktop.git"
+    "url": "git+https://github.com/lingdawork/lingdock.git"
   },
   "bugs": {
-    "url": "https://github.com/lingda-ai/dsh-desktop/issues"
+    "url": "https://github.com/lingdawork/lingdock/issues"
   },
-  "homepage": "https://github.com/lingda-ai/dsh-desktop#readme",
+  "homepage": "https://github.com/lingdawork/lingdock#readme",
   "keywords": [
     "deepseek",
     "harness",
     "electron",
     "desktop",
-    "agent"
+    "agent",
+    "lingdock",
+    "lingwu",
+    "dsh-desktop"
   ],
   "scripts": {
     "postinstall": "patch-package && node scripts/release/install-brand-assets.mjs && install-electron --no",
@@ -324,8 +327,8 @@
     "koffi": "3.1.5"
   },
   "build": {
-    "appId": "ai.lingda.lingwu.desktop",
-    "productName": "Lingda Dock",
+    "appId": "ai.lingda.lingdock.desktop",
+    "productName": "LingDock",
     "asar": true,
     "asarUnpack": [
       "**/*.{node,dylib,dll,so,exe}",
@@ -500,8 +503,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "lingda-ai",
-        "repo": "dsh-desktop"
+        "owner": "lingdawork",
+        "repo": "lingdock"
       }
     ],
     "detectUpdateChannel": false,
@@ -595,16 +598,16 @@
     "afterSign": "scripts/release/notarize-macos.mjs",
     "extraMetadata": {
       "dshDesktopIdentity": {
-        "productName": "Lingda Dock",
-        "userDataDirectory": "lingwu",
-        "developmentUserDataDirectory": "lingwu-dev"
+        "productName": "灵坞 LingDock",
+        "userDataDirectory": "lingda-dsh-desktop",
+        "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
       },
-      "productName": "Lingda Dock"
+      "productName": "LingDock"
     }
   },
   "dshDesktopIdentity": {
-    "productName": "Lingda Dock",
-    "userDataDirectory": "lingwu",
-    "developmentUserDataDirectory": "lingwu-dev"
+    "productName": "灵坞 LingDock",
+    "userDataDirectory": "lingda-dsh-desktop",
+    "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
   }
 }

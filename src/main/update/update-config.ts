@@ -5,9 +5,9 @@ export interface DesktopUpdateConfig {
 }
 
 export const DEFAULT_UPDATE_CONFIG: Readonly<DesktopUpdateConfig> = Object.freeze({
-  updatesBaseUrl: 'https://github.com/lingda-ai/dsh-desktop/releases/latest/download/',
+  updatesBaseUrl: 'https://github.com/lingdawork/lingdock/releases/latest/download/',
   strategy: 'policy',
-  policyUrl: 'https://github.com/lingda-ai/dsh-desktop/releases/latest/download/update-policy.json'
+  policyUrl: 'https://github.com/lingdawork/lingdock/releases/latest/download/update-policy.json'
 })
 
 function httpsUrl(value: unknown, field: string): URL {

@@ -62,7 +62,7 @@ SOFTWARE.
 
 ## 商标与品牌
 
-「DeepSeek」「DeepSeek Harness」及其标识归其权利人所有，本产品只在描述兼容对象时使用，不代表上游对本产品的授权、背书或支持。「灵搭」「Lingda」「Lingda DSH Desktop」为本产品品牌。上述许可只授权代码，不授权商标。
+「DeepSeek」「DeepSeek Harness」及其标识归其权利人所有，本产品只在描述兼容对象时使用，不代表上游对本产品的授权、背书或支持。「灵搭」「Lingda」「灵坞」「LingDock」「LingDa DSH Desktop」为本产品品牌。上述许可只授权代码，不授权商标。
 
 ## 自研部分
 

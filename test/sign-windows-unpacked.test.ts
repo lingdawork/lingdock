@@ -78,9 +78,9 @@ describe('sign-windows-unpacked', () => {
       '--tsretrywait',
       '10',
       '--name',
-      'Lingda DSH Desktop',
+      'LingDock',
       '--url',
-      'https://github.com/lingda-ai/dsh-desktop',
+      'https://github.com/lingdawork/lingdock',
       'C:\\test\\app.exe'
     ])
   })

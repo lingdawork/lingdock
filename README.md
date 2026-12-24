@@ -1,12 +1,17 @@
-# 灵坞 Lingda Dock
+# 灵坞 LingDock
 
 跨平台桌面 Agent 客户端：基于 DeepSeek Harness 运行时，装完即用。
 
-> 灵坞是灵搭（Lingda）基于 DeepSeek Harness 构建的独立桌面应用，与深度求索不存在隶属、合作、授权或背书关系。"DeepSeek Harness" 为深度求索公司注册商标，此处仅用于说明技术来源与兼容性。
+> 灵坞 LingDock（原名 DSH Desktop / `dsh-desktop`）是第三方开源桌面宿主，与 DeepSeek / 深度求索不存在隶属、合作、授权或背书关系；DeepSeek Harness 及相关标识归其权利人所有。
+
+- 中文名：**灵坞**
+- 英文名：**LingDock**
+- 仓库：[lingdawork/lingdock](https://github.com/lingdawork/lingdock)
+- 兼容旧名：`DSH Desktop`、`dsh-desktop`（搜索、脚本与旧文档仍可识别）
 
 ## 是什么
 
-灵坞是 DeepSeek Harness 的桌面宿主。Harness 提供完整的智能体运行时（模型、工具、会话、沙箱、调度、插件），灵坞负责把它做成一个可直接安装、可直接使用的桌面应用：启动时自动拉起本地 Harness 实例，管理端口与进程生命周期，打开即进入完整界面。
+灵坞 LingDock 是 DeepSeek Harness 的桌面宿主。Harness 提供完整的智能体运行时（模型、工具、会话、沙箱、调度、插件），灵坞 LingDock 负责把它做成一个可直接安装、可直接使用的桌面应用：启动时自动拉起本地 Harness 实例，管理端口与进程生命周期，打开即进入完整界面。
 
 - 不需要单独安装 Node 或命令行工具。
 - 数据独立于安装目录存放，升级不会丢失配置与会话。
@@ -41,7 +46,7 @@
 
 ## 灵搭插件矩阵
 
-DSH Desktop 本身只负责宿主，真正的能力来自插件。灵搭（lingda-ai）在 DeepSeek Harness 生态里开源了一组面向「成本、恢复、观测」的插件，均已收录在 DSH 插件目录中，可按包名在插件中心安装或直接导入本地包。
+灵坞 LingDock 本身只负责宿主，真正的能力来自插件。灵搭（lingdawork）在 DeepSeek Harness 生态里开源了一组面向「成本、恢复、观测」的插件，均已收录在 DSH 插件目录中，可按包名在插件中心安装或直接导入本地包。
 
 | 插件 | 包名 | 作用 |
 |---|---|---|
@@ -65,7 +70,7 @@ dsh-plugin-skyport-kit
 
 装完元包后，界面多出五个面板，分布在四个位置，不需要额外开窗口。
 
-![插件面板在界面里的位置](https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/plugin-panel-map.png)
+![插件面板在界面里的位置](https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/plugin-panel-map.png)
 
 > 上图是桌面端的布局示意，用来看清每个面板落在哪。web profile 下五个面板都在右栏，可以并存多个 tab。
 
@@ -77,7 +82,7 @@ dsh-plugin-skyport-kit
 | 任务详情 | 黑匣子 | 一条时间轴，标出最耗时的步骤；可切换到两个会话做对比 |
 | 设置 | 机库 | 快照列表，每条带时间与改动摘要，点一下即可回滚 |
 
-没有装任何插件时，DSH Desktop 就是一个干净的桌面宿主；装了插件才长出这些区域，卸载后界面回到原样。
+没有装任何插件时，灵坞 LingDock 就是一个干净的桌面宿主；装了插件才长出这些区域，卸载后界面回到原样。
 
 ### 真的装上跑一遍
 
@@ -85,19 +90,19 @@ dsh-plugin-skyport-kit
 
 右栏展开后的五个入口：
 
-![右栏里的五个面板入口](https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-rail.png)
+![右栏里的五个面板入口](https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/panel-rail.png)
 
 <table>
 <tr>
-<td width="50%"><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-ledger.png" width="360"><br><sub>账本：2 次调用 ¥0.0124，缓存命中 11,776 tok 占输入 50%，省下 ¥0.0115</sub></td>
-<td width="50%"><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-skyport.png" width="360"><br><sub>空港：今日 5 个会话、¥0.0124、预算用掉 0.2%，三个站点全 online</sub></td>
+<td width="50%"><img src="https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/panel-ledger.png" width="360"><br><sub>账本：2 次调用 ¥0.0124，缓存命中 11,776 tok 占输入 50%，省下 ¥0.0115</sub></td>
+<td width="50%"><img src="https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/panel-skyport.png" width="360"><br><sub>空港：今日 5 个会话、¥0.0124、预算用掉 0.2%，三个站点全 online</sub></td>
 </tr>
 <tr>
-<td><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-fuel.png" width="360"><br><sub>航油：本周期已用 ¥0.0488 / ¥20.00，到线策略是降级到 v4-flash</sub></td>
-<td><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-blackbox.png" width="360"><br><sub>黑匣子：2 步的逐步成本，最贵一步 ¥0.0119，只记结构不记内容</sub></td>
+<td><img src="https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/panel-fuel.png" width="360"><br><sub>航油：本周期已用 ¥0.0488 / ¥20.00，到线策略是降级到 v4-flash</sub></td>
+<td><img src="https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/panel-blackbox.png" width="360"><br><sub>黑匣子：2 步的逐步成本，最贵一步 ¥0.0119，只记结构不记内容</sub></td>
 </tr>
 <tr>
-<td><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，状态 intact，附一条可直接复制的回滚命令</sub></td>
+<td><img src="https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，状态 intact，附一条可直接复制的回滚命令</sub></td>
 <td><b>安装、验证、踩坑的完整记录</b><br><br>含四条实测结论：凭据 <code>refs</code> 存的是密钥本身而非指针；账号侧鉴权不是 401 的根因（实测可共存）；面板入口在右栏 tab 条；价格表不认识新模型时会「有花费、无金额」。<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
 </tr>
 </table>
@@ -111,7 +116,7 @@ Token：input 2715 / output 322 / cacheRead 45568 / cacheWrite 0
 
 ### 插件从哪来、装到哪
 
-- 插件与桌面端解耦：同一份插件既能在 DSH Desktop 里跑，也能在纯 CLI 的 Harness 里跑。
+- 插件与桌面端解耦：同一份插件既能在灵坞 LingDock 里跑，也能在纯 CLI 的 Harness 里跑。
 - 插件默认落在本机用户数据目录下的 profile 里，不写入安装目录，升级桌面端不会丢。
 - 只安装可信来源的插件。插件可以读写工作区文件、执行命令，能力边界由 Harness 的权限策略约束。
 
@@ -147,10 +152,10 @@ Harness 包含目标平台的原生依赖，因此每个安装包都在对应操
 装不上、想聊两句、要内测，都从这里进。
 
 - 微信搜一搜公众号 **「林正深研」**（ID `linzhengview`），关注后回复 **「群」** 拿入群方式。公众号码是静态码，不会过期，仓库这边不用跟着换图。
-- 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)。能被搜到，后来的人不用重复问。
+- 用法问题请开 [Discussions](https://github.com/lingdawork/lingdock/discussions)。能被搜到，后来的人不用重复问。
 - 只想看装完是什么样：见 [安装实录](docs/verified-install.md)。
 
-<img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/wechat-official-account.png" width="200" alt="林正深研 公众号">
+<img src="https://cdn.jsdelivr.net/gh/lingdawork/lingdock@main/docs/assets/wechat-official-account.png" width="200" alt="林正深研 公众号">
 
 ## 开发与架构
 

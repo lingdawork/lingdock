@@ -738,7 +738,7 @@ async function main(): Promise<void> {
     }
     windowsTray.setToolTip(app.name)
     windowsTray.setContextMenu(Menu.buildFromTemplate([
-      { label: desktopDailyText(menuLocale, 'trayShow').replace('DSH Desktop', app.name), click: showMainWindow },
+      { label: desktopDailyText(menuLocale, 'trayShow', app.name), click: showMainWindow },
       { type: 'separator' },
       { label: desktopMenuMessages(menuLocale).exit, click: () => { app.quit() } }
     ]))

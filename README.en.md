@@ -1,10 +1,17 @@
-# DSH Desktop
+# LingDock
 
 A cross-platform desktop client for the DeepSeek Harness runtime — install and start working.
 
+> LingDock (灵坞, formerly DSH Desktop / `dsh-desktop`) is an independent open-source desktop host. It is not affiliated with, authorized, sponsored by, or endorsed by DeepSeek. DeepSeek Harness and its marks belong to their respective owners.
+
+- Chinese name: **灵坞**
+- English name: **LingDock**
+- Repository: [lingdawork/lingdock](https://github.com/lingdawork/lingdock)
+- Legacy names: `DSH Desktop`, `dsh-desktop` (still recognized in search, scripts, and older docs)
+
 ## What it is
 
-DSH Desktop is the desktop host for DeepSeek Harness. Harness supplies the full agent runtime (models, tools, sessions, sandbox, scheduling, plugins); this desktop app packages it into something you can install and open: it launches a local Harness instance on startup, manages the port and process lifecycle, and drops you straight into the full interface.
+LingDock is the desktop host for DeepSeek Harness. Harness supplies the full agent runtime (models, tools, sessions, sandbox, scheduling, plugins); this desktop app packages it into something you can install and open: it launches a local Harness instance on startup, manages the port and process lifecycle, and drops you straight into the full interface.
 
 - No separate Node.js or CLI install required.
 - Data lives outside the install directory, so upgrades keep settings and sessions.
@@ -37,9 +44,9 @@ Harness's plugin model is preserved: models, tools, skills, sessions, sandbox, s
 - External links open in the system browser.
 - Agent file and command actions are constrained by permission policy. Install only plugins you trust.
 
-## The lingda-ai plugin set
+## The lingdawork plugin set
 
-DSH Desktop is only a host; capabilities come from plugins. lingda-ai maintains an open-source set of cost, recovery and observability plugins for the DeepSeek Harness ecosystem, all listed in the DSH plugin directory and installable by package name from the plugin center.
+LingDock is only a host; capabilities come from plugins. lingdawork maintains an open-source set of cost, recovery and observability plugins for the DeepSeek Harness ecosystem, all listed in the DSH plugin directory and installable by package name from the plugin center.
 
 | Plugin | Package | What it does |
 |---|---|---|
@@ -75,7 +82,7 @@ The meta package adds five panels across four places in the UI. No extra window 
 | Task detail | Blackbox | A timeline with the most expensive step highlighted; compare two sessions |
 | Settings | Hangar | Snapshots with time and diff summary, one click to roll back |
 
-With no plugins installed, DSH Desktop is a plain desktop host; the panels grow only after you install them, and disappear when you uninstall.
+With no plugins installed, LingDock is a plain desktop host; the panels grow only after you install them, and disappear when you uninstall.
 
 ### Verified on a real machine
 
@@ -109,7 +116,7 @@ tokens: input 2715 / output 322 / cacheRead 45568 / cacheWrite 0
 
 ### Where plugins come from and where they land
 
-- Plugins are decoupled from the desktop shell: the same plugin runs in DSH Desktop and in a plain CLI Harness.
+- Plugins are decoupled from the desktop shell: the same plugin runs in LingDock and in a plain CLI Harness.
 - Plugins land in a profile under the local user data directory, never in the install directory, so desktop upgrades keep them.
 - Install only plugins you trust. Plugins can read and write workspace files and run commands; Harness permission policy bounds what they can do.
 
@@ -127,7 +134,7 @@ Harness carries native dependencies for the target platform, so every installer 
 
 ## Community
 
-- Questions and usage: [GitHub Discussions](https://github.com/lingda-ai/dsh-desktop/discussions) — searchable, and answers stay here instead of vanishing in a chat group.
+- Questions and usage: [GitHub Discussions](https://github.com/lingdawork/lingdock/discussions) — searchable, and answers stay here instead of vanishing in a chat group.
 - WeChat users (Chinese community): search the official account **林正深研 (WeChat ID: linzhengview)** and reply `群` to get the group invite. The QR code is a static code — it does not expire.
 - Want to see what a real install looks like first: [verified install log](docs/verified-install.md).
 
