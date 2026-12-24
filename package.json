@@ -297,7 +297,8 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "saxes": "6.0.0",
-    "ws": "^8.21.3"
+    "ws": "^8.21.3",
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.3"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.11",
@@ -307,7 +308,7 @@
     "@types/node": "24.10.1",
     "@types/qrcode": "^1.5.6",
     "@types/ws": "^8.18.1",
-    "electron": "44.7.0",
+    "electron": "^44.11.5",
     "electron-builder": "26.15.3",
     "electron-vite": "5.0.0",
     "esbuild": "0.25.12",
@@ -315,6 +316,7 @@
     "patch-package": "^8.0.1",
     "tar": "7.5.22",
     "typescript": "5.9.3",
+    "vite": "^7.3.6",
     "vitest": "^4.1.10",
     "yaml": "^2.8.3"
   },
