@@ -60,16 +60,10 @@ describe('explicit Desktop product plugin selection', () => {
       expect(rows.filter(row => row.name === '@valid/scoped-plugin~1.0')).toEqual([
         { id: '@valid/scoped-plugin~1.0', name: '@valid/scoped-plugin~1.0' }
       ])
-      expect(rows.find(row => row.id === 'dsh-desktop-workbenches')).toEqual({
-        id: 'dsh-desktop-workbenches',
-        name: 'dsh-desktop-workbenches',
-        config: { root: { __jsExpr: "dshHomePath('desktop-workbenches')" } }
-      })
-      expect(rows.find(row => row.id === 'dsh-ppt-composer')).toEqual({
-        id: 'dsh-ppt-composer',
-        name: 'dsh-ppt-composer',
-        config: { root: { __jsExpr: "dshHomePath('kimi-ppt')" } }
-      })
+      // The Desktop-owned rows moved to dsh-desktop-bundle under app-boot 0.3:
+      // a plugin package resolves only through the bundle that inserts it.
+      expect(rows.some(row => row.id === 'dsh-desktop-workbenches')).toBe(false)
+      expect(rows.some(row => row.id === 'dsh-ppt-composer')).toBe(false)
     } finally {
       await rm(home, { recursive: true, force: true })
     }
@@ -91,7 +85,7 @@ describe('explicit Desktop product plugin selection', () => {
       expect(() => buildDesktopProductPatch(metadata)).toThrow('bare package names')
       await expect(writeDesktopProductPatch(home, 'desktop', metadata)).rejects.toThrow('bare package names')
       const safe = await writeDesktopProductPatch(home, 'safe', metadata)
-      expect(insertRows(loadOverlayPatches('test', safe)).map(row => row.name)).toEqual(['dsh-desktop-client-ui'])
+      expect(insertRows(loadOverlayPatches('test', safe))).toEqual([])
     } finally {
       await rm(home, { recursive: true, force: true })
     }
@@ -101,9 +95,11 @@ describe('explicit Desktop product plugin selection', () => {
     const home = await mkdtemp(join(tmpdir(), 'desktop-product-selection-'))
     try {
       expect(DESKTOP_SAFE_PRODUCT_PATCH.endsWith('\n')).toBe(true)
-      expect(insertRows(parse(DESKTOP_SAFE_PRODUCT_PATCH) as unknown[]).map(row => row.name)).toEqual([
-        'dsh-desktop-client-ui'
-      ])
+      // Safe Mode keeps the brand client UI from the bundle and switches the four normal rows off.
+      expect(insertRows(parse(DESKTOP_SAFE_PRODUCT_PATCH) as unknown[])).toEqual([])
+      for (const id of ['dsh-desktop-workbenches', 'dsh-desktop-market-installer', 'dsh-desktop-office', 'dsh-ppt-composer']) {
+        expect(parse(DESKTOP_SAFE_PRODUCT_PATCH)).toContainEqual({ id, disabled: true })
+      }
       const normal = await writeDesktopProductPatch(home, 'desktop', declared, { skipBlockingHmr: true })
       const normalEntries = loadOverlayPatches('test', normal)
       expect(insertRows(normalEntries).some(row => row.name === 'dsh-desktop-enterprise')).toBe(true)
@@ -114,7 +110,7 @@ describe('explicit Desktop product plugin selection', () => {
 
       const safe = await writeDesktopProductPatch(home, 'safe', declared)
       const safeEntries = loadOverlayPatches('test', safe)
-      expect(insertRows(safeEntries).map(row => row.name)).toEqual(['dsh-desktop-client-ui'])
+      expect(insertRows(safeEntries)).toEqual([])
     } finally {
       await rm(home, { recursive: true, force: true })
     }

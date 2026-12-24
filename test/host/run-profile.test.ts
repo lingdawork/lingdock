@@ -10,8 +10,7 @@ import { ensureHostBundle, hostBundle } from './host-bundle-helper'
 
 // Enabled Loader ids from a real Host. Anonymous ids change every boot, so those rows use their module name.
 const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
-  '@deepseek-ai/dsh-client-ui-directory-picker-native',
-  '@deepseek-ai/dsh-host-directory-picker-native',
+  '@deepseek-ai/dsh-host-directory-picker-browse',
   'include',
   'include:action-cards',
   'include:agent',
@@ -41,6 +40,7 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:deepseek-auth',
   'include:deepseek-llm-api-extensions',
   'include:deliverable-file-references',
+  'include:device-hub',
   'include:directory-picker',
   'include:dsh-desktop-client-ui',
   'include:dsh-desktop-market-installer',
@@ -78,6 +78,7 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:plugin-manager',
   'include:plugin-package-inventory-deepseek',
   'include:plugin-recommendations',
+  'include:preset-chat',
   'include:preset-cordis',
   'include:preset-minimal',
   'include:preset-ptc',
@@ -95,6 +96,7 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:session',
   'include:session-checkpoint-policy',
   'include:session-controller',
+  'include:session-data-persisted',
   'include:session-log-deepseek',
   'include:session-log-download',
   'include:session-persistence-jsonl',
@@ -146,6 +148,9 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:ui-conversation',
   'include:ui-cordis',
   'include:ui-deliverables',
+  'include:ui-device-info',
+  'include:ui-directory-picker-browse',
+  'include:ui-directory-picker-native',
   'include:ui-dockkit',
   'include:ui-file-actions',
   'include:ui-file-drag',
@@ -160,6 +165,7 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:ui-plan',
   'include:ui-plugin-manager',
   'include:ui-primitives',
+  'include:ui-react',
   'include:ui-reference',
   'include:ui-renderer',
   'include:ui-responsive',
@@ -202,16 +208,16 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:web-startup',
   'include:webserver',
   'include:working-directory',
+  'include:working-directory-context',
   'include:workspace',
   'include:workspace-changes',
   'include:workspace-controller',
   'include:workspace-dependencies',
-  'include:workspace-files'
+  'include:workspace-files',
 ]
 
 const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
-  '@deepseek-ai/dsh-client-ui-directory-picker-native',
-  '@deepseek-ai/dsh-host-directory-picker-native',
+  '@deepseek-ai/dsh-host-directory-picker-browse',
   'include',
   'include:action-cards',
   'include:agent',
@@ -241,6 +247,7 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:deepseek-auth',
   'include:deepseek-llm-api-extensions',
   'include:deliverable-file-references',
+  'include:device-hub',
   'include:directory-picker',
   'include:dsh-desktop-client-ui',
   'include:entry-customization',
@@ -274,6 +281,7 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:plugin-manager',
   'include:plugin-package-inventory-deepseek',
   'include:plugin-recommendations',
+  'include:preset-chat',
   'include:preset-cordis',
   'include:preset-minimal',
   'include:preset-ptc',
@@ -291,6 +299,7 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:session',
   'include:session-checkpoint-policy',
   'include:session-controller',
+  'include:session-data-persisted',
   'include:session-log-deepseek',
   'include:session-log-download',
   'include:session-persistence-jsonl',
@@ -342,6 +351,9 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:ui-conversation',
   'include:ui-cordis',
   'include:ui-deliverables',
+  'include:ui-device-info',
+  'include:ui-directory-picker-browse',
+  'include:ui-directory-picker-native',
   'include:ui-dockkit',
   'include:ui-file-actions',
   'include:ui-file-drag',
@@ -356,6 +368,7 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:ui-plan',
   'include:ui-plugin-manager',
   'include:ui-primitives',
+  'include:ui-react',
   'include:ui-reference',
   'include:ui-renderer',
   'include:ui-responsive',
@@ -397,10 +410,11 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:web-startup',
   'include:webserver',
   'include:working-directory',
+  'include:working-directory-context',
   'include:workspace',
   'include:workspace-changes',
   'include:workspace-controller',
-  'include:workspace-files'
+  'include:workspace-files',
 ]
 
 const DISABLED_PRODUCT_IDS = [
@@ -464,7 +478,7 @@ it('boots runProfile on a temporary home with private cookie admission', async (
     name: 'dsh-profile-desktop',
     private: true,
     dependencies: {},
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] } }
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-desktop-bundle'] } }
   }))
   await writeFile(join(profile, 'cordis.yml'), '[]\n')
   await writeFile(join(profile, 'cordis.patch.yml'), '[]\n')
@@ -543,7 +557,7 @@ it('boots safe mode without creating the shared profile modules directory', asyn
     const cookie = await host.readyCookie()
     expect((await fetch(ready.url, { headers: { cookie } })).status).toBe(200)
     const manifest: unknown = JSON.parse(await readFile(join(profile, 'package.json'), 'utf8'))
-    expect(manifest).toMatchObject({ dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] } } })
+    expect(manifest).toMatchObject({ dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-desktop-bundle'] } } })
     await expect(lstat(join(home, 'profiles', 'node_modules'))).rejects.toMatchObject({ code: 'ENOENT' })
     const injections = JSON.stringify(ready.injections)
     expect(injections).not.toContain('dsh-desktop-office')

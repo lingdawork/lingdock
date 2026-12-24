@@ -5,9 +5,13 @@ import { validModelEndpoint } from './startup-config-recovery'
 import { SAFE_MODE_PROFILE } from '../../shared/safe-mode-profile'
 
 export { SAFE_MODE_PROFILE }
+// app-boot 0.3 resolves a row's package only through the bundle that inserted
+// it, so Safe Mode still selects the in-box Desktop bundle; its product patch
+// disables every Desktop row except the brand client UI.
 export const SAFE_MODE_BUNDLES = [
   '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-web-app'
+  '@deepseek-ai/dsh-web-app',
+  'dsh-desktop-bundle'
 ] as const
 
 export const SAFE_MODE_PATCH = `# Managed by DSH Desktop Safe Mode.

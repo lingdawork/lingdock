@@ -298,7 +298,8 @@
     "react-dom": "18.3.1",
     "saxes": "6.0.0",
     "ws": "^8.21.3",
-    "@deepseek-ai/dsh-session-data": "0.3.0-rc.3"
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.3",
+    "dsh-desktop-bundle": "file:packages/dsh-desktop-bundle"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.11",

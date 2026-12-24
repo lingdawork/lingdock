@@ -40,41 +40,22 @@ const DESKTOP_PRODUCT_PATCH_BASE_ENTRIES: readonly DesktopPatchEntry[] = [
   { id: 'ui-settings-account', disabled: true },
   { id: 'ui-account-notifications', disabled: true },
   { id: 'ui-brand-official', disabled: true },
-  { id: 'deepseek-account', config: { desktopPlatform: null } }
+  { id: 'deepseek-account', config: { desktopPlatform: null } },
+  // 0.3 ships a DeepSeek chat-import surface; Desktop keeps its own data directory.
+  { id: 'deepseek-chat-import', disabled: true }
 ]
 
-const DESKTOP_CLIENT_UI_ROW: DesktopInsertRow = {
-  id: 'dsh-desktop-client-ui',
-  name: 'dsh-desktop-client-ui'
-}
-
-function desktopNormalRows(): DesktopInsertRow[] {
-  return [
-    {
-      id: 'dsh-desktop-workbenches',
-      name: 'dsh-desktop-workbenches',
-      config: { root: jsExpr("dshHomePath('desktop-workbenches')") }
-    },
-    {
-      id: 'dsh-desktop-market-installer',
-      name: 'dsh-desktop-market-installer'
-    },
-    {
-      id: 'dsh-desktop-office',
-      name: 'dsh-desktop-office',
-      config: {
-        resources: jsExpr('process.env.DSH_DESKTOP_OFFICE_RESOURCES'),
-        cli: jsExpr('process.env.DSH_DESKTOP_OFFICE_CLI')
-      }
-    },
-    // Keep the existing kimi-ppt directory so projects created by the previous shell still open.
-    {
-      id: 'dsh-ppt-composer',
-      name: 'dsh-ppt-composer',
-      config: { root: jsExpr("dshHomePath('kimi-ppt')") }
-    }
-  ]
-}
+// The Desktop-owned plugin rows (client UI, workbenches, market installer,
+// Office, PPT) are inserted by `dsh-desktop-bundle` (packages/dsh-desktop-bundle):
+// app-boot 0.3 only resolves a plugin package through the bundle that inserts
+// it. Safe Mode still selects that bundle and switches the four normal-mode
+// rows off here; the brand client UI stays on.
+const SAFE_MODE_DISABLED_ROWS: readonly DesktopPatchEntry[] = [
+  { id: 'dsh-desktop-workbenches', disabled: true },
+  { id: 'dsh-desktop-market-installer', disabled: true },
+  { id: 'dsh-desktop-office', disabled: true },
+  { id: 'dsh-ppt-composer', disabled: true }
+]
 
 // Windows development only. The packaged overlay never includes this row.
 // @deepseek-ai/dsh-hmr waits forever for a watcher ready event on Windows.
@@ -88,12 +69,14 @@ function desktopPatchEntries(
   metadata?: unknown,
   options?: { skipBlockingHmr?: boolean }
 ): DesktopPatchEntry[] {
-  const insertRows: DesktopInsertRow[] = mode === 'safe'
-    ? [DESKTOP_CLIENT_UI_ROW]
-    : [DESKTOP_CLIENT_UI_ROW, ...declaredHostPluginRows(metadata), ...desktopNormalRows()]
+  // Application metadata may still declare extra host plugins; they keep the
+  // old overlay-insert path. Malformed declarations fail closed in normal mode;
+  // Safe Mode ignores declared plugins entirely and never reads the list.
+  const declared = mode === 'desktop' ? declaredHostPluginRows(metadata) : []
   return [
     ...DESKTOP_PRODUCT_PATCH_BASE_ENTRIES,
-    { insert: insertRows },
+    ...(mode === 'safe' ? SAFE_MODE_DISABLED_ROWS : []),
+    ...(declared.length > 0 ? [{ insert: declared }] : []),
     ...(options?.skipBlockingHmr === true ? [WINDOWS_DEV_HMR_DISABLE_ENTRY] : [])
   ]
 }
