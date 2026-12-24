@@ -19,7 +19,7 @@ it('mounts the real custom-scheme client with main-only credentials across resta
     const env: NodeJS.ProcessEnv = { ...process.env, DSH_AUTH_UI_ROOT: resolve('.'), DSH_AUTH_UI_TEMP: temporary }
     delete env.ELECTRON_RUN_AS_NODE
     const result = spawnSync(electron, [join(temporary, 'fixture.cjs')], {
-      cwd: temporary, env, encoding: 'utf8', timeout: 150_000, killSignal: 'SIGKILL', maxBuffer: 2_000_000
+      cwd: temporary, env, encoding: 'utf8', timeout: 350_000, killSignal: 'SIGKILL', maxBuffer: 2_000_000
     })
     const evidence = result.stdout + '\n' + result.stderr
     expect(result.error, evidence).toBeUndefined()
@@ -33,4 +33,4 @@ it('mounts the real custom-scheme client with main-only credentials across resta
     if (passed) await rm(temporary, { recursive: true, force: true })
     else console.error('Private authentication native evidence retained at', temporary)
   }
-}, 160_000)
+}, 360_000)

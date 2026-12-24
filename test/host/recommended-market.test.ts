@@ -42,6 +42,8 @@ it('installs recommended dshmarket through ordinary Remote RPC generations and p
       dshHome: home,
       profile: 'desktop',
       environment: {
+        // The Host spawns `pnpm` for the install stage; without PATH it reports spawn pnpm ENOENT.
+        PATH: process.env.PATH ?? '',
         DSH_DESKTOP_PATCH_FILE: await writeDesktopProductPatch(home),
         npm_config_offline: 'true',
         npm_config_update_notifier: 'false',

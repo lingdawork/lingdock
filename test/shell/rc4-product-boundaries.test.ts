@@ -11,46 +11,58 @@ const root = join(import.meta.dirname, '../..')
 const require = createRequire(import.meta.url)
 
 describe('optional-capability product boundaries', () => {
-  it('offers Computer Use and chat import switched off, and keeps them out of shipped profiles and Safe Mode', () => {
-    const official = require('@deepseek-ai/dsh-official-bundles') as {
-      OPTIONAL_BUNDLES: readonly string[]
-      MORE_BUNDLES: readonly string[]
-      PROFILE_TEMPLATES: Record<string, { bundles: readonly string[] }>
-    }
-    const cua = require('@deepseek-ai/dsh-cua-bundle/package.json') as {
-      dsh?: { bundle?: { platforms?: string[] } }
-    }
-    for (const name of ['@deepseek-ai/dsh-cua-bundle', '@deepseek-ai/dsh-deepseek-chat-import']) {
-      expect(official.OPTIONAL_BUNDLES).toContain(name)
-      expect(official.MORE_BUNDLES).toContain(name)
-      expect(SAFE_MODE_BUNDLES).not.toContain(name)
-      for (const template of Object.values(official.PROFILE_TEMPLATES)) {
-        expect(template.bundles).not.toContain(name)
+  it('offers Computer Use and chat import switched off in normal and Safe Mode', async () => {
+    // 0.3 folds Computer Use into the web-app bundle (cua.patch.yml rows
+    // `ui-cua` / `cua-runtime`) and ships chat import as a base row. The
+    // Desktop product overlay must switch both off everywhere; Safe Mode
+    // inherits the same base switches.
+    const { buildDesktopProductPatch, DESKTOP_SAFE_PRODUCT_PATCH } = await import('../../src/main/shell/product-patch')
+    for (const text of [buildDesktopProductPatch(), DESKTOP_SAFE_PRODUCT_PATCH]) {
+      const entries = parse(text) as { id?: string, disabled?: boolean }[]
+      for (const id of ['ui-cua', 'cua-runtime', 'deepseek-chat-import']) {
+        expect(entries).toContainEqual({ id, disabled: true })
       }
     }
-    expect(cua.dsh?.bundle?.platforms).toEqual(['darwin', 'win32'])
+    for (const bundles of [SAFE_MODE_BUNDLES]) {
+      for (const name of ['@deepseek-ai/dsh-cua-bundle', '@deepseek-ai/dsh-deepseek-chat-import']) {
+        expect(bundles).not.toContain(name)
+      }
+    }
+    // The Desktop profile bundles never select the official chat-import bundle.
+    const official = require('@deepseek-ai/dsh-official-bundles') as {
+      OPTIONAL_BUNDLES: readonly string[]
+      PROFILE_TEMPLATES: Record<string, { bundles: readonly string[] }>
+    }
+    expect(official.OPTIONAL_BUNDLES).not.toContain('@deepseek-ai/dsh-deepseek-chat-import')
+    for (const template of Object.values(official.PROFILE_TEMPLATES)) {
+      expect(template.bundles).not.toContain('@deepseek-ai/dsh-deepseek-chat-import')
+    }
   })
 
   it.each(['darwin', 'win32', 'linux'])('loads only the matching native Computer Use provider on %s', async platform => {
-    const manifest = require('@deepseek-ai/dsh-cua-bundle/package.json') as {
-      dsh: { bundle: { patch: string } }
-      optionalDependencies: Record<string, string>
-    }
-    const source = await readFile(join(root, 'node_modules/@deepseek-ai/dsh-cua-bundle', manifest.dsh.bundle.patch), 'utf8')
-    // Use the shipped declarative platform expressions without importing native
-    // providers or probing the developer desktop. Each evaluation gets only a
-    // simulated platform; the registered entries themselves come from the bundle.
+    const webApp = require('@deepseek-ai/dsh-web-app/package.json') as { name: string }
+    const source = await readFile(join(root, 'node_modules/@deepseek-ai/dsh-web-app/cua.patch.yml'), 'utf8')
     const layers = parse(source, { customTags: [{
       tag: 'tag:yaml.org,2002:js',
       resolve: (expression: string) => vm.runInNewContext(expression, { process: { platform } })
-    }] }) as { insert: { name: string; disabled?: boolean }[] }[]
-    const rows = layers.flatMap(layer => layer.insert)
+    }] }) as { insert?: unknown[] }[]
+    const rows: { id?: string, name?: string, group?: boolean, disabled?: boolean, config?: unknown[] }[] = []
+    const walk = (items: unknown[]) => {
+      for (const item of items) {
+        const row = item as typeof rows[number]
+        rows.push(row)
+        if (Array.isArray(row.config)) walk(row.config)
+      }
+    }
+    for (const layer of layers) if (Array.isArray(layer.insert)) walk(layer.insert)
     const nativeProviders = rows.filter(row => row.name === '@deepseek-ai/dsh-cua-macos' || row.name === '@deepseek-ai/dsh-cua-windows')
     expect(nativeProviders.map(row => row.name)).toEqual(['@deepseek-ai/dsh-cua-macos', '@deepseek-ai/dsh-cua-windows'])
-    for (const row of nativeProviders) expect(manifest.optionalDependencies[row.name]).toBeDefined()
-    expect(nativeProviders.filter(row => row.disabled !== true).map(row => row.name)).toEqual(
-      platform === 'darwin' ? ['@deepseek-ai/dsh-cua-macos'] : platform === 'win32' ? ['@deepseek-ai/dsh-cua-windows'] : []
-    )
+    for (const row of nativeProviders) {
+      const disabled = platform === 'darwin' ? row.name !== '@deepseek-ai/dsh-cua-macos' : platform === 'win32' ? row.name !== '@deepseek-ai/dsh-cua-windows' : true
+      expect(row.disabled).toBe(disabled)
+    }
+    // The bundle that owns these rows is declared on the web-app manifest.
+    expect(webApp.name).toBe('@deepseek-ai/dsh-web-app')
   })
 
   it('unpacks CUA payload directories including receipts and non-executable sidecars', async () => {

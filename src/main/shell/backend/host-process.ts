@@ -188,10 +188,12 @@ export class DesktopHostProcess {
       stdio: ['ignore', 'pipe', 'pipe', 'ipc']
     })
     this.child = child
+    // 0.3 resolves plugins through bundle dependencies, which makes a cold boot
+    // noticeably slower (35-45 s on a 2-core CI box, with spikes past a minute).
     this.startupTimer = setTimeout(() => {
       this.fail(new Error('dsh desktop host authentication/startup timed out'))
       child.kill('SIGTERM')
-    }, 60_000)
+    }, 120_000)
     child.once('disconnect', () => { this.fail(new Error('dsh desktop host authentication channel disconnected')) })
     const capture = (source: 'stdout' | 'stderr') => (chunk: string): void => {
       this.stderr = redactHostOutput(this.stderr + chunk).slice(-MAX_HOST_DIAGNOSTIC_CHARS)

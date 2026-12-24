@@ -42,7 +42,11 @@ const DESKTOP_PRODUCT_PATCH_BASE_ENTRIES: readonly DesktopPatchEntry[] = [
   { id: 'ui-brand-official', disabled: true },
   { id: 'deepseek-account', config: { desktopPlatform: null } },
   // 0.3 ships a DeepSeek chat-import surface; Desktop keeps its own data directory.
-  { id: 'deepseek-chat-import', disabled: true }
+  { id: 'deepseek-chat-import', disabled: true },
+  // 0.3 folds Computer Use into the web-app bundle (cua.patch.yml). The Desktop
+  // product boundary keeps Computer Use switched off in normal and Safe Mode.
+  { id: 'ui-cua', disabled: true },
+  { id: 'cua-runtime', disabled: true }
 ]
 
 // The Desktop-owned plugin rows (client UI, workbenches, market installer,

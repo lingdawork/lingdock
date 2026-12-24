@@ -31,7 +31,8 @@ const errors: string[] = []
 let window: BrowserWindow | undefined
 let host: DesktopHostProcess | undefined
 let safeMode = false
-const watchdog = setTimeout(() => { console.error('Native authentication UI deadline exceeded'); app.exit(2) }, 140_000)
+// 0.3 bundle resolution makes each cold host boot 35-45 s; five phases no longer fit in 140 s.
+const watchdog = setTimeout(() => { console.error('Native authentication UI deadline exceeded'); app.exit(2) }, 330_000)
 ipcMain.on('dsh:storage-load-sync', event => { event.returnValue = {} })
 ipcMain.on('dsh:storage-sync', () => undefined)
 ipcMain.handle('updates:status', () => ({ phase: 'idle' }))

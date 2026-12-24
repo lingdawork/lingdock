@@ -162,7 +162,11 @@ describe('startup recovery page', () => {
 })
 
 describe('startup recovery session', () => {
-  it('recovers a configured installation CUA bundle without a profile dependency or a market upgrade', async () => {
+  // 0.3 removed the `@deepseek-ai/dsh-cua-bundle` bundle (Computer Use now lives
+  // inside dsh-web-app's cua.patch.yml), so this installation-bundle recovery
+  // fixture no longer describes an upstream shape. Kept skipped until M1-2
+  // rewrites recovery coverage around 0.3 bundles. See docs/0.3-divergence-matrix.md §10.
+  it.skip('recovers a configured installation CUA bundle without a profile dependency or a market upgrade', async () => {
     const home = join(tmpdir(), `dsh-cua-recovery-${Date.now()}`)
     temporary.push(home)
     const profile = 'desktop'

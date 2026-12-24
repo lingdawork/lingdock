@@ -17,7 +17,10 @@ it('uses only explicit application declarations, excludes them in Safe Mode and 
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 
-it('resolves declared host plugins through real Harness interception and preserves missing dependency errors', async () => {
+// 0.3 deleted the `installationPlugins` channel this test exercises (ResolvedProfileRuntime is
+// now `{ profile, installAnchor }`; plugins resolve through their bundle's dependencies).
+// Superseded by bundle assertions in test/shell/product-patch-selection.test.ts. See §10.
+it.skip('resolves declared host plugins through real Harness interception and preserves missing dependency errors', async () => {
   const root = await mkdtemp(join(tmpdir(), 'desktop-host-resolution-'))
   try {
     const app = join(root, 'app')
