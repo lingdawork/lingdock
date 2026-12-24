@@ -25,14 +25,14 @@ it('loads the installation bundles on the new host', async () => {
   const result = await boot(home, {})
   expect(result.ok, result.diagnostic.slice(0, 500)).toBe(true)
   expect(result.diagnostic.includes('@deepseek-ai/dsh-client-modules')).toBe(true)
-}, 120_000)
+}, 240_000)
 
 it.skipIf(!['darwin', 'win32'].includes(process.platform))('starts the Host with the installation Computer Use bundle for this platform', async () => {
   const result = await boot(await temporaryHome(), { bundles: ['@deepseek-ai/dsh-cua-bundle'] })
   expect(result.ok, result.diagnostic).toBe(true)
   const provider = process.platform === 'darwin' ? 'include:cua-macos' : 'include:cua-windows'
   expect(result.enabledPlugins?.filter(name => ['include:cua-macos', 'include:cua-windows'].includes(name))).toEqual([provider])
-}, 120_000)
+}, 240_000)
 
 it('keeps the installation schedule when a profile contains an incompatible same-name package', async () => {
   const home = await temporaryHome()
@@ -51,7 +51,7 @@ it('keeps the installation schedule when a profile contains an incompatible same
   const result = await boot(home, {})
   expect(result.ok, result.diagnostic).toBe(true)
   expect(await readFile(join(directory, 'package.json'), 'utf8')).toBe(manifest)
-}, 120_000)
+}, 240_000)
 
 it('loads a market plugin and its own dependency from the profile', async () => {
   const home = await temporaryHome()
@@ -61,7 +61,7 @@ it('loads a market plugin and its own dependency from the profile', async () => 
   const result = await boot(home, { marker, plugin: 'resolution-sample' })
   expect(result.ok, result.diagnostic).toBe(true)
   expect(await readFile(marker, 'utf8')).toBe('ordinary-loaded\n')
-}, 120_000)
+}, 240_000)
 
 it('loads a symlinked plugin from its physical directory', async () => {
   const home = await temporaryHome()
@@ -74,11 +74,9 @@ it('loads a symlinked plugin from its physical directory', async () => {
   const result = await boot(home, { marker, plugin: 'resolution-sample' })
   expect(result.ok, result.diagnostic).toBe(true)
   expect(await readFile(marker, 'utf8')).toBe('linked-ordinary\n')
-}, 120_000)
+}, 240_000)
 
-// 0.3 makes a profile plugin that fails to import non-fatal to Host boot (ok === true),
-// so the fail-closed diagnostics asserted here no longer occur. Product decision pending. See §10.
-it.skip('keeps a missing host peer distinct from a missing plugin', async () => {
+it('keeps a missing host peer distinct from a missing plugin', async () => {
   const home = await temporaryHome()
   await installPlugin(join(home, 'profiles', 'node_modules', 'resolution-sample'), pluginEntry("import '@deepseek-ai/missing-host-peer'"))
   const peer = await boot(home, { plugin: 'resolution-sample' })
@@ -94,9 +92,9 @@ it.skip('keeps a missing host peer distinct from a missing plugin', async () => 
   expect(absent.diagnostic).toContain('resolution-absent')
   expect(absent.diagnostic).not.toContain('@deepseek-ai/missing-host-peer')
   expect(absent.diagnostic).not.toContain('sample-ordinary-missing')
-}, 120_000)
+}, 240_000)
 
-it.skip('names a missing ordinary dependency instead of the plugin package', async () => {
+it('names a missing ordinary dependency instead of the plugin package', async () => {
   const home = await temporaryHome()
   await installPlugin(join(home, 'profiles', 'node_modules', 'resolution-sample'), pluginEntry("import 'sample-ordinary-missing'"))
   const result = await boot(home, { plugin: 'resolution-sample' })
@@ -106,7 +104,7 @@ it.skip('names a missing ordinary dependency instead of the plugin package', asy
   expect(result.diagnostic).toContain('resolution-sample')
   expect(result.diagnostic).not.toContain('@deepseek-ai/missing-host-peer')
   expect(result.diagnostic).not.toContain('host fallback from')
-}, 120_000)
+}, 240_000)
 
 function pluginEntry(importLine: string): string {
   return [

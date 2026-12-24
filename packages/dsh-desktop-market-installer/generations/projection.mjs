@@ -36,7 +36,9 @@ import { readDisabledPlugins } from '../plugin-state.mjs'
  */
 
 /** Packages the desktop shell owns as profile bundles; never projected or pruned. */
-const IN_BOX_BUNDLES = new Set(['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'])
+// dsh-desktop-bundle is the shell's own bundle (Desktop plugins, 0.3 row ownership);
+// the projection must keep it in the manifest alongside the two shipped bundles.
+const IN_BOX_BUNDLES = new Set(['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-desktop-bundle'])
 
 /** Substring that marks a symlink target as one this projector wrote. */
 const GENERATION_LINK_MARKER = join('profiles', '.generations', 'live')

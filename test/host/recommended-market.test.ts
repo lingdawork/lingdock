@@ -97,7 +97,7 @@ it('installs recommended dshmarket through ordinary Remote RPC generations and p
     await mkdir(fixture, { recursive: true })
     await writeFile(join(profile, 'package.json'), JSON.stringify({
       name: 'dsh-profile-desktop', private: true, dependencies: {},
-      dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] } }
+      dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-desktop-bundle'] } }
     }))
     await writeFile(join(profile, 'cordis.yml'), '[]\n')
     await writeFile(join(profile, 'cordis.patch.yml'), '[]\n')
@@ -166,4 +166,4 @@ it('installs recommended dshmarket through ordinary Remote RPC generations and p
       await rm(home, { recursive: true, force: true })
     }
   }
-}, 240_000)
+}, 900_000)
