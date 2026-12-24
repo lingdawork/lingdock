@@ -7,25 +7,22 @@ import type {} from '@deepseek-ai/dsh-jobs'
 import type {} from '@deepseek-ai/dsh-workspace'
 export { StartupError } from '@deepseek-ai/dsh-app-boot'
 import { runProfile } from '@deepseek-ai/dsh/profile-boot'
-import { SAFE_MODE_PROFILE } from '../shared/safe-mode-profile'
-import { readInstallationPlugins } from './installation-plugins'
 import { readPluginInventory } from '@deepseek-ai/dsh-host-plugin-inventory'
 import { parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
 import { SessionId, type SessionId as SessionIdentity } from '@deepseek-ai/dsh-session/types'
 
-/** Keep the patched 0.2.3-alpha.3 resolved-profile extension at the upstream boundary. */
+/**
+ * 0.3.0-rc.3 resolves selected bundles natively through `dsh.profile.bundles`
+ * (installation first, then the profile), so the 0.2.x patch that injected
+ * `installationPlugins` is no longer needed: the resolved profile is passed
+ * through unchanged.
+ */
 export function runHostProfile(
-  runtimeDir: string,
+  _runtimeDir: string,
   options: Omit<Parameters<typeof runProfile>[0], 'resolvedProfile'>,
-  resolvedProfile: Omit<NonNullable<Parameters<typeof runProfile>[0]['resolvedProfile']>, 'installationPlugins'>
+  resolvedProfile: NonNullable<Parameters<typeof runProfile>[0]['resolvedProfile']>
 ): ReturnType<typeof runProfile> {
-  return runProfile({
-    ...options,
-    resolvedProfile: {
-      ...resolvedProfile,
-      installationPlugins: readInstallationPlugins(runtimeDir, options.profile === SAFE_MODE_PROFILE)
-    }
-  })
+  return runProfile({ ...options, resolvedProfile })
 }
 
 /** Register the private credential with Authentication and collect owner boot data. */
@@ -75,7 +72,7 @@ const UNSTABLE_ENTRY_ID = /^[0-9a-f]{8}$/u
 
 /** Enabled plugin ids after disabled expressions run. Anonymous Loader ids are replaced by their module name. */
 export async function enabledPluginIds(ctx: Context): Promise<string[]> {
-  const snapshot = await readPluginInventory(ctx)
+  const snapshot = await readPluginInventory(ctx, () => undefined)
   return snapshot.entries.flatMap(entry => {
     if (!entry.enabled) return []
     return [UNSTABLE_ENTRY_ID.test(entry.entryId) ? entry.moduleName : entry.entryId]

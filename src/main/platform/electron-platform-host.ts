@@ -39,7 +39,7 @@ export function createElectronPlatformHost(): PlatformHost {
     },
     async dialogPickFile() {
       const win = currentWindow()
-      const options = { properties: ['openFile'] as const }
+      const options: Electron.OpenDialogOptions = { properties: ['openFile'] }
       const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
       return result.canceled ? '' : (result.filePaths[0] ?? '')
     },
