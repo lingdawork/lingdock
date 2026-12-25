@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { readInstallEvidence } from '../packages/dsh-desktop-workbenches/install-evidence.mjs'
-import { apply } from '../packages/dsh-desktop-workbenches/index.js'
+import { readInstallEvidence } from '../packages/lingdock-workbenches/install-evidence.mjs'
+import { apply } from '../packages/lingdock-workbenches/index.js'
 import {
   createMarketInstallStore, MAX_PACKAGE_BYTES, MarketInstallError, readPackedManifest, resolveInstallTarget
-} from '../packages/dsh-desktop-workbenches/market-install.mjs'
+} from '../packages/lingdock-workbenches/market-install.mjs'
 
 const roots = []
 afterEach(async () => {

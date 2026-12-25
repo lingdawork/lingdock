@@ -45,7 +45,7 @@ export function buildWebImportViewModel(options: {
 
   return {
     locale: options.locale,
-    brand: options.productName ?? 'DSH Desktop',
+    brand: options.productName ?? 'LingDock',
     badge: zh ? '导入' : 'Import',
     heading: zh ? '发现网页版数据' : 'Web Harness data found',
     summary: zh

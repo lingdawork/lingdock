@@ -1,14 +1,14 @@
 # Workbench Market Acceptance Standard
 
-Version: 2026-09-29 · The website is authoritative; DSH Desktop bundles a copy for offline use.
+Version: 2026-09-29 · The website is authoritative; LingDock bundles a copy for offline use.
 
-Official page: https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md
+Official page: https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md
 
-Markdown source for agents: https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md
+Markdown source for agents: https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md
 
-Before development or submission, see the [six-step quickstart](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md) ([Markdown](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md)). [中文版](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md).
+Before development or submission, see the [six-step quickstart](https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md) ([Markdown](https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md)). [中文版](https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md).
 
-This document applies only when an author **wants to list a workbench in the Workbench Market**. For a workbench developed and used locally, meeting the [Workbench Development Standard](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md) and passing the local self-test is enough. There is no need to read this document, publish code, or upload materials.
+This document applies only when an author **wants to list a workbench in the Workbench Market**. For a workbench developed and used locally, meeting the [Workbench Development Standard](https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md) and passing the local self-test is enough. There is no need to read this document, publish code, or upload materials.
 
 Listing follows the DSH plugin market model: the author places code in their own public GitHub repository and submits one listing PR to [awesome-dsh-workbench](https://github.com/lingda-ai/awesome-dsh-workbench). Descriptions and screenshots are needed only at this stage. The listing YAML and client index fields are defined by that repository's `catalog/README.md` and `schema/`; this document describes author and review requirements without redefining the fields.
 
@@ -18,7 +18,7 @@ Rule levels are **required** (failure prevents listing or installation), **recom
 
 - A market submission is a separate user intent. Generic development instructions, discovery of an existing workbench, or completion of local development do not authorize publication or submission. Without an explicit listing request, stop at local delivery. If the development goal is unclear, use the requirements confirmation gate in the Development Standard first.
 - **Required**: Meet every required item in the Development Standard and pass its local self-test checklist.
-- **Required**: Install and actually open the workbench in a real DSH Desktop. Record the tested Desktop version, OS, and architecture. Do not claim compatibility with untested platforms.
+- **Required**: Install and actually open the workbench in a real LingDock. Record the tested Desktop version, OS, and architecture. Do not claim compatibility with untested platforms.
 - Before submitting, check the actual evidence: final installation source and version, package verification, Desktop installation and opening records, self-test results, and corresponding screenshots. Mark unsupported claims “unverified” and complete verification first. An agent plan, successful build, or expectation that a package should install is not evidence of acceptance and must not be used to submit a public PR as “passed.”
 
 ## 2. Listing process
@@ -58,7 +58,7 @@ As in the DSH plugin market:
 Additional Workbench Market requirements:
 
 - v1 supports **one workbench at the repository root**; monorepo subdirectories are not supported yet.
-- `package.json` is the installation contract: full SemVer version; `repository` pointing back to this repository; `dsh.bundle.patch`; `dsh.client.inject` including `dsh-desktop-workbenches`; and an existing `exports["./client"]`. New packages do not declare `id` in `register()`. The market uses GitHub `owner/repository` as the unique identity.
+- `package.json` is the installation contract: full SemVer version; `repository` pointing back to this repository; `dsh.bundle.patch`; `dsh.client.inject` including `lingdock-workbenches`; and an existing `exports["./client"]`. New packages do not declare `id` in `register()`. The market uses GitHub `owner/repository` as the unique identity.
 - All UI boundary, directory selection, session ownership, and mode-switching rules in Sections 4–7 of the Development Standard must pass. Market acceptance does not create separate runtime rules.
 
 ## 4. Package and installation source
@@ -158,4 +158,4 @@ Checks unfinished due to network or quota are “incomplete,” not “passed.�
 
 - DSH plugin market listing rules: [awesome-dsh-plugin contributing.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md), [dsh-market](https://github.com/dsh-market/dsh-market).
 - Workbench Market listing format: `catalog/README.md` and `schema/` in [awesome-dsh-workbench](https://github.com/lingda-ai/awesome-dsh-workbench).
-- Development rules: [Workbench Development Standard](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md).
+- Development rules: [Workbench Development Standard](https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md).

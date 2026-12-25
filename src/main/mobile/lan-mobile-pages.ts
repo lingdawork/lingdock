@@ -45,8 +45,8 @@ export function applyPendingCreatedSessions(
   return stillPending
 }
 
-export function renderMobilePage({ locale, productName = 'DSH Desktop' }: MobilePageOptions): string {
-  const mobileName = productName === 'DSH Desktop' ? 'DSH Mobile' : productName
+export function renderMobilePage({ locale, productName = 'LingDock' }: MobilePageOptions): string {
+  const mobileName = productName === 'LingDock' ? 'DSH Mobile' : productName
   const zh = locale === 'zh'
   return `<!doctype html>
 <html lang="${zh ? 'zh-CN' : 'en'}">
@@ -248,8 +248,8 @@ export function renderMobileReconnectPage(
   options: { expired?: boolean; resumeUnavailable?: boolean; productName?: string } = {}
 ): string {
   const zh = locale === 'zh'
-  const productName = options.productName ?? 'DSH Desktop'
-  const shortName = productName === 'DSH Desktop' ? 'DSH' : productName
+  const productName = options.productName ?? 'LingDock'
+  const shortName = productName === 'LingDock' ? 'DSH' : productName
   const expired = options.expired === true
   const resumeUnavailable = options.resumeUnavailable === true
   const text = {
@@ -306,7 +306,7 @@ export function renderDesktopPairingPage(options: {
   tunnelExpiresAt?: number
 }): string {
   const zh = options.locale === 'zh'
-  const productName = options.productName ?? 'DSH Desktop'
+  const productName = options.productName ?? 'LingDock'
   const text = {
     title: zh ? '连接移动设备' : 'Connect Mobile Device',
     heading: zh ? '连接移动设备' : 'Connect a mobile device',
@@ -576,8 +576,8 @@ export function renderDesktopPairingPage(options: {
   </script></body></html>`
 }
 
-export function renderPairingPinPage(locale: 'en' | 'zh', productName = 'DSH Desktop'): string {
-  const shortName = productName === 'DSH Desktop' ? 'DSH' : productName
+export function renderPairingPinPage(locale: 'en' | 'zh', productName = 'LingDock'): string {
+  const shortName = productName === 'LingDock' ? 'DSH' : productName
   const zh = locale === 'zh'
   const text = {
     title: zh ? `连接 ${shortName}` : `Pairing ${shortName}`,

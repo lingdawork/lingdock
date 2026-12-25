@@ -30,7 +30,7 @@ const exec = promisify(execFile);
 const unpackedPath = p => (typeof p === 'string' ? p.replace(/([\\/])app\.asar([\\/])/u, '$1app.asar.unpacked$2') : p);
 const BUNDLED_SCRIPTS = unpackedPath(fileURLToPath(new URL('../vendor/ppt-master/scripts', import.meta.url)));
 function resolveBundledPython() {
-  const officeRes = process.env.DSH_DESKTOP_OFFICE_RESOURCES;
+  const officeRes = process.env.LINGDOCK_OFFICE_RESOURCES;
   if (!officeRes || !path.isAbsolute(officeRes)) return undefined;
   const rel = process.platform === 'win32'
     ? ['primary-runtime', 'dependencies', 'python', 'python.exe']

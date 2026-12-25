@@ -47,7 +47,7 @@ try {
         document.body.append(view)
         await ready
         await view.loadURL(target)
-        const security=await view.executeJavaScript('({url:location.href,title:document.title,node:typeof require,bridge:typeof window.dshDesktop})')
+        const security=await view.executeJavaScript('({url:location.href,title:document.title,node:typeof require,bridge:typeof window.lingdock})')
         // Real guest focus, text input, and execution remain within its own page.
         view.focus()
         await view.executeJavaScript('document.querySelector("input").value="browser-input-ok"')

@@ -44,8 +44,8 @@ async function mount(initial: Promise<UpdateStatus>) {
   const module = await import('../src/preload/desktop-update-ui')
   module.mountDesktopUpdateUi()
   await Promise.resolve()
-  const host = required(document.getElementById('dsh-desktop-update-root'))
-  const about = required(document.getElementById('dsh-desktop-about-root'))
+  const host = required(document.getElementById('lingdock-update-root'))
+  const about = required(document.getElementById('lingdock-about-root'))
   const shadow = required(roots.get(host))
   const aboutShadow = required(roots.get(about))
   return {
@@ -121,9 +121,9 @@ describe('desktop update presentation at the IPC boundary', () => {
     expect(ui.shadow.querySelector('.primary')?.textContent).toBe('更新')
     ui.showAbout()
     ipc.handlers.get('desktop:ui-locale')?.({}, 'fr')
-    expect(ui.aboutShadow.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('À propos de DSH Desktop')
+    expect(ui.aboutShadow.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('À propos de LingDock')
     expect(ui.aboutShadow.querySelector('.version-switch')?.textContent).toBe('Changer de version')
-    expect(ui.aboutShadow.querySelector('.tooltip')?.textContent).toBe('Harness est mis à jour avec DSH Desktop.')
+    expect(ui.aboutShadow.querySelector('.tooltip')?.textContent).toBe('Harness est mis à jour avec LingDock.')
   })
   it('translates a missing Harness version at render time when About changes language', async () => {
     const ui = await mount(Promise.resolve(status('idle', { manual: false })))
@@ -151,7 +151,7 @@ describe('desktop update presentation at the IPC boundary', () => {
     for (const locale of ['ja', 'en', 'fr'] as const) {
       ipc.handlers.get('desktop:ui-locale')?.({}, locale)
       expect(ui.shadow.querySelector('.description')?.textContent).toBe(updateText(locale, 'actionFailed'))
-      expect(ui.shadow.textContent).not.toContain('dsh-desktop:update-action-failed')
+      expect(ui.shadow.textContent).not.toContain('lingdock:update-action-failed')
     }
   })
 
@@ -365,7 +365,7 @@ describe('desktop update presentation at the IPC boundary', () => {
 
   it('follows the desktop theme and recopies theme tokens when it changes', async () => {
     const ui = await mount(Promise.resolve(status('idle', { manual: false })))
-    const about = required(document.getElementById('dsh-desktop-about-root'))
+    const about = required(document.getElementById('lingdock-about-root'))
     const stylesheet = required(ui.shadow.querySelector('style')).textContent ?? ''
     const darkRules = stylesheet.slice(stylesheet.indexOf(':host([data-dsh-theme="dark"])'))
     expect(ui.host.dataset.dshTheme).toBe('light')

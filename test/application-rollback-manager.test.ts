@@ -25,7 +25,7 @@ beforeEach(async () => {
   vi.clearAllMocks()
   mocks.handlers.clear()
   mocks.root = await mkdtemp(join(tmpdir(), 'dsh-rollback-manager-'))
-  await writeFile(join(mocks.root, 'package.json'), JSON.stringify({ dshDesktopUpdates: updateConfig }))
+  await writeFile(join(mocks.root, 'package.json'), JSON.stringify({ lingdockUpdates: updateConfig }))
   mocks.updater.on.mockImplementation((event: string, callback: (info: { version: string }) => void) => mocks.handlers.set(event, callback))
   mocks.catalog.mockResolvedValue([{ version: '0.11.2' }, { version: '0.12.1' }])
   mocks.updater.checkForUpdates.mockImplementation(async () => {

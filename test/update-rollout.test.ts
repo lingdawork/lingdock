@@ -64,7 +64,7 @@ it('uses feed metadata without policy and keeps a concurrent manual check under 
 })
 
 it('fails closed before contacting any source for invalid package configuration', async () => {
-  mocks.config.mockImplementation(() => { throw new Error('Invalid dshDesktopUpdates.updatesBaseUrl') })
+  mocks.config.mockImplementation(() => { throw new Error('Invalid lingdockUpdates.updatesBaseUrl') })
   await manager.checkForUpdates(true)
   expect(manager.getUpdateStatus().phase).toBe('error')
   expect(mocks.policy).not.toHaveBeenCalled()

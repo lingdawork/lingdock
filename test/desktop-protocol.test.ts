@@ -6,31 +6,31 @@ import { desktopResourceUrl, resolveDesktopResourceName } from '../src/main/desk
 
 describe('resolveDesktopResourceName', () => {
   it('names a page or asset in the desktop resources', () => {
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/safe-mode.html?state=%7B%7D')).toBe('safe-mode.html')
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/community-wechat-qr.png')).toBe('community-wechat-qr.png')
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/app-icon.png#x')).toBe('app-icon.png')
+    expect(resolveDesktopResourceName('lingdock://desktop/safe-mode.html?state=%7B%7D')).toBe('safe-mode.html')
+    expect(resolveDesktopResourceName('lingdock://desktop/community-wechat-qr.png')).toBe('community-wechat-qr.png')
+    expect(resolveDesktopResourceName('lingdock://desktop/app-icon.png#x')).toBe('app-icon.png')
   })
 
   it('refuses other schemes and hosts', () => {
     expect(resolveDesktopResourceName('file:///safe-mode.html')).toBeUndefined()
-    expect(resolveDesktopResourceName('dsh-desktop://other/safe-mode.html')).toBeUndefined()
+    expect(resolveDesktopResourceName('lingdock://other/safe-mode.html')).toBeUndefined()
     expect(resolveDesktopResourceName('http://127.0.0.1/safe-mode.html')).toBeUndefined()
     expect(resolveDesktopResourceName('not a url')).toBeUndefined()
   })
 
   it('refuses nested paths, traversal and unservable types', () => {
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/../package.json')).toBeUndefined()
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/%2e%2e/package.json')).toBeUndefined()
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/sub/safe-mode.html')).toBeUndefined()
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/installer.nsh')).toBeUndefined()
-    expect(resolveDesktopResourceName('dsh-desktop://desktop/')).toBeUndefined()
+    expect(resolveDesktopResourceName('lingdock://desktop/../package.json')).toBeUndefined()
+    expect(resolveDesktopResourceName('lingdock://desktop/%2e%2e/package.json')).toBeUndefined()
+    expect(resolveDesktopResourceName('lingdock://desktop/sub/safe-mode.html')).toBeUndefined()
+    expect(resolveDesktopResourceName('lingdock://desktop/installer.nsh')).toBeUndefined()
+    expect(resolveDesktopResourceName('lingdock://desktop/')).toBeUndefined()
   })
 })
 
 describe('desktopResourceUrl', () => {
   it('builds a desktop URL the resolver accepts, with the query encoded', () => {
     const url = desktopResourceUrl('safe-mode.html', { state: '{"locale":"zh"}', theme: 'dark' })
-    expect(url).toBe('dsh-desktop://desktop/safe-mode.html?state=%7B%22locale%22%3A%22zh%22%7D&theme=dark')
+    expect(url).toBe('lingdock://desktop/safe-mode.html?state=%7B%22locale%22%3A%22zh%22%7D&theme=dark')
     expect(resolveDesktopResourceName(url)).toBe('safe-mode.html')
   })
 })

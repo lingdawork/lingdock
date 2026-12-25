@@ -42,7 +42,7 @@ export function releaseAssetNames(artifactPrefix = 'lingdock') {
   return releaseAssetManifest(artifactPrefix).all
 }
 
-// A complete DSH Desktop runtime is substantially larger than these floors.
+// A complete LingDock runtime is substantially larger than these floors.
 // These catch truncated/corrupt artifacts without pinning normal release sizes.
 const DEFAULT_MINIMUM_BYTES = {
   dmg: 100 * 1024 * 1024,

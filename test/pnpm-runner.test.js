@@ -14,19 +14,19 @@ import {
   runWithLockRecovery,
   sidelinePath,
   suspendGenerationProjectionForPnpm
-} from '../packages/dsh-desktop-market-installer/pnpm-runner.mjs'
+} from '../packages/lingdock-market-installer/pnpm-runner.mjs'
 
 const WINDOWS_LOCK_FAILURE = [
   'Update failed: dshmarket',
-  "error: EPERM: operation not permitted, rename 'C:\\Users\\u\\AppData\\Roaming\\dsh-desktop-dev\\harness\\profiles\\web\\node_modules\\argparse_tmp_19856_4' -> 'C:\\Users\\u\\AppData\\Roaming\\dsh-desktop-dev\\harness\\profiles\\web\\node_modules\\argparse'",
-  '    at Worker.<anonymous> (D:\\AA\\DSH Desktop Dev\\resources\\app\\node_modules\\pnpm\\dist\\pnpm.cjs:104217:22)'
+  "error: EPERM: operation not permitted, rename 'C:\\Users\\u\\AppData\\Roaming\\lingdock-dev\\harness\\profiles\\web\\node_modules\\argparse_tmp_19856_4' -> 'C:\\Users\\u\\AppData\\Roaming\\lingdock-dev\\harness\\profiles\\web\\node_modules\\argparse'",
+  '    at Worker.<anonymous> (D:\\AA\\LingDock Dev\\resources\\app\\node_modules\\pnpm\\dist\\pnpm.cjs:104217:22)'
 ].join('\n')
 
 it('dispatches pnpm through a linked package directory and preserves its exit code', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'pnpm linked entry ')))
   try {
     const linkedPackage = join(root, 'linked installer')
-    await symlink(resolve('packages/dsh-desktop-market-installer'), linkedPackage, 'junction')
+    await symlink(resolve('packages/lingdock-market-installer'), linkedPackage, 'junction')
     const pnpm = join(root, 'fake-pnpm.cjs')
     await writeFile(pnpm, 'console.log("pnpm-dispatched"); process.exitCode = 7;')
     const result = spawnSync(process.execPath, [join(linkedPackage, 'pnpm-runner.mjs'), pnpm, '--version'], {
@@ -37,7 +37,7 @@ it('dispatches pnpm through a linked package directory and preserves its exit co
     expect(result.status).toBe(7)
     // Importing the linked runner as a library must not execute its CLI.
     const imported = spawnSync(process.execPath, ['--input-type=module', '-e',
-      `await import(${JSON.stringify(new URL('../packages/dsh-desktop-market-installer/pnpm-runner.mjs', import.meta.url).href)}); console.log("imported");`
+      `await import(${JSON.stringify(new URL('../packages/lingdock-market-installer/pnpm-runner.mjs', import.meta.url).href)}); console.log("imported");`
     ], { cwd: root, encoding: 'utf8', timeout: 10000 })
     expect(imported.status).toBe(0)
     expect(imported.stdout).toBe('imported\n')
@@ -45,7 +45,7 @@ it('dispatches pnpm through a linked package directory and preserves its exit co
 })
 
 const BLOCKED_TARGET =
-  'C:\\Users\\u\\AppData\\Roaming\\dsh-desktop-dev\\harness\\profiles\\web\\node_modules\\argparse'
+  'C:\\Users\\u\\AppData\\Roaming\\lingdock-dev\\harness\\profiles\\web\\node_modules\\argparse'
 
 const GIT_SHA = 'c36e0d9992d31a81972e8eebe5208eab7d2e7ed3'
 const GIT_EXACT_KEY = `@linxin666/dsh-remote-web-ui@git+ssh://git@github.com/zhu1090093659/dsh-web.git#${GIT_SHA}&path:/packages/dsh-remote-web-ui`
@@ -87,7 +87,7 @@ describe('packaged pnpm runner', () => {
     })
     expect(result.code).toBe(0)
     expect(isolateProjection).not.toHaveBeenCalled()
-    expect(calls[0].options.env.DSH_DESKTOP_REGISTRY_VIEW).toMatch(/registry-view\.mjs$/u)
+    expect(calls[0].options.env.LINGDOCK_REGISTRY_VIEW).toMatch(/registry-view\.mjs$/u)
   })
 
   it('extracts only a safe exact key from pnpm git prepare failures', () => {
@@ -490,7 +490,7 @@ describe('packaged pnpm runner', () => {
     const freed = lines.find((line) => line.startsWith('freed '))
     expect(freed).toContain(BLOCKED_TARGET)
     expect(lines.at(-1)).toContain('succeeded')
-    expect(MARKER).toContain('dsh-desktop')
+    expect(MARKER).toContain('lingdock')
   })
 
   it('reports pnpm\u2019s own failure when the directory cannot be moved either', async () => {

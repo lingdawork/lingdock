@@ -60,12 +60,12 @@ describe('Feishu release notes pipeline', () => {
         env: pythonEnv
       })
 
-      expect(output).toContain("You are DSH Desktop's Release Bot.")
+      expect(output).toContain("You are LingDock's Release Bot.")
       expect(output).toContain('Harness adaptation or upgrades are a user-facing exception')
       expect(output).toContain('Omit this theme without evidence.')
       expect(output).toContain('## LingDock v0.4.0 Release Note')
       expect(output).toContain('📢 大家可以直接在客户端中更新。')
-      expect(output).toContain('📢 You can update directly from the DSH Desktop app.')
+      expect(output).toContain('📢 You can update directly from the LingDock app.')
       expect(output).toContain('<tag-release-note>')
       expect(output).toContain('<commit-details>')
       expect(output).toContain('<diff-statistics>')
@@ -85,7 +85,7 @@ describe('Feishu release notes pipeline', () => {
       const content = readFileSync(tempFile, 'utf8')
       expect(content).toContain('## LingDock v0.4.0 Release Note')
       expect(content).toContain('📢 大家可以直接在客户端中更新。')
-      expect(content).toContain('📢 You can update directly from the DSH Desktop app.')
+      expect(content).toContain('📢 You can update directly from the LingDock app.')
       expect(content).toContain('---')
 
       // Validate passes without error
@@ -117,7 +117,7 @@ describe('Feishu release notes pipeline', () => {
 
 ## LingDock v0.4.0 Release Note
 
-📢 You can update directly from the DSH Desktop app.
+📢 You can update directly from the LingDock app.
 
 **🚀 1. Title**
 

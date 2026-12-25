@@ -233,12 +233,12 @@ describe('GitHub release contract', () => {
       to: 'dsh-loader-dark.gif'
     })
     expect(packageJson.build.extraResources).toContainEqual({
-      from: 'build/dsh-desktop.patch.yml',
-      to: 'dsh-desktop.patch.yml'
+      from: 'build/lingdock.patch.yml',
+      to: 'lingdock.patch.yml'
     })
     expect(packageJson.build.extraResources).toContainEqual({
-      from: 'build/dsh-desktop-safe.patch.yml',
-      to: 'dsh-desktop-safe.patch.yml'
+      from: 'build/lingdock-safe.patch.yml',
+      to: 'lingdock-safe.patch.yml'
     })
     expect(packageJson.build.extraResources).toContainEqual({
       from: 'build/web-import.html',
@@ -345,7 +345,7 @@ describe('GitHub release contract', () => {
       appId: string
       productName: string
       directories: { output: string }
-      extraMetadata: { dshDesktopChannel: string }
+      extraMetadata: { lingdockChannel: string }
       artifactName: string
       nsis: { artifactName: string }
     }
@@ -362,7 +362,7 @@ describe('GitHub release contract', () => {
     expect(developmentConfig.appId).toBe('ai.lingda.lingdock.desktop.dev')
     expect(developmentConfig.productName).toBe('LingDock Dev')
     expect(developmentConfig.directories.output).toBe('dist-dev')
-    expect(developmentConfig.extraMetadata.dshDesktopChannel).toBe('development')
+    expect(developmentConfig.extraMetadata.lingdockChannel).toBe('development')
     expect(developmentConfig.artifactName).toBe('lingdock-dev-${os}-${arch}.${ext}')
     expect(developmentConfig.nsis.artifactName).toBe('lingdock-dev-windows-${arch}-setup.${ext}')
   })
@@ -404,7 +404,7 @@ describe('GitHub release contract', () => {
     expect(workflow).toContain('$process.Kill($true)')
     const acceptance = await readFile(path.join(projectRoot, 'scripts/verify/check-workbench-install.mjs'), 'utf8')
     expect(acceptance).toContain('Packaged Windows Harness smoke test passed.')
-    expect(acceptance).toContain('window.dshDesktopBoot.ready()')
+    expect(acceptance).toContain('window.lingdockBoot.ready()')
     expect(acceptance).toContain("rpc('workspace/create'")
     expect(acceptance).toContain("rpc('session/create'")
     expect(acceptance).toContain('readyAfter20Seconds: true')

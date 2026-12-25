@@ -18,7 +18,7 @@ const settingsModelsClient = path.join(
  * patch no longer carries it. Assert against the composed package instead: the
  * behavior still has to be there, and the patch still has to stay out of it.
  */
-describe('DSH Desktop available-model picker', () => {
+describe('LingDock available-model picker', () => {
   it('ships one state-driven select-all toggle', async () => {
     const client = await readFile(settingsModelsClient, 'utf8')
 
@@ -44,7 +44,7 @@ describe('DSH Desktop available-model picker', () => {
   })
 })
 
-describe('DSH Desktop native model image-input declarations', () => {
+describe('LingDock native model image-input declarations', () => {
   it.each(['inputModalities', 'input'])('toggles %s through the native checkbox while preserving other capabilities', async field => {
     const initial = { id: 'vision', [field]: ['text', 'image'], contextWindow: 128000, reasoningEfforts: { high: 'wire' }, imagePixelBudget: 1000, imageTargetBytes: 4000, imageMaxBytes: 8000 }
     const ui = await modelControls(initial)

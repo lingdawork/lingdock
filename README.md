@@ -2,12 +2,11 @@
 
 跨平台桌面 Agent 客户端：基于 DeepSeek Harness 运行时，装完即用。
 
-> 灵坞 LingDock（原名 DSH Desktop / `dsh-desktop`）是第三方开源桌面宿主，与 DeepSeek / 深度求索不存在隶属、合作、授权或背书关系；DeepSeek Harness 及相关标识归其权利人所有。
+> 灵坞 LingDock 是第三方开源桌面宿主，与 DeepSeek / 深度求索不存在隶属、合作、授权或背书关系；DeepSeek Harness 及相关标识归其权利人所有。
 
 - 中文名：**灵坞**
 - 英文名：**LingDock**
 - 仓库：[lingdawork/lingdock](https://github.com/lingdawork/lingdock)
-- 兼容旧名：`DSH Desktop`、`dsh-desktop`（搜索、脚本与旧文档仍可识别）
 
 ## 是什么
 

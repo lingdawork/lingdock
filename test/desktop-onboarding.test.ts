@@ -6,7 +6,7 @@ import vm from 'node:vm'
 import { describe, expect, it, vi } from 'vitest'
 import { patchPath, projectRoot } from './patch-path'
 // @ts-expect-error Local host plugins are authored as ESM JavaScript.
-import { Config as HostConfig, apply as applyHost } from '../packages/dsh-desktop-onboarding/index.js'
+import { Config as HostConfig, apply as applyHost } from '../packages/lingdock-onboarding/index.js'
 
 interface Registration {
   config: {
@@ -106,7 +106,7 @@ function createPrimitiveStub() {
 
 function loadPlugin(fetchImpl?: typeof fetch, showNotice = false, productName?: string) {
   const source = readFileSync(
-    path.join(projectRoot, 'packages', 'dsh-desktop-onboarding', 'client.js'),
+    path.join(projectRoot, 'packages', 'lingdock-onboarding', 'client.js'),
     'utf8'
   )
   let definition: {
@@ -206,10 +206,10 @@ function createCtx(overrides: Partial<CtxHarness> = {}): { ctx: CtxHarness; regi
   return { ctx, registrations }
 }
 
-describe('DSH Desktop onboarding wizard', () => {
+describe('LingDock onboarding wizard', () => {
   it('shows a single notice modal that links straight to the models settings', () => {
     const source = readFileSync(
-      path.join(projectRoot, 'packages', 'dsh-desktop-onboarding', 'client.js'),
+      path.join(projectRoot, 'packages', 'lingdock-onboarding', 'client.js'),
       'utf8'
     )
     expect(source).toContain("'/api/desktop-onboarding/acknowledge'")
@@ -234,13 +234,13 @@ describe('DSH Desktop onboarding wizard', () => {
     const [onboardingRegistration] = onboardingRegistrations
     expect(onboardingRegistration).toBeDefined()
     const { config } = onboardingRegistration as Registration
-    expect(config.id).toBe('dsh-desktop-onboarding')
+    expect(config.id).toBe('lingdock-onboarding')
     expect(config.order).toBe(0)
     expect(typeof config.inject).toBe('function')
 
     expect(appended).toHaveLength(1)
     const [styleTag] = appended
-    expect(styleTag?.id).toBe('dsh-desktop-onboarding-style')
+    expect(styleTag?.id).toBe('lingdock-onboarding-style')
   })
 
   it('uses components exported by the installed UI primitives', () => {
@@ -257,7 +257,7 @@ describe('DSH Desktop onboarding wizard', () => {
     const get = vi.fn(() => ({}))
     const { ctx, registrations } = createCtx({ configForms: { get, describe: () => ({}) } })
     plugin.apply(ctx)
-    expect(get).toHaveBeenCalledWith('dsh-desktop-onboarding')
+    expect(get).toHaveBeenCalledWith('lingdock-onboarding')
     expect(registrations).toHaveLength(1)
   })
 
@@ -332,7 +332,7 @@ describe('DSH Desktop onboarding wizard', () => {
   })
 })
 
-describe('DSH Desktop onboarding composition', () => {
+describe('LingDock onboarding composition', () => {
   it('shows the first-run notice at launch rather than only on a blank conversation', async () => {
     const [patch, installed] = await Promise.all([
       readFile(patchPath('@deepseek-ai/dsh-client-ui-settings-general'), 'utf8'),
@@ -349,22 +349,22 @@ describe('DSH Desktop onboarding composition', () => {
 
   it('is mounted by the desktop profile patch yml', async () => {
     const patch = await readFile(
-      path.join(projectRoot, 'build', 'dsh-desktop.patch.yml'),
+      path.join(projectRoot, 'build', 'lingdock.patch.yml'),
       'utf8'
     )
     const normalized = patch.replaceAll('\r\n', '\n')
-    expect(normalized).toMatch(/- id: dsh-desktop-onboarding\n      name: dsh-desktop-onboarding/u)
+    expect(normalized).toMatch(/- id: lingdock-onboarding\n      name: lingdock-onboarding/u)
   })
 
   it('declares a file dependency from the root manifest', async () => {
     const manifest = await readFile(path.join(projectRoot, 'package.json'), 'utf8')
     const parsed = JSON.parse(manifest) as { dependencies?: Record<string, string> }
-    expect(parsed.dependencies?.['dsh-desktop-onboarding']).toBe('file:packages/dsh-desktop-onboarding')
+    expect(parsed.dependencies?.['lingdock-onboarding']).toBe('file:packages/lingdock-onboarding')
   })
 
   it('declares the renderer that provides its slots service as a direct client dependency', async () => {
     const manifest = await readFile(
-      path.join(projectRoot, 'packages', 'dsh-desktop-onboarding', 'package.json'),
+      path.join(projectRoot, 'packages', 'lingdock-onboarding', 'package.json'),
       'utf8'
     )
     const parsed = JSON.parse(manifest) as { dsh?: { client?: { inject?: string[] } } }
@@ -373,11 +373,11 @@ describe('DSH Desktop onboarding composition', () => {
 
   it('is reachable from the @deepseek-ai/dsh dependency closure', async () => {
     const dshPatch = await readFile(patchPath('@deepseek-ai/dsh'), 'utf8')
-    expect(dshPatch).toContain('+    "dsh-desktop-onboarding": "0.1.0",')
+    expect(dshPatch).toContain('+    "lingdock-onboarding": "0.1.0",')
   })
 })
 
-describe('DSH Desktop onboarding host eligibility', () => {
+describe('LingDock onboarding host eligibility', () => {
   function createHostHarness() {
     const configure = vi.fn(() => () => undefined)
     const fiber = { uid: 1 }

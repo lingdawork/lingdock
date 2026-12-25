@@ -63,14 +63,14 @@ async function main() {
     join(home, 'unused-runtime')
   ], {
     cwd: profile,
-    env: { ...process.env, DSH_HOME: join(home, 'harness'), DSH_DESKTOP_PROFILE: 'desktop', DSH_DESKTOP_PATCH_FILE: patchFile, ELECTRON_RUN_AS_NODE: '1' },
+    env: { ...process.env, DSH_HOME: join(home, 'harness'), LINGDOCK_PROFILE: 'desktop', LINGDOCK_PATCH_FILE: patchFile, ELECTRON_RUN_AS_NODE: '1' },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
     windowsHide: true,
     detached: process.platform === 'win32'
   })
 
   const secret = randomBytes(32).toString('base64url')
-  const cookie = `dsh-desktop-session=${secret}`
+  const cookie = `lingdock-session=${secret}`
   let handedOff = false
   let output = ''
   let launchError

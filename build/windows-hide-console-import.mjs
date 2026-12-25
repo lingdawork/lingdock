@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
  * it in-process. Subprocess env scrubbing strips `DSH_*`, so targets such as
  * Codex do not inherit the marker.
  */
-export const HIDDEN_CONSOLE_ENV = 'DSH_DESKTOP_HIDDEN_CONSOLE'
+export const HIDDEN_CONSOLE_ENV = 'LINGDOCK_HIDDEN_CONSOLE'
 
 /**
  * Add the Windows no-console flag (CREATE_NO_WINDOW) without overriding an explicit choice.

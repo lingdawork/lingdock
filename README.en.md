@@ -2,12 +2,11 @@
 
 A cross-platform desktop client for the DeepSeek Harness runtime — install and start working.
 
-> LingDock (灵坞, formerly DSH Desktop / `dsh-desktop`) is an independent open-source desktop host. It is not affiliated with, authorized, sponsored by, or endorsed by DeepSeek. DeepSeek Harness and its marks belong to their respective owners.
+> LingDock (灵坞) is an independent open-source desktop host. It is not affiliated with, authorized, sponsored by, or endorsed by DeepSeek. DeepSeek Harness and its marks belong to their respective owners.
 
 - Chinese name: **灵坞**
 - English name: **LingDock**
 - Repository: [lingdawork/lingdock](https://github.com/lingdawork/lingdock)
-- Legacy names: `DSH Desktop`, `dsh-desktop` (still recognized in search, scripts, and older docs)
 
 ## What it is
 

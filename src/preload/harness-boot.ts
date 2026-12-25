@@ -14,7 +14,7 @@ export function installHarnessBootBridge(onFailure?: () => void): ((message: unk
     onFailure?.()
     return registered.then(() => ipcRenderer.invoke(HARNESS_BOOT_FAILED_CHANNEL, message.slice(0, 20_000), documentId))
   }
-  contextBridge.exposeInMainWorld('dshDesktopBoot', {
+  contextBridge.exposeInMainWorld('lingdockBoot', {
     ready: async (): Promise<HarnessBootPayload> => {
       await registered
       const payload: HarnessBootPayload = await ipcRenderer.invoke(HARNESS_BOOT_CHANNEL)

@@ -48,15 +48,15 @@ index bc5bba4..34aec5f 100644
 +  "optionalDependencies": {
 +    "@deepseek-ai/dsh-deepseek-account": "0.2.3-alpha.3",
 +    "dsh-ppt-composer": "0.1.1-rc.2",
-+    "dsh-desktop-client-ui": "0.1.0",
-+    "dsh-desktop-hmr-fallback": "0.1.0",
-+    "dsh-desktop-log-bridge": "0.1.0",
-+    "dsh-desktop-market-installer": "0.1.0",
-+    "dsh-desktop-preset-transfer": "0.1.0",
++    "lingdock-client-ui": "0.1.0",
++    "lingdock-hmr-fallback": "0.1.0",
++    "lingdock-log-bridge": "0.1.0",
++    "lingdock-market-installer": "0.1.0",
++    "lingdock-preset-transfer": "0.1.0",
 +    "react-dom": "18.3.1",
-+    "dsh-desktop-onboarding": "0.1.0",
-+    "dsh-desktop-workbenches": "0.1.0",
-+    "dsh-desktop-office": "0.1.0"
++    "lingdock-onboarding": "0.1.0",
++    "lingdock-workbenches": "0.1.0",
++    "lingdock-office": "0.1.0"
 +  },
    "devDependencies": {
      "@deepseek-ai/dsh-brand": "0.2.3-alpha.3",

@@ -9,10 +9,10 @@ import { readInstallationPlugins } from '../../src/host/installation-plugins'
 it('uses only explicit application declarations, excludes them in Safe Mode and validates metadata', async () => {
   const root = await mkdtemp(join(tmpdir(), 'desktop-host-declarations-'))
   try {
-    await writeFile(join(root, 'package.json'), JSON.stringify({ dshDesktopHostPlugins: ['fixture-host', 'fixture-host'] }))
+    await writeFile(join(root, 'package.json'), JSON.stringify({ lingdockHostPlugins: ['fixture-host', 'fixture-host'] }))
     expect(readInstallationPlugins(root, false)?.names).toEqual(['fixture-host'])
     expect(readInstallationPlugins(root, true)).toBeUndefined()
-    await writeFile(join(root, 'package.json'), JSON.stringify({ dshDesktopHostPlugins: ['../escape'] }))
+    await writeFile(join(root, 'package.json'), JSON.stringify({ lingdockHostPlugins: ['../escape'] }))
     expect(() => readInstallationPlugins(root, false)).toThrow('bare package names')
   } finally { await rm(root, { recursive: true, force: true }) }
 })
@@ -26,7 +26,7 @@ it('resolves declared host plugins through real Harness interception and preserv
     await mkdir(plugin, { recursive: true })
     await mkdir(join(app, 'node_modules/fixture-host'), { recursive: true })
     await mkdir(join(app, 'node_modules/undeclared-host'), { recursive: true })
-    await writeFile(join(app, 'package.json'), JSON.stringify({ name: 'product', dshDesktopHostPlugins: ['fixture-host'] }))
+    await writeFile(join(app, 'package.json'), JSON.stringify({ name: 'product', lingdockHostPlugins: ['fixture-host'] }))
     for (const name of ['fixture-host', 'undeclared-host']) {
       const dir = join(app, 'node_modules', name)
       await writeFile(join(dir, 'package.json'), JSON.stringify({ name, version: '1.0.0', type: 'module', exports: { '.': './index.js', './client': './client.js', './preset': './preset.js' } }))

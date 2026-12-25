@@ -246,11 +246,11 @@ describe('desktop shortcuts', () => {
   })
 
   it('marks the new shell document for native shortcuts', () => {
-    const root: { dataset: { platform?: string, dshDesktopWebShortcuts?: string } } = {
-      dataset: { dshDesktopWebShortcuts: 'true' }
+    const root: { dataset: { platform?: string, lingdockWebShortcuts?: string } } = {
+      dataset: { lingdockWebShortcuts: 'true' }
     }
     applyDesktopPlatform(root, 'darwin')
     expect(root.dataset.platform).toBe('darwin')
-    expect(root.dataset.dshDesktopWebShortcuts).toBeUndefined()
+    expect(root.dataset.lingdockWebShortcuts).toBeUndefined()
   })
 })

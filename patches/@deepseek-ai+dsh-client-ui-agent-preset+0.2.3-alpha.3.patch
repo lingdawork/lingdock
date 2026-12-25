@@ -13,12 +13,12 @@ index 31886d2..3c09866 100644
 +				import: "导入", export: "导出预设", search: "搜索预设", awesome: "Awesome preset",
 +				trust: "自定义预设可以使用与 Agent 相同权限的工具和命令。请只导入可信来源。",
 +				rename: "预设 ID", conflict: "该 ID 已存在，请换一个名称。", install: "安装并在重启后启用",
-+				restart: "预设已导入。重启 DSH Desktop 后生效。", cancel: "取消"
++				restart: "预设已导入。重启 LingDock 后生效。", cancel: "取消"
 +			} : {
 +				import: "Import", export: "Export preset", search: "Search presets", awesome: "Awesome preset",
 +				trust: "Custom presets can run tools and commands with the same permissions as the Agent. Import only from trusted sources.",
 +				rename: "Preset ID", conflict: "This ID already exists. Choose another name.", install: "Install and enable after restart",
-+				restart: "Preset imported. Restart DSH Desktop to use it.", cancel: "Cancel"
++				restart: "Preset imported. Restart LingDock to use it.", cancel: "Cancel"
 +			};
 +			const [search, setSearch] = (0, react.useState)("");
 +			const [importFile, setImportFile] = (0, react.useState)(null);

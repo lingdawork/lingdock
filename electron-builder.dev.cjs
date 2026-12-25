@@ -11,7 +11,7 @@ module.exports = {
   extraMetadata: {
     name: 'lingdock-dev',
     productName: 'LingDock Dev',
-    dshDesktopChannel: 'development'
+    lingdockChannel: 'development'
   },
   artifactName: 'lingdock-dev-${os}-${arch}.${ext}',
   linux: {

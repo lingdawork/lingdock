@@ -22,7 +22,7 @@ async function createFixture(root) {
   const x64Zip = await writeFixture(root, 'lingdock-mac-x64.zip', Buffer.from('PK-x64'))
   const windows = await writeFixture(root, 'lingdock-windows-x64-setup.exe', Buffer.from('MZ-win'))
   for (const [suffix, platform, arch] of [['mac-arm64', 'darwin', 'arm64'], ['mac-x64', 'darwin', 'x64'], ['windows-x64', 'win32', 'x64']]) {
-    await writeFile(path.join(root, 'dsh-desktop-' + suffix + '.runtime.json'), JSON.stringify({
+    await writeFile(path.join(root, 'lingdock-' + suffix + '.runtime.json'), JSON.stringify({
       schemaVersion: 1, release: '1.2.3', stage: 'signed', platform, arch,
       requirementsSha256: 'a'.repeat(64), files: [], packages: [], requiredPayloads: []
     }))

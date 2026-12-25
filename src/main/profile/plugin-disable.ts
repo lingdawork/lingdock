@@ -6,7 +6,7 @@ import {
   readMarketState,
   removePatchRowOverrides,
   setPluginDisabled
-} from 'dsh-desktop-market-installer/plugin-state'
+} from 'lingdock-market-installer/plugin-state'
 import { bundleEntryIds } from './patch-layer'
 import { profileCordisPatchPath, profilePackageJsonPath } from '../recovery/plugin-recovery'
 

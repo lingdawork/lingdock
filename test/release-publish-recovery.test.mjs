@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 const workflow = parse(readFileSync('.github/workflows/release.yml', 'utf8'))
 const { jobs } = workflow
-const updateStrategy = JSON.parse(readFileSync('package.json', 'utf8')).dshDesktopUpdates?.strategy ?? 'policy'
+const updateStrategy = JSON.parse(readFileSync('package.json', 'utf8')).lingdockUpdates?.strategy ?? 'policy'
 function enabled(job, inputs = {}, results = {}, ref = 'refs/heads/main', event = 'workflow_dispatch') {
   const expression = jobs[job].if.replace(/needs[.]([a-z0-9]+(?:-[a-z0-9]+)+)/g, (_, name) => `needs['${name}']`)
   return runInNewContext(expression, {

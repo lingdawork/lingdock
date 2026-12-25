@@ -5,7 +5,7 @@
 Desktop 的运行安装根目录（Host argv[2]）的 package.json 可声明：
 
 ```json
-{ "dshDesktopHostPlugins": ["@example/desktop-plugin"] }
+{ "lingdockHostPlugins": ["@example/desktop-plugin"] }
 ```
 
 该字段只接受裸包名数组；重复项合并，非法值在启动时失败。下游必须自行安装这些包，并在打包后的运行安装根目录保留这份元数据及对应 node_modules。开发仓库声明而打包时丢弃元数据不会生效。在普通模式下，该声明既授予 Host 作用域解析可见性，也会由主进程写入普通模式 `desktop-product.patch.yml` 并启用这些插件（覆盖该范围仍以显式 Profile/产品 patch 为准）。Profile 自己的同名字段不被读取。Safe Mode 在解析作用域与 `desktop-product.patch.yml` 两处均完全忽略该声明，保留上游核心安装锚点，不创建共享 profiles/node_modules。

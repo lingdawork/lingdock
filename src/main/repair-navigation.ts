@@ -6,7 +6,7 @@ interface NavigationStorage {
 
 export const REPAIR_NAVIGATION_KEYS = [
   'dsh.sessions.current',
-  'dsh-desktop-workbenches.native-location.v1'
+  'lingdock-workbenches.native-location.v1'
 ] as const
 const RETURN_NAVIGATION = 'dsh.desktop.repair-return-navigation.v1'
 

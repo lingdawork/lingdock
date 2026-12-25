@@ -11,7 +11,7 @@ import {
 } from '../../src/main/shell/product-patch'
 
 const declared = {
-  dshDesktopHostPlugins: ['dsh-desktop-enterprise', '@example/desktop-plugin', 'dsh-desktop-enterprise']
+  lingdockHostPlugins: ['lingdock-enterprise', '@example/desktop-plugin', 'lingdock-enterprise']
 }
 
 interface OverlayInsertEntry {
@@ -37,22 +37,22 @@ describe('explicit Desktop product plugin selection', () => {
     null,
     {},
     [],
-    { dependencies: { 'dsh-desktop-enterprise': '*' } }
+    { dependencies: { 'lingdock-enterprise': '*' } }
   ])('does not activate enterprise from incidental dependencies: %j', metadata => {
     const parsed = parse(buildDesktopProductPatch(metadata), { logLevel: 'silent' }) as unknown[]
-    expect(insertRows(parsed).some(row => row.name === 'dsh-desktop-enterprise')).toBe(false)
+    expect(insertRows(parsed).some(row => row.name === 'lingdock-enterprise')).toBe(false)
   })
 
   it('mounts each declared host plugin once and produces valid YAML for scoped packages', async () => {
     const home = await mkdtemp(join(tmpdir(), 'desktop-product-selection-'))
     try {
       const file = await writeDesktopProductPatch(home, 'desktop', {
-        dshDesktopHostPlugins: [...declared.dshDesktopHostPlugins, '@valid/scoped-plugin~1.0']
+        lingdockHostPlugins: [...declared.lingdockHostPlugins, '@valid/scoped-plugin~1.0']
       })
       const entries = loadOverlayPatches('test', file)
       const rows = insertRows(entries)
-      expect(rows.filter(row => row.name === 'dsh-desktop-enterprise')).toEqual([
-        { id: 'dsh-desktop-enterprise', name: 'dsh-desktop-enterprise' }
+      expect(rows.filter(row => row.name === 'lingdock-enterprise')).toEqual([
+        { id: 'lingdock-enterprise', name: 'lingdock-enterprise' }
       ])
       expect(rows.filter(row => row.name === '@example/desktop-plugin')).toEqual([
         { id: '@example/desktop-plugin', name: '@example/desktop-plugin' }
@@ -60,9 +60,9 @@ describe('explicit Desktop product plugin selection', () => {
       expect(rows.filter(row => row.name === '@valid/scoped-plugin~1.0')).toEqual([
         { id: '@valid/scoped-plugin~1.0', name: '@valid/scoped-plugin~1.0' }
       ])
-      expect(rows.find(row => row.id === 'dsh-desktop-workbenches')).toEqual({
-        id: 'dsh-desktop-workbenches',
-        name: 'dsh-desktop-workbenches',
+      expect(rows.find(row => row.id === 'lingdock-workbenches')).toEqual({
+        id: 'lingdock-workbenches',
+        name: 'lingdock-workbenches',
         config: { root: { __jsExpr: "dshHomePath('desktop-workbenches')" } }
       })
       expect(rows.find(row => row.id === 'dsh-ppt-composer')).toEqual({
@@ -76,7 +76,7 @@ describe('explicit Desktop product plugin selection', () => {
   })
 
   it.each([
-    'dsh-desktop-enterprise',
+    'lingdock-enterprise',
     123,
     [123],
     [null],
@@ -84,14 +84,14 @@ describe('explicit Desktop product plugin selection', () => {
     ['../escape'],
     ['UPPER'],
     ['@bad/name\n- id: evil']
-  ])('fails closed on malformed dshDesktopHostPlugins declaration %j', async invalid => {
+  ])('fails closed on malformed lingdockHostPlugins declaration %j', async invalid => {
     const home = await mkdtemp(join(tmpdir(), 'desktop-product-selection-'))
     try {
-      const metadata = { dshDesktopHostPlugins: invalid }
+      const metadata = { lingdockHostPlugins: invalid }
       expect(() => buildDesktopProductPatch(metadata)).toThrow('bare package names')
       await expect(writeDesktopProductPatch(home, 'desktop', metadata)).rejects.toThrow('bare package names')
       const safe = await writeDesktopProductPatch(home, 'safe', metadata)
-      expect(insertRows(loadOverlayPatches('test', safe)).map(row => row.name)).toEqual(['dsh-desktop-client-ui'])
+      expect(insertRows(loadOverlayPatches('test', safe)).map(row => row.name)).toEqual(['lingdock-client-ui'])
     } finally {
       await rm(home, { recursive: true, force: true })
     }
@@ -102,11 +102,11 @@ describe('explicit Desktop product plugin selection', () => {
     try {
       expect(DESKTOP_SAFE_PRODUCT_PATCH.endsWith('\n')).toBe(true)
       expect(insertRows(parse(DESKTOP_SAFE_PRODUCT_PATCH) as unknown[]).map(row => row.name)).toEqual([
-        'dsh-desktop-client-ui'
+        'lingdock-client-ui'
       ])
       const normal = await writeDesktopProductPatch(home, 'desktop', declared, { skipBlockingHmr: true })
       const normalEntries = loadOverlayPatches('test', normal)
-      expect(insertRows(normalEntries).some(row => row.name === 'dsh-desktop-enterprise')).toBe(true)
+      expect(insertRows(normalEntries).some(row => row.name === 'lingdock-enterprise')).toBe(true)
       expect(normalEntries.find(entry => (entry as { id?: string }).id === 'hmr')).toEqual({
         id: 'hmr',
         disabled: true
@@ -114,7 +114,7 @@ describe('explicit Desktop product plugin selection', () => {
 
       const safe = await writeDesktopProductPatch(home, 'safe', declared)
       const safeEntries = loadOverlayPatches('test', safe)
-      expect(insertRows(safeEntries).map(row => row.name)).toEqual(['dsh-desktop-client-ui'])
+      expect(insertRows(safeEntries).map(row => row.name)).toEqual(['lingdock-client-ui'])
     } finally {
       await rm(home, { recursive: true, force: true })
     }
