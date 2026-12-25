@@ -20,19 +20,17 @@
 - 仓库与包元数据：`package.json` 的 `name`、`version`、描述、仓库地址、关键词与发布仓库；`package-lock.json` 顶层元数据同步。
 - 更新源：`src/main/update/update-config.ts` 改为 `https://github.com/lingdawork/lingdock/releases/latest/download/`。
 - 应用显示名：`dshDesktopIdentity.productName` 与 `extraMetadata.productName` 改为 `灵坞 LingDock`；构建 `productName` 改为 `LingDock`，开发包为 `LingDock Dev`。
+- 应用标识与产物：`build.appId` 改为 `ai.lingda.lingdock.desktop`，开发包为 `ai.lingda.lingdock.desktop.dev`；安装包/归档前缀改为 `lingdock-*` / `lingdock-dev-*`；Linux 可执行文件名改为 `lingdock` / `lingdock-dev`。
 
 ## 有意保持不变
 
-- `build.appId`：`ai.lingda.dsh.desktop`（开发包 `io.dsh.desktop.dev`）。
-- 用户数据目录：`lingda-dsh-desktop` / `lingda-dsh-desktop-dev`。
-- 安装包与归档文件名前缀：`dsh-desktop-*` / `dsh-desktop-dev-*`。
-- Linux 可执行文件名：`dsh-desktop` / `dsh-desktop-dev`。
+- 用户数据目录：仍保留 `lingda-dsh-desktop` / `lingda-dsh-desktop-dev`，避免已有安装升级后丢失会话与设置。
 - 内部包名、补丁 id、协议名与目录（如 `packages/dsh-desktop-*`、`dsh-desktop://`、`build/dsh-desktop.patch.yml`）。
 
-这些属于升级链路与运行时契约，不在首轮品牌展示改动里切换；如果后续要做彻底技术更名，需另立迁移版本，保留旧数据目录迁移与更新源过渡。
+这些属于升级链路与运行时契约，不在本轮统一范围内；如果后续要做彻底技术更名，需另立迁移版本，保留旧数据目录迁移与更新源过渡。
 
 ## 后续
 
-1. 在 GitHub 与 Gitee 将仓库重命名为 `lingdock`，并更新默认分支远端。
-2. 处理已有 `feat/lingwu-m0` 分支：它包含另一套早期命名（Lingda Dock / `lingwu` / `1.0.0` / 新 appId）。合并前需统一到本文件命名，不能直接把 appId 或数据目录覆盖到 0.13.x 升级线。
-3. 等 0.13.0 打包与实机验证通过后，再考虑把安装包文件名与 Linux 可执行名迁到 `lingdock-*`。
+1. 仓库已在 GitHub 与 Gitee 更名为 `lingdock`，并更新默认分支远端。
+2. `feat/lingdock-m0` 分支的展示名、包名、产物名、appId、HarmonyOS bundle 与 native bridge 标识已统一到 `灵坞 / LingDock / lingdock`。
+3. 等 0.13.0 打包与实机验证通过后再发布；数据目录切换需单独做迁移。

@@ -31,10 +31,10 @@ async function fixture(directory, prefix) {
 describe('generic release product API', () => {
   it('retains exact default names and accepts a separate portable product prefix', () => {
     expect(releaseAssetNames()).toEqual([
-      'dsh-desktop-mac-arm64.dmg', 'dsh-desktop-mac-arm64.zip', 'dsh-desktop-mac-arm64.zip.blockmap',
-      'dsh-desktop-mac-x64.dmg', 'dsh-desktop-mac-x64.zip', 'dsh-desktop-mac-x64.zip.blockmap',
-      'dsh-desktop-windows-x64-setup.exe', 'dsh-desktop-windows-x64-setup.exe.blockmap', 'latest-mac.yml', 'latest.yml',
-      'dsh-desktop-mac-arm64.runtime.json', 'dsh-desktop-mac-x64.runtime.json', 'dsh-desktop-windows-x64.runtime.json'
+      'lingdock-mac-arm64.dmg', 'lingdock-mac-arm64.zip', 'lingdock-mac-arm64.zip.blockmap',
+      'lingdock-mac-x64.dmg', 'lingdock-mac-x64.zip', 'lingdock-mac-x64.zip.blockmap',
+      'lingdock-windows-x64-setup.exe', 'lingdock-windows-x64-setup.exe.blockmap', 'latest-mac.yml', 'latest.yml',
+      'lingdock-mac-arm64.runtime.json', 'lingdock-mac-x64.runtime.json', 'lingdock-windows-x64.runtime.json'
     ])
     expect(releaseAssetNames('example-desktop-2')[0]).toBe('example-desktop-2-mac-arm64.dmg')
     for (const prefix of invalidPrefixes) expect(() => releaseAssetNames(prefix), JSON.stringify(prefix)).toThrow('prefix')
@@ -47,7 +47,7 @@ describe('generic release product API', () => {
       const options = { minimumBytes, artifactPrefix: 'sample-desktop' }
       await fixture(root, options.artifactPrefix)
       await expect(verifyReleaseAssets(root, '1.2.3', options)).resolves.toBeUndefined()
-      await expect(verifyReleaseAssets(root, '1.2.3', { minimumBytes })).rejects.toThrow('dsh-desktop-mac-arm64.dmg')
+      await expect(verifyReleaseAssets(root, '1.2.3', { minimumBytes })).rejects.toThrow('lingdock-mac-arm64.dmg')
       await expect(verifyReleaseAssets(root, '1.2.4', options)).rejects.toThrow('does not describe')
       await expect(verifyReleaseAssets(root, '1.2.3', { artifactPrefix: options.artifactPrefix })).rejects.toThrow('unexpectedly small')
       const feed = path.join(root, 'latest-mac.yml')
@@ -75,7 +75,7 @@ describe('generic release product API', () => {
     const script = 'scripts/verify/verify-release-assets.mjs'
     const run = args => spawnSync('node', [script, 'missing-release-directory', '1.2.3', ...args], { encoding: 'utf8' })
     expect(run(['--artifact-prefix', 'sample']).stderr).toContain('sample-mac-arm64.dmg')
-    expect(run([]).stderr).toContain('dsh-desktop-mac-arm64.dmg')
+    expect(run([]).stderr).toContain('lingdock-mac-arm64.dmg')
     for (const prefix of invalidPrefixes) {
       const result = run(['--artifact-prefix', prefix])
       expect(result.status).not.toBe(0)

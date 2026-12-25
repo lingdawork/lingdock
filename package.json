@@ -22,7 +22,6 @@
     "desktop",
     "agent",
     "lingdock",
-    "lingwu",
     "dsh-desktop"
   ],
   "scripts": {
@@ -327,7 +326,7 @@
     "koffi": "3.1.5"
   },
   "build": {
-    "appId": "ai.lingda.dsh.desktop",
+    "appId": "ai.lingda.lingdock.desktop",
     "productName": "LingDock",
     "asar": true,
     "asarUnpack": [
@@ -508,7 +507,7 @@
       }
     ],
     "detectUpdateChannel": false,
-    "artifactName": "dsh-desktop-${os}-${arch}.${ext}",
+    "artifactName": "lingdock-${os}-${arch}.${ext}",
     "mac": {
       "notarize": false,
       "category": "public.app-category.developer-tools",
@@ -559,11 +558,11 @@
           ]
         }
       ],
-      "executableName": "dsh-desktop",
+      "executableName": "lingdock",
       "maintainer": "lingda-ai",
       "icon": "build/app-icon.png",
       "category": "Utility",
-      "artifactName": "dsh-desktop-linux-${arch}-${version}.${ext}"
+      "artifactName": "lingdock-linux-${arch}-${version}.${ext}"
     },
     "win": {
       "icon": "build/icon.ico",
@@ -585,7 +584,7 @@
       ]
     },
     "nsis": {
-      "artifactName": "dsh-desktop-windows-${arch}-setup.${ext}",
+      "artifactName": "lingdock-windows-${arch}-setup.${ext}",
       "include": "build/installer.nsh",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,

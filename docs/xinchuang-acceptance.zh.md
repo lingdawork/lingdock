@@ -21,7 +21,7 @@
 
 | 编号 | 步骤 | 判定 | 证据 |
 |---|---|---|---|
-| I-1 | `dpkg -i dsh-desktop-linux-x64-*.deb` 无报错 | 退出码 0 | 命令输出 |
+| I-1 | `dpkg -i lingdock-linux-x64-*.deb` 无报错 | 退出码 0 | 命令输出 |
 | I-2 | 缺依赖时 `apt -f install` 能补齐 | 无「无法定位软件包」 | `apt-cache policy` 输出 |
 | I-3 | 安装后应用图标出现在开始菜单 | 能点开 | 截图 |
 | I-4 | 安装目录与用户数据目录分离 | 升级不覆盖 `~/.config/lingda-dsh-desktop` | `ls -la` |
