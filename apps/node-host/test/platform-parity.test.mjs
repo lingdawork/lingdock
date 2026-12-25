@@ -9,7 +9,7 @@ const root = join(here, '..', '..', '..')
 const contract = readFileSync(join(root, 'src/shared/platform/platform-host.ts'), 'utf8')
 const electronHost = readFileSync(join(root, 'src/main/platform/electron-platform-host.ts'), 'utf8')
 const arkwebHost = readFileSync(join(root, 'apps/web-bridge/arkweb-platform-host.ts'), 'utf8')
-const shim = readFileSync(join(root, 'apps/web-bridge/lingda-native.ts'), 'utf8')
+const shim = readFileSync(join(root, 'apps/web-bridge/lingdock-native.ts'), 'utf8')
 
 const surface = contract.slice(contract.indexOf('export interface PlatformHost'), contract.indexOf('export const PLATFORM_METHODS'))
 const methods = [...surface.matchAll(/^\s{2}([a-z][a-zA-Z]+)\(/gm)].map((m) => m[1])

@@ -25,14 +25,12 @@
 ## 有意保持不变
 
 - 用户数据目录：仍保留 `lingda-dsh-desktop` / `lingda-dsh-desktop-dev`，避免已有安装升级后丢失会话与设置。
-- 安装包与归档文件名前缀：`dsh-desktop-*` / `lingdock-dev-*`。
-- Linux 可执行文件名：`dsh-desktop` / `dsh-desktop-dev`。
 - 内部包名、补丁 id、协议名与目录（如 `packages/dsh-desktop-*`、`dsh-desktop://`、`build/dsh-desktop.patch.yml`）。
 
-这些属于升级链路与运行时契约，不在首轮品牌展示改动里切换；如果后续要做彻底技术更名，需另立迁移版本，保留旧数据目录迁移与更新源过渡。
+这些属于升级链路与运行时契约，不在本轮统一范围内；如果后续要做彻底技术更名，需另立迁移版本，保留旧数据目录迁移与更新源过渡。
 
 ## 后续
 
-1. 在 GitHub 与 Gitee 将仓库重命名为 `lingdock`，并更新默认分支远端。
-2. `feat/lingwu-m0` 分支的展示名、包名、产物名、appId、HarmonyOS bundle 与 native bridge 标识统一到 `灵坞 / LingDock / lingdock`。
+1. 仓库已在 GitHub 与 Gitee 更名为 `lingdock`，并更新默认分支远端。
+2. `feat/lingdock-m0` 分支的展示名、包名、产物名、appId、HarmonyOS bundle 与 native bridge 标识已统一到 `灵坞 / LingDock / lingdock`。
 3. 等 0.13.0 打包与实机验证通过后再发布；数据目录切换需单独做迁移。

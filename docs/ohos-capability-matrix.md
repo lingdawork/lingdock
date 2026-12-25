@@ -2,7 +2,7 @@
 
 | 依赖 / 能力 | 用途 | 鸿蒙可行性 | 结论 | 依据 / 备注 |
 |---|---|---|---|---|
-| SQLite（自研 NAPI） | 会话存储、查询 | 可 | **采纳** | `liblingwu_sqlite.so` 已交叉编译成功（SQLite 3.49.2，aarch64） |
+| SQLite（自研 NAPI） | 会话存储、查询 | 可 | **采纳** | `liblingdock_sqlite.so` 已交叉编译成功（SQLite 3.49.2，aarch64） |
 | better-sqlite3 | 会话存储 | 不可 | 废弃 | 绑定源码 216 处 `v8::`，锁 V8 私有 ABI |
 | `@vscode/ripgrep` | 代码 / 文件搜索 | 需交叉编译 | **改内置搜索** | 无 Rust OHOS 目标；`lib/search.mjs` 提供纯 JS 递归搜索兜底 |
 | `koffi` | FFI 调用 | 不可 | 禁用 | 鸿蒙应用沙箱限制 dlopen 任意库；`lib/ffi.mjs` 显式抛能力缺失 |

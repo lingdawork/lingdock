@@ -2,7 +2,7 @@ import libnode from 'libnode.so'
 import hilog from '@ohos.hilog'
 
 const DOMAIN: number = 0x0001
-const TAG: string = 'Lingwu.Host'
+const TAG: string = 'Lingdock.Host'
 
 export interface HostEndpoint {
   port: number

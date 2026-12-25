@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Lingda Dock HAP with the DevEco Studio toolchain.
+# Build the LingDock HAP with the DevEco Studio toolchain.
 # Override DEVECO_HOME if DevEco Studio lives elsewhere.
 set -euo pipefail
 

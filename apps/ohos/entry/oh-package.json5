@@ -1,7 +1,7 @@
 {
   "name": "entry",
   "version": "1.0.0",
-  "description": "Lingda Dock entry module",
+  "description": "LingDock entry module",
   "main": "",
   "author": "lingda",
   "license": "Apache-2.0",

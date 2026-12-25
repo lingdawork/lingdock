@@ -28,11 +28,11 @@ const sha = execSync('git -C ' + repo + ' rev-parse --short HEAD').toString().tr
 const short = execSync('git -C ' + repo + ' branch --show-current').toString().trim()
 
 const checks = [
-  { name: 'productName = Lingda Dock', pass: pkg.build?.productName === 'Lingda Dock', value: pkg.build?.productName },
-  { name: 'appId = ai.lingda.lingwu.desktop', pass: pkg.build?.appId === 'ai.lingda.lingwu.desktop', value: pkg.build?.appId },
-  { name: 'userDataDirectory = lingwu', pass: pkg.build?.extraMetadata?.dshDesktopIdentity?.userDataDirectory === 'lingwu', value: pkg.build?.extraMetadata?.dshDesktopIdentity?.userDataDirectory },
-  { name: 'bugs.url 指向 lingda-ai', pass: pkg.bugs?.url === 'https://github.com/lingda-ai/dsh-desktop/issues', value: pkg.bugs?.url },
-  { name: 'README 标题为灵坞', pass: /^# 灵坞 Lingda Dock/m.test(readme), value: (readme.split('\n').find((l) => l.startsWith('# ')) || '') },
+  { name: 'productName = LingDock', pass: pkg.build?.productName === 'LingDock', value: pkg.build?.productName },
+  { name: 'appId = ai.lingda.lingdock.desktop', pass: pkg.build?.appId === 'ai.lingda.lingdock.desktop', value: pkg.build?.appId },
+  { name: 'userDataDirectory = lingda-dsh-desktop', pass: pkg.build?.extraMetadata?.dshDesktopIdentity?.userDataDirectory === 'lingda-dsh-desktop', value: pkg.build?.extraMetadata?.dshDesktopIdentity?.userDataDirectory },
+  { name: 'bugs.url 指向 lingdawork/lingdock', pass: pkg.bugs?.url === 'https://github.com/lingdawork/lingdock/issues', value: pkg.bugs?.url },
+  { name: 'README 标题为灵坞', pass: /^# 灵坞 LingDock/m.test(readme), value: (readme.split('\n').find((l) => l.startsWith('# ')) || '') },
   { name: '声明：与深度求索无隶属关系', pass: readme.includes('不存在隶属、合作、授权或背书关系'), value: '已写入' },
   { name: 'README 不再宣称已签名的安装包', pass: !readme.includes('已签名并通过公证的安装包'), value: '已移除' },
   { name: '版本号 = 1.0.0', pass: pkg.version === '1.0.0', value: pkg.version }
@@ -79,7 +79,7 @@ td.r{width:70px} td.d{width:90px;color:#7b8494;font-family:ui-monospace,monospac
 </style></head><body>
 <div class="header">
   <div>
-    <h1>灵坞 <span>Lingda Dock</span> · 鸿蒙适配 M0 自动化测试报告</h1>
+    <h1>灵坞 <span>LingDock</span> · 鸿蒙适配 M0 自动化测试报告</h1>
     <div class="sub">Step 1–7 执行结果 · 分支 ${esc(short)} @ ${esc(sha)}</div>
   </div>
   <div class="meta">

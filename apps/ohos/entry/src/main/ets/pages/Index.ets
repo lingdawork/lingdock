@@ -6,9 +6,9 @@ import { NativeBridge, BRIDGE_METHODS } from '../host/Bridge'
 @Component
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController()
-  @StorageProp('lingwu:endpoint') endpoint: string = ''
-  @StorageProp('lingwu:hostReady') hostReady: boolean = false
-  @StorageProp('lingwu:hostError') hostError: string = ''
+  @StorageProp('lingdock:endpoint') endpoint: string = ''
+  @StorageProp('lingdock:hostReady') hostReady: boolean = false
+  @StorageProp('lingdock:hostError') hostError: string = ''
 
   private bridge: NativeBridge = new NativeBridge(this.getUIContext().getHostContext() as common.UIAbilityContext)
 
@@ -26,7 +26,7 @@ struct Index {
           .width('100%')
           .height('100%')
           .onControllerAttached(() => {
-            this.controller.registerJavaScriptProxy(this.bridge, 'lingwuNative', BRIDGE_METHODS)
+            this.controller.registerJavaScriptProxy(this.bridge, 'lingdockNative', BRIDGE_METHODS)
           })
           .onErrorReceive((event) => {
             if (event) {

@@ -9,7 +9,7 @@ const root = join(here, '..', '..', '..')
 const contract = JSON.parse(readFileSync(join(here, '..', 'contract', 'native-api.json'), 'utf8'))
 const bridgeEts = readFileSync(join(root, 'apps/ohos/entry/src/main/ets/host/Bridge.ets'), 'utf8')
 const indexEts = readFileSync(join(root, 'apps/ohos/entry/src/main/ets/pages/Index.ets'), 'utf8')
-const shimTs = readFileSync(join(root, 'apps/web-bridge/lingda-native.ts'), 'utf8')
+const shimTs = readFileSync(join(root, 'apps/web-bridge/lingdock-native.ts'), 'utf8')
 
 test('L2-CONTRACT-01 契约方法名唯一且非空', () => {
   assert.ok(contract.methods.length >= 10)
@@ -38,7 +38,7 @@ test('L2-CONTRACT-04 前端 shim 覆盖全部契约方法', () => {
   }
 })
 
-test('L2-CONTRACT-05 契约对象名固定为 lingwuNative', () => {
-  assert.equal(contract.object, 'lingwuNative')
-  assert.ok(indexEts.includes("'lingwuNative'"), 'Index.ets must register the lingwuNative object')
+test('L2-CONTRACT-05 契约对象名固定为 lingdockNative', () => {
+  assert.equal(contract.object, 'lingdockNative')
+  assert.ok(indexEts.includes("'lingdockNative'"), 'Index.ets must register the lingdockNative object')
 })

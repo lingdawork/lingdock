@@ -1,8 +1,8 @@
 {
   "modelVersion": "6.1.1",
-  "name": "lingwu-ohos",
+  "name": "lingdock-ohos",
   "version": "1.0.0",
-  "description": "Lingda Dock for HarmonyOS PC",
+  "description": "LingDock for HarmonyOS PC",
   "main": "",
   "author": "lingda",
   "license": "Apache-2.0",

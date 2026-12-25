@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { pruneProfile, isBlocked } from '../lib/profile.mjs'
 
 const profile = {
-  name: 'lingwu',
+  name: 'lingdock',
   bundles: [
     { name: '@deepseek-ai/dsh-skill-office', enabled: true },
     { name: '@deepseek-ai/dsh-tool-bash', enabled: true },

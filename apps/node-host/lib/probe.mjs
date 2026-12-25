@@ -1,5 +1,5 @@
 /**
- * Shared self-check used by both `lingwu-host --probe` and the ArkTS shell before booting.
+ * Shared self-check used by both `lingdock-host --probe` and the ArkTS shell before booting.
  * Dependencies are injected so it runs without side effects in tests.
  */
 export async function runProbe(options) {
@@ -27,12 +27,12 @@ export async function runProbe(options) {
     record('home-writable', false, error instanceof Error ? error.message : String(error))
   }
 
-  const nativePresent = Boolean(exists(`${home}/../liblingwu_sqlite.so`))
+  const nativePresent = Boolean(exists(`${home}/../liblingdock_sqlite.so`))
   record('native-sqlite', requireNative ? nativePresent : true, nativePresent ? 'present' : 'absent (dev host)')
 
   record('profile-mode', true, resolveBootProfile({ profileExists: exists(`${home}/profile.json`), appVersion }).mode)
 
-  const pruned = pruneProfile({ name: 'lingwu', bundles: [{ name: '@deepseek-ai/dsh-skill-office', enabled: true }] })
+  const pruned = pruneProfile({ name: 'lingdock', bundles: [{ name: '@deepseek-ai/dsh-skill-office', enabled: true }] })
   record('profile-prune', pruned.disabled.length === 1, pruned.disabled.join(',') || 'none')
 
   let host

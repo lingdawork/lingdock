@@ -1,4 +1,4 @@
-import { native } from './lingda-native'
+import { native } from './lingdock-native'
 import type { PlatformHost } from '../../../src/shared/platform/platform-host'
 
 /** Anything the HarmonyOS shell cannot provide throws this so callers can degrade instead of crashing. */
@@ -11,7 +11,7 @@ export class PlatformCapabilityError extends Error {
 
 /**
  * ArkWeb implementation of the platform contract.
- * Everything routes through the injected lingwuNative bridge; nothing imports electron.
+ * Everything routes through the injected lingdockNative bridge; nothing imports electron.
  */
 export function createArkWebPlatformHost(): PlatformHost {
   let maximized = false

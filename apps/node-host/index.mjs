@@ -10,7 +10,7 @@ import { createToken, verifyToken } from './lib/token.mjs'
 import { HEALTH_PATH } from './lib/health.mjs'
 import { pruneProfile } from './lib/profile.mjs'
 
-export const HOST_HEADER = 'x-lingwu-token'
+export const HOST_HEADER = 'x-lingdock-token'
 
 export async function startHost(options = {}) {
   const { homeDir = '.', host = '127.0.0.1', port: requestedPort = 0, token: presetToken } = options
@@ -55,7 +55,7 @@ export function prepareProfile(profile) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const homeDir = process.argv[2] || process.env.LINGWU_HOME || '.'
+  const homeDir = process.argv[2] || process.env.LINGDOCK_HOME || '.'
   startHost({ homeDir }).then((endpoint) => {
     process.stdout.write(`${JSON.stringify({ port: endpoint.port, url: endpoint.url, token: endpoint.token })}\n`)
   })

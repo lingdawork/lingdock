@@ -9,10 +9,10 @@ import { fileURLToPath } from 'node:url'
 
 const run = promisify(execFile)
 const here = dirname(fileURLToPath(import.meta.url))
-const bin = join(here, '..', 'bin', 'lingwu-host.mjs')
+const bin = join(here, '..', 'bin', 'lingdock-host.mjs')
 
 test('L4-PROBE-01 --probe --json 输出结构化自检结果并返回 0', async () => {
-  const home = mkdtempSync(join(tmpdir(), 'lingwu-probe-'))
+  const home = mkdtempSync(join(tmpdir(), 'lingdock-probe-'))
   const { stdout } = await run(process.execPath, [bin, '--probe', '--json', `--home=${home}`])
   const report = JSON.parse(stdout)
   assert.equal(report.ok, true)
@@ -24,10 +24,10 @@ test('L4-PROBE-01 --probe --json 输出结构化自检结果并返回 0', async 
 })
 
 test('L4-PROBE-02 真机模式下缺失原生模块会判定失败', async () => {
-  const home = mkdtempSync(join(tmpdir(), 'lingwu-probe-'))
+  const home = mkdtempSync(join(tmpdir(), 'lingdock-probe-'))
   try {
     await run(process.execPath, [bin, '--probe', '--json', `--home=${home}`], {
-      env: { ...process.env, LINGWU_REQUIRE_NATIVE: '1' }
+      env: { ...process.env, LINGDOCK_REQUIRE_NATIVE: '1' }
     })
     assert.fail('probe should exit non-zero')
   } catch (error) {

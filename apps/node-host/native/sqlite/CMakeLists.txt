@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5.0)
-project(lingwu_sqlite)
+project(lingdock_sqlite)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_C_STANDARD 11)
 
@@ -13,5 +13,5 @@ target_compile_options(sqlite3 PRIVATE
   -DSQLITE_USE_ALLOCA)
 target_include_directories(sqlite3 PUBLIC vendor)
 
-add_library(lingwu_sqlite SHARED sqlite_napi.cpp)
-target_link_libraries(lingwu_sqlite PRIVATE sqlite3 libace_napi.z.so)
+add_library(lingdock_sqlite SHARED sqlite_napi.cpp)
+target_link_libraries(lingdock_sqlite PRIVATE sqlite3 libace_napi.z.so)

@@ -2,7 +2,7 @@
  * Front-end shim: the only place allowed to touch the native host bridge.
  * Web UI code depends on this module, never on the injected object directly.
  */
-export interface LingwuNative {
+export interface LingdockNative {
   windowMinimize(): Promise<void>
   windowMaximize(): Promise<void>
   windowClose(): Promise<void>
@@ -20,16 +20,16 @@ export interface LingwuNative {
   updateCheck(): Promise<string>
 }
 
-type RawBridge = Partial<LingwuNative>
+type RawBridge = Partial<LingdockNative>
 
 function raw(): RawBridge | undefined {
-  const candidate = (globalThis as Record<string, unknown>)['lingwuNative']
+  const candidate = (globalThis as Record<string, unknown>)['lingdockNative']
   return candidate && typeof candidate === 'object' ? (candidate as RawBridge) : undefined
 }
 
 const unsupported = (method: string) => Promise.reject(new Error(`native bridge unavailable: ${method}`))
 
-export function createNative(): LingwuNative {
+export function createNative(): LingdockNative {
   return {
     windowMinimize: () => raw()?.windowMinimize?.() ?? unsupported('windowMinimize'),
     windowMaximize: () => raw()?.windowMaximize?.() ?? unsupported('windowMaximize'),
@@ -47,10 +47,10 @@ export function createNative(): LingwuNative {
     logWrite: (level, message) => {
       const bridge = raw()
       if (bridge?.logWrite) bridge.logWrite(level, message)
-      else console.info(`[lingwu:${level}] ${message}`)
+      else console.info(`[lingdock:${level}] ${message}`)
     },
     updateCheck: () => raw()?.updateCheck?.() ?? Promise.resolve('dev')
   }
 }
 
-export const native: LingwuNative = createNative()
+export const native: LingdockNative = createNative()

@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { searchFiles } from '../lib/search.mjs'
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'lingwu-search-'))
+  const root = mkdtempSync(join(tmpdir(), 'lingdock-search-'))
   mkdirSync(join(root, 'src'))
   writeFileSync(join(root, 'src', 'a.ts'), 'const ledger = 1\nconst other = 2\n')
   writeFileSync(join(root, 'src', 'b.md'), '# Ledger 文档\n')

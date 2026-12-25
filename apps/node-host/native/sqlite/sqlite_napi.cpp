@@ -1,4 +1,4 @@
-// Lingwu SQLite NAPI module for HarmonyOS (arm64-v8a).
+// Lingdock SQLite NAPI module for HarmonyOS (arm64-v8a).
 // Vendored SQLite amalgamation, no node-gyp, no V8 dependency.
 #include <string>
 #include <cstdio>
@@ -130,6 +130,6 @@ napi_module g_module = {1, 0, nullptr, Init, "sqlite", nullptr, {0}};
 
 }  // namespace
 
-extern "C" __attribute__((constructor)) void RegisterLingwuSqlite(void) {
+extern "C" __attribute__((constructor)) void RegisterLingdockSqlite(void) {
     napi_module_register(&g_module);
 }

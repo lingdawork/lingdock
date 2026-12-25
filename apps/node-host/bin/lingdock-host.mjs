@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * lingwu-host: boots the Harness host for the ArkWeb shell.
+ * lingdock-host: boots the Harness host for the ArkWeb shell.
  *
- *   lingwu-host.mjs --home=<dir>            start and print the endpoint JSON
- *   lingwu-host.mjs --probe [--json]        run self-checks, exit 0/1 (used on first device boot)
+ *   lingdock-host.mjs --home=<dir>            start and print the endpoint JSON
+ *   lingdock-host.mjs --probe [--json]        run self-checks, exit 0/1 (used on first device boot)
  */
 import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -21,14 +21,14 @@ const value = (name, fallback = '') => {
   return hit ? hit.slice(name.length + 3) : fallback
 }
 
-const home = value('home', process.env.LINGWU_HOME || join(process.cwd(), '.lingwu-home'))
+const home = value('home', process.env.LINGDOCK_HOME || join(process.cwd(), '.lingdock-home'))
 const probe = flag('probe')
 const asJson = flag('json') || probe
 
 async function probeCommand() {
   const report = await runProbe({
     home,
-    requireNative: process.env.LINGWU_REQUIRE_NATIVE === '1',
+    requireNative: process.env.LINGDOCK_REQUIRE_NATIVE === '1',
     ensureDir: async (dir) => mkdirSync(dir, { recursive: true }),
     exists: existsSync,
     startHost,

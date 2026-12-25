@@ -4,10 +4,10 @@
 
 ## 1. 构建与签名
 
-- [ ] `bundleName` = `ai.lingda.lingwu`，`versionCode` = `1000000`，`versionName` = `1.0.0`
+- [ ] `bundleName` = `ai.lingda.lingdock`，`versionCode` = `1000000`，`versionName` = `1.0.0`
 - [ ] 发布证书与 Profile 均为 AGC 企业主体，非调试证书
 - [ ] `assembleHap` 产物可安装到干净设备（先卸载再装）
-- [ ] `LINGWU_REQUIRE_NATIVE=1 lingwu-host --probe` 全绿
+- [ ] `LINGDOCK_REQUIRE_NATIVE=1 lingdock-host --probe` 全绿
 - [ ] 包体 ≤ 240 MB，架构仅 `arm64-v8a`
 
 ## 2. 功能自检
@@ -28,7 +28,7 @@
 
 ## 4. 上架物料
 
-- [ ] 应用名称：灵坞 / Lingda Dock（≤15 汉字，无商标术语）
+- [ ] 应用名称：灵坞 / LingDock（≤15 汉字，无商标术语）
 - [ ] 应用图标 216×216、512×512
 - [ ] 截图：2in1 横屏 ≥ 3 张，含首启、会话、成本面板
 - [ ] 一句话简介、详细描述、更新说明

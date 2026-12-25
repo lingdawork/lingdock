@@ -75,7 +75,7 @@ export PATH=/Applications/DevEco-Studio.app/Contents/tools/node/bin:$PATH
 
 未签名 HAP 不能安装。签名需要 AGC 颁发的证书 + profile，而 profile 里写死了 bundleName。
 
-本机 `~/.ohos/config/` 下已有两套调试证书，但分别绑定 `com.atomicservice.6917609956590868170` 与 `com.wisdom.lumen`，**不能用于 `ai.lingda.lingwu`**（签名能过，安装必被拒：profile 与 bundle 不匹配）。
+本机 `~/.ohos/config/` 下已有两套调试证书，但分别绑定 `com.atomicservice.6917609956590868170` 与 `com.wisdom.lumen`，**不能用于 `ai.lingda.lingdock`**（签名能过，安装必被拒：profile 与 bundle 不匹配）。
 
 正确做法：DevEco → File → Project Structure → Signing Configs → 勾选 `Automatically generate signature`，登录华为账号，IDE 会自动为新 bundleName 申请调试证书并写回 `build-profile.json5` 的 `signingConfigs`。这一步必须在 IDE 里做，命令行无法代劳（需要账号授权）。
 

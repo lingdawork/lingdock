@@ -7,9 +7,9 @@ import bundleManager from '@ohos.bundle.bundleManager'
 import hilog from '@ohos.hilog'
 
 const DOMAIN: number = 0x0001
-const TAG: string = 'Lingwu.Bridge'
+const TAG: string = 'Lingdock.Bridge'
 
-/** Flat surface exposed to the Web UI as window.lingwuNative. Keep in sync with contract/native-api.json. */
+/** Flat surface exposed to the Web UI as window.lingdockNative. Keep in sync with contract/native-api.json. */
 export const BRIDGE_METHODS: string[] = [
   'windowMinimize',
   'windowMaximize',
@@ -113,7 +113,7 @@ export class NativeBridge {
   }
 
   pathGetHomeDir(): string {
-    return `${this.context.filesDir}/lingwu-home`
+    return `${this.context.filesDir}/lingdock-home`
   }
 
   logWrite(level: string, message: string): void {

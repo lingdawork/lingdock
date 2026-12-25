@@ -2,7 +2,7 @@
 #include "napi/native_api.h"
 
 static napi_value Hello(napi_env env, napi_callback_info info) {
-    std::string payload = "lingwu-ohos-napi-ok";
+    std::string payload = "lingdock-ohos-napi-ok";
     napi_value result;
     napi_create_string_utf8(env, payload.c_str(), payload.size(), &result);
     return result;
