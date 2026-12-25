@@ -11,11 +11,11 @@ export const DEFAULT_UPDATE_CONFIG: Readonly<DesktopUpdateConfig> = Object.freez
 })
 
 function httpsUrl(value: unknown, field: string): URL {
-  if (typeof value !== 'string' || value !== value.trim()) throw new Error(`Invalid dshDesktopUpdates.${field}`)
+  if (typeof value !== 'string' || value !== value.trim()) throw new Error(`Invalid lingdockUpdates.${field}`)
   let url: URL
-  try { url = new URL(value) } catch { throw new Error(`Invalid dshDesktopUpdates.${field}`) }
+  try { url = new URL(value) } catch { throw new Error(`Invalid lingdockUpdates.${field}`) }
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
-    throw new Error(`Invalid dshDesktopUpdates.${field}: expected an HTTPS URL without credentials, query or fragment`)
+    throw new Error(`Invalid lingdockUpdates.${field}: expected an HTTPS URL without credentials, query or fragment`)
   }
   return url
 }
@@ -23,13 +23,13 @@ function httpsUrl(value: unknown, field: string): URL {
 /** Only absence opts into upstream defaults. A present but invalid product config fails closed. */
 export function parseDesktopUpdateConfig(value: unknown): Readonly<DesktopUpdateConfig> {
   if (value === undefined) return DEFAULT_UPDATE_CONFIG
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error('Invalid dshDesktopUpdates')
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error('Invalid lingdockUpdates')
   const config = value as Record<string, unknown>
   const base = httpsUrl(config.updatesBaseUrl, 'updatesBaseUrl')
   if (!base.pathname.endsWith('/')) base.pathname += '/'
   const strategy = config.strategy === undefined ? 'policy' : config.strategy
-  if (strategy !== 'policy' && strategy !== 'feed') throw new Error('Invalid dshDesktopUpdates.strategy')
-  if (strategy === 'feed' && config.policyUrl !== undefined) throw new Error('dshDesktopUpdates.policyUrl requires policy strategy')
+  if (strategy !== 'policy' && strategy !== 'feed') throw new Error('Invalid lingdockUpdates.strategy')
+  if (strategy === 'feed' && config.policyUrl !== undefined) throw new Error('lingdockUpdates.policyUrl requires policy strategy')
   return Object.freeze({
     updatesBaseUrl: base.href,
     strategy,

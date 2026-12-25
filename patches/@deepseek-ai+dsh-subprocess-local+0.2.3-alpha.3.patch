@@ -8,7 +8,7 @@ diff --git a/node_modules/@deepseek-ai/dsh-subprocess-local/lib/index.js b/node_
 +
 +	// Electron GUI children need their own hidden console; they do not inherit it.
 +	const consoleImports = [];
-+	if (process.versions.electron && process.env.DSH_DESKTOP_HIDDEN_CONSOLE === "1") {
++	if (process.versions.electron && process.env.LINGDOCK_HIDDEN_CONSOLE === "1") {
 +		for (let index = 0; index < process.execArgv.length; index += 1) {
 +			const arg = process.execArgv[index];
 +			const next = process.execArgv[index + 1];
@@ -42,7 +42,7 @@ diff --git a/node_modules/@deepseek-ai/dsh-subprocess-local/src/windows-job.ts b
 +  // CREATE_NO_WINDOW. Reapply Desktop's trusted preload to each Electron hop.
 +  // Keep it in argv: subprocess environment scrubbing must remain intact.
 +  const consoleImports: string[] = []
-+  if (process.versions.electron && process.env.DSH_DESKTOP_HIDDEN_CONSOLE === '1') {
++  if (process.versions.electron && process.env.LINGDOCK_HIDDEN_CONSOLE === '1') {
 +    for (let index = 0; index < process.execArgv.length; index += 1) {
 +      const arg = process.execArgv[index]
 +      const next = process.execArgv[index + 1]

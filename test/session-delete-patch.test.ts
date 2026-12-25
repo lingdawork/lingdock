@@ -84,7 +84,7 @@ describe('permanent session deletion dependency patches', () => {
 
   it('states the destructive retention boundary in both locales', async () => {
     const ui = await readFile(
-      path.join(projectRoot, 'packages', 'dsh-desktop-client-ui', 'client.js'),
+      path.join(projectRoot, 'packages', 'lingdock-client-ui', 'client.js'),
       'utf8'
     )
 
@@ -93,7 +93,7 @@ describe('permanent session deletion dependency patches', () => {
   })
 
   it('removes one materialized JSONL log without touching another session', async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'dsh-desktop-session-delete-'))
+    const root = await mkdtemp(path.join(tmpdir(), 'lingdock-session-delete-'))
     const ctx = new Context()
     await ctx.plugin(SessionStore)
     const fiber = await ctx.plugin(JsonlSessionPersistence, { root, compression: 'none' })

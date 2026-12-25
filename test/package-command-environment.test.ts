@@ -9,7 +9,7 @@ import { packageCommandEnvironment } from '../src/main/profile/profile-plugin-co
 
 const electron = electronNodeExecutable(createRequire(import.meta.url)('electron') as string)
 const pnpmEntryPath = join(process.cwd(), 'node_modules', 'pnpm', 'bin', 'pnpm.cjs')
-const runnerPath = join(process.cwd(), 'packages', 'dsh-desktop-market-installer', 'pnpm-runner.mjs')
+const runnerPath = join(process.cwd(), 'packages', 'lingdock-market-installer', 'pnpm-runner.mjs')
 // A launchd-like base PATH: no Node anywhere, as the packaged main process sees it.
 const BASE_PATH = '/usr/bin:/bin:/usr/sbin:/sbin'
 
@@ -31,7 +31,7 @@ describe.runIf(process.platform !== 'win32')('packageCommandEnvironment', () => 
     const shims = join(dshHome, '.desktop-bin')
     await mkdir(shims, { recursive: true })
     // The shape the previous macOS release wrote, naming its bundled Node.
-    const removedNode = '/Applications/DSH Desktop.app/Contents/Resources/app.asar.unpacked/node_modules/node/bin/node'
+    const removedNode = '/Applications/LingDock.app/Contents/Resources/app.asar.unpacked/node_modules/node/bin/node'
     await writeFile(join(shims, 'node'), `#!/bin/sh\nexec '${removedNode}' "$@"\n`)
     await chmod(join(shims, 'node'), 0o755)
 

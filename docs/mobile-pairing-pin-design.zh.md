@@ -31,7 +31,7 @@ WiFi 与互联网隧道的风险不同，授权分开：
 
 - **二维码**：告诉手机「这台电脑现在的地址」+ 短时 `pairingToken`。LAN 是 `http://<局域网IP>:43127/pair?token=...`；隧道是本次 Quick Tunnel 的随机域名。
 - **持久 PIN**：只在隧道里证明「你被允许连」。PIN 不会变成固定入口，也不写入二维码。
-- **Cookie `dsh_mobile`（`Max-Age=31536000`，约一年）**：只是浏览器里的会话凭证。服务端 session 在 Bridge 进程内存里，**退出 DSH Desktop 就清空**。Cookie 还在、服务端没有这条 session，一样是 401。
+- **Cookie `dsh_mobile`（`Max-Age=31536000`，约一年）**：只是浏览器里的会话凭证。服务端 session 在 Bridge 进程内存里，**退出 LingDock 就清空**。Cookie 还在、服务端没有这条 session，一样是 401。
 
 因此「扫一次长期能用」只发生在 **地址没变 + 桌面进程还活着且 session 还在 + Cookie 还在**：
 

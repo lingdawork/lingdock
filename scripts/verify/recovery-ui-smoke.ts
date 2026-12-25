@@ -56,7 +56,7 @@ async function main(): Promise<void> {
   let closed = 0
   for (const scenario of ['safe-mode', 'plugin-recovery', 'multiple-plugins', 'market-offline', 'unidentified-plugin']) {
     const page = scenario === 'unidentified-plugin' || scenario === 'multiple-plugins' || scenario === 'market-offline' ? 'plugin-recovery' : scenario
-    await parent.loadURL('data:text/html,<body style="background:%2318181b;color:%23999">DSH Desktop</body>')
+    await parent.loadURL('data:text/html,<body style="background:%2318181b;color:%23999">LingDock</body>')
     // In the app the Safe Mode page is an iframe the Harness page's preload
     // mounts over its main pane; here it fills the window, which gives the
     // same viewport its layout must fit.
@@ -190,7 +190,7 @@ async function main(): Promise<void> {
   const send = parent.webContents.send.bind(parent.webContents)
   parent.webContents.send = (channel: string, ...args: unknown[]) => { sent.push([channel, ...args]); send(channel, ...args) }
   const frame = new SafeModeFrame(parent, () => { closed++ })
-  const frameUrl = 'dsh-desktop://desktop/safe-mode.html?state=%7B%7D&seq=1'
+  const frameUrl = 'lingdock://desktop/safe-mode.html?state=%7B%7D&seq=1'
   frame.show(frameUrl)
   frame.applyUpdate({ seq: '1', model: { seq: '1' } })
   assert.deepEqual(sent, [[SAFE_MODE_FRAME_CHANNEL, frameUrl], [SAFE_MODE_FRAME_UPDATE_CHANNEL, { seq: '1', model: { seq: '1' } }]])

@@ -8,7 +8,7 @@
 - 模型：`deepseek-official/deepseek-flash`（DeepSeek-V4.1-Flash）
 - 时间：2026-12-08
 
-> DSH Desktop 是这套宿主的外壳：桌面端与 web profile 加载的是同一套 `@deepseek-ai/dsh-*` 与同一份插件。下面所有面板、数字、命令都来自真实会话，不是示意图。
+> LingDock 是这套宿主的外壳：桌面端与 web profile 加载的是同一套 `@deepseek-ai/dsh-*` 与同一份插件。下面所有面板、数字、命令都来自真实会话，不是示意图。
 
 ## 一、装
 

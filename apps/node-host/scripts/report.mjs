@@ -30,7 +30,7 @@ const short = execSync('git -C ' + repo + ' branch --show-current').toString().t
 const checks = [
   { name: 'productName = LingDock', pass: pkg.build?.productName === 'LingDock', value: pkg.build?.productName },
   { name: 'appId = ai.lingda.lingdock.desktop', pass: pkg.build?.appId === 'ai.lingda.lingdock.desktop', value: pkg.build?.appId },
-  { name: 'userDataDirectory = lingda-dsh-desktop', pass: pkg.build?.extraMetadata?.dshDesktopIdentity?.userDataDirectory === 'lingda-dsh-desktop', value: pkg.build?.extraMetadata?.dshDesktopIdentity?.userDataDirectory },
+  { name: 'userDataDirectory = lingdock', pass: pkg.build?.extraMetadata?.lingdockIdentity?.userDataDirectory === 'lingdock', value: pkg.build?.extraMetadata?.lingdockIdentity?.userDataDirectory },
   { name: 'bugs.url 指向 lingdawork/lingdock', pass: pkg.bugs?.url === 'https://github.com/lingdawork/lingdock/issues', value: pkg.bugs?.url },
   { name: 'README 标题为灵坞', pass: /^# 灵坞 LingDock/m.test(readme), value: (readme.split('\n').find((l) => l.startsWith('# ')) || '') },
   { name: '声明：与深度求索无隶属关系', pass: readme.includes('不存在隶属、合作、授权或背书关系'), value: '已写入' },

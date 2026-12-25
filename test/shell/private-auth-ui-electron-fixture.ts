@@ -63,7 +63,7 @@ async function mount(mode: string, safe: boolean): Promise<void> {
     if (event.level === 'error' && !event.message.includes('Electron Security Warning')) errors.push(event.message)
   })
   await window.loadURL('dsh-app://app/')
-  const result: { cookie: string; serializedBoot: string; loaderMode: string; composerCount: number; mobile: string } = await window.webContents.executeJavaScript("new Promise((resolve, reject) => { const deadline = Date.now() + 35000; const timer = setInterval(async () => { const inputs = [...document.querySelectorAll('[data-composer-card] [data-composer-input][role=\"textbox\"][aria-multiline=\"true\"]')].filter(element => { const rect = element.getBoundingClientRect(); return element.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) && rect.width > 100 && rect.height > 20 && rect.top >= 0 && rect.bottom <= innerHeight }); if (window.__ModuleLoader__?.mode !== 'queue' && inputs.length === 1) { clearInterval(timer); resolve({cookie:document.cookie, serializedBoot:JSON.stringify(await dshDesktopBoot.ready()), loaderMode:window.__ModuleLoader__?.mode, composerCount:inputs.length, mobile:typeof dshDesktop.openMobilePairing}) } else if (Date.now() > deadline) { clearInterval(timer); reject(new Error('Composer/bootstrap did not mount: ' + document.body.innerText.slice(0,1000))) } }, 100) })")
+  const result: { cookie: string; serializedBoot: string; loaderMode: string; composerCount: number; mobile: string } = await window.webContents.executeJavaScript("new Promise((resolve, reject) => { const deadline = Date.now() + 35000; const timer = setInterval(async () => { const inputs = [...document.querySelectorAll('[data-composer-card] [data-composer-input][role=\"textbox\"][aria-multiline=\"true\"]')].filter(element => { const rect = element.getBoundingClientRect(); return element.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) && rect.width > 100 && rect.height > 20 && rect.top >= 0 && rect.bottom <= innerHeight }); if (window.__ModuleLoader__?.mode !== 'queue' && inputs.length === 1) { clearInterval(timer); resolve({cookie:document.cookie, serializedBoot:JSON.stringify(await lingdockBoot.ready()), loaderMode:window.__ModuleLoader__?.mode, composerCount:inputs.length, mobile:typeof lingdock.openMobilePairing}) } else if (Date.now() > deadline) { clearInterval(timer); reject(new Error('Composer/bootstrap did not mount: ' + document.body.innerText.slice(0,1000))) } }, 100) })")
   assert.equal(result.composerCount, 1)
   assert.equal(result.loaderMode, 'live')
   assert.equal(result.cookie.length === 0, true, 'Renderer cookie jar must stay empty')
@@ -87,7 +87,7 @@ async function start(safe: boolean): Promise<void> {
   }
   const current = new DesktopHostProcess({ node: process.execPath, entry: join(root ?? '', 'out/main/host.js'), runtimeDir: root ?? '', projectDir: profile,
     dshHome: home, profile: safe ? SAFE_MODE_PROFILE : 'desktop', primaryRuntime: join(temporary ?? '', 'unused-runtime'),
-    environment: { DSH_DESKTOP_PATCH_FILE: await writeDesktopProductPatch(home, safe ? 'safe' : 'desktop') }
+    environment: { LINGDOCK_PATCH_FILE: await writeDesktopProductPatch(home, safe ? 'safe' : 'desktop') }
   })
   host = current
   const attempt = (async () => {
@@ -142,6 +142,6 @@ void run().then(async () => {
   window?.destroy(); boot.suspend(); await host?.stop(); clearTimeout(watchdog); app.exit(0)
 }).catch(async (error: unknown) => {
   console.error(error, JSON.stringify(errors))
-  if (window && !window.isDestroyed()) console.error(await window.webContents.executeJavaScript("JSON.stringify({loader:window.__ModuleLoader__?.mode,scripts:[...document.scripts].map(s=>s.src),boot:typeof dshDesktopBoot,bridge:typeof dshDesktop})"))
+  if (window && !window.isDestroyed()) console.error(await window.webContents.executeJavaScript("JSON.stringify({loader:window.__ModuleLoader__?.mode,scripts:[...document.scripts].map(s=>s.src),boot:typeof lingdockBoot,bridge:typeof lingdock})"))
   window?.destroy(); boot.suspend(); await host?.stop(); clearTimeout(watchdog); app.exit(1)
 })

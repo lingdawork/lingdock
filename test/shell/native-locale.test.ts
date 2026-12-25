@@ -20,7 +20,7 @@ describe('native language lifecycle', () => {
       const confirm = vi.fn(async (prompt: { detail: string }) => {
         expect(prompt.detail).toContain('Product $&')
         expect(prompt.detail).not.toContain('{app}')
-        expect(prompt.detail).not.toContain('DSH Desktop')
+        expect(prompt.detail).not.toContain('LingDock')
         return false
       })
       await confirmNativeLocaleRestart({ locale, appName: 'Product $&', confirm, savedLocale: async () => locale, notSaved: async () => {}, restart: () => {} })
@@ -78,7 +78,7 @@ describe('native language lifecycle', () => {
         const restart = vi.fn()
         const notSaved = vi.fn(async () => {})
         const savedLocale = vi.fn(async () => saved)
-        const outcome = await confirmNativeLocaleRestart({ locale: 'ja', appName: 'DSH Desktop', confirm: async () => confirmed, savedLocale, notSaved, restart })
+        const outcome = await confirmNativeLocaleRestart({ locale: 'ja', appName: 'LingDock', confirm: async () => confirmed, savedLocale, notSaved, restart })
         expect(outcome).toBe(!confirmed ? 'deferred' : saved === 'ja' ? 'restarting' : 'not-saved')
         expect(restart).toHaveBeenCalledTimes(confirmed && saved === 'ja' ? 1 : 0)
         expect(notSaved).toHaveBeenCalledTimes(confirmed && saved !== 'ja' ? 1 : 0)
@@ -94,13 +94,13 @@ describe('native language lifecycle', () => {
         const restart = vi.fn()
         const notSaved = vi.fn(async () => {})
         expect(await confirmNativeLocaleRestart({
-          locale, appName: 'DSH Desktop', confirm: async () => true,
+          locale, appName: 'LingDock', confirm: async () => true,
           savedLocale: async () => effectiveNativeLocale(preference, languages), notSaved, restart
         })).toBe('restarting')
         expect(restart).toHaveBeenCalledOnce()
         expect(notSaved).not.toHaveBeenCalled()
         expect(await confirmNativeLocaleRestart({
-          locale, appName: 'DSH Desktop', confirm: async () => true,
+          locale, appName: 'LingDock', confirm: async () => true,
           savedLocale: async () => effectiveNativeLocale('fr', languages), notSaved, restart
         })).toBe('not-saved')
       }
@@ -110,7 +110,7 @@ describe('native language lifecycle', () => {
   it('does not restart when reading the effective saved target fails', async () => {
     const restart = vi.fn()
     await expect(confirmNativeLocaleRestart({
-      locale: 'ja', appName: 'DSH Desktop', confirm: async () => true,
+      locale: 'ja', appName: 'LingDock', confirm: async () => true,
       savedLocale: async () => { throw new Error('read failed') },
       notSaved: async () => {}, restart
     })).rejects.toThrow('read failed')

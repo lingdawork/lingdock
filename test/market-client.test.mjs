@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 import { describe, expect, it, vi } from 'vitest'
 
-const code = await readFile(new URL('../packages/dsh-desktop-market-installer/client.js', import.meta.url), 'utf8')
+const code = await readFile(new URL('../packages/lingdock-market-installer/client.js', import.meta.url), 'utf8')
 const ok = value => ({ ok: true, value })
 const bundle = (extra = {}) => ({ name: 'dshmarket', installed: true, availability: 'profile', enabled: true, removable: true, version: '1.66.47', ...extra })
 const changed = (extra = {}) => ok({ changed: true, application: 'restart-required', stage: 'enable', target: 'dshmarket', enabled: true, ...extra })
@@ -45,7 +45,7 @@ function setup({ bundles = [], composed = false, language = 'en', desktop = {}, 
     createElement: () => ({ dataset: {}, remove: vi.fn(() => { style = undefined }) }),
     head: { appendChild: item => { style = item } }
   }
-  const sandbox = { document, fetch, setTimeout, dshDesktop: desktop,
+  const sandbox = { document, fetch, setTimeout, lingdock: desktop,
     __DSH_BOOT__: { entries: composed ? [{ id: 'dshmarket' }] : [] },
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail } },
     window: { __DSH_PRODUCT_NAME__: productName, dispatchEvent: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), __ModuleLoader__: { load({ factory }) { exported = factory(() => React) } } }
@@ -94,7 +94,7 @@ describe('recommended market ordinary PluginManager client', () => {
     const page = text(app.mount('market').render())
     expect(page).toContain('Example 桌面')
     expect(page).toContain('dsh-market')
-    expect(page).not.toContain('DSH Desktop')
+    expect(page).not.toContain('LingDock')
     app.dispose()
   })
 
@@ -370,7 +370,7 @@ describe('recommended market ordinary PluginManager client', () => {
     expect([...app.slots.keys()]).toEqual([composed ? 'desktop-market-management' : 'market'])
     const tree = app.mount(composed ? 'desktop-market-management' : 'market').render()
     expect(find(tree, node => node.props?.['data-testid'] === 'built-in-image-generation-control')).toHaveLength(0)
-    expect(app.getStyle().textContent).not.toContain('dshDesktopBuiltInImage')
+    expect(app.getStyle().textContent).not.toContain('lingdockBuiltInImage')
     app.dispose()
   })
 

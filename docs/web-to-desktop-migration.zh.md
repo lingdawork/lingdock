@@ -11,7 +11,7 @@
 | 运行方式 | 默认 `DSH_HOME` |
 | --- | --- |
 | 网页版 `npx @deepseek-ai/dsh web` | `~/.dsh` |
-| DSH Desktop | `{Electron userData}/harness`（macOS 约为 `~/Library/Application Support/dsh-desktop/harness`） |
+| LingDock | `{Electron userData}/harness`（macOS 约为 `~/Library/Application Support/lingdock/harness`） |
 
 两边会话、设置、密钥、工作区 registry、Preset、Skill、插件清单格式兼容。桌面端打开后像「全新安装」，是因为从未读取 `~/.dsh`。
 
@@ -42,7 +42,7 @@ flowchart TD
   Gen --> Ready[Harness 就绪]
 ```
 
-1. 用户安装并打开 DSH Desktop。
+1. 用户安装并打开 LingDock。
 2. `launchHarness()` 在 `runProfileStartupMaintenance` **之前**检测本机 `~/.dsh`。此时 Harness 已 stop，桌面 profile 尚未被 `initProfile` 写成空壳。
 3. 若命中，主窗口从 splash 切到导入页（风格对齐现有 `build/splash.html` / `build/safe-mode.html`）：
    - 标题：发现网页版数据
@@ -181,7 +181,7 @@ if (await shouldOfferWebHomeImport(dshHome)) {
    - `$DSH_HOME/profiles/desktop` — 运行 profile
    - `$DSH_HOME/desktop/pnpm/store` — 私有 pnpm
    - `$DSH_HOME/desktop/staging|rollback` — 安装事务
-3. [`host-process.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/src/host-process.ts) spawn 内置 Node 时**不改写 `DSH_HOME`**，只过滤 `DSH_DESKTOP_*` / `npm_*` / `pnpm_*` / `NODE_OPTIONS`，其余 `process.env` 原样继承。
+3. [`host-process.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/src/host-process.ts) spawn 内置 Node 时**不改写 `DSH_HOME`**，只过滤 `LINGDOCK_*` / `npm_*` / `pnpm_*` / `NODE_OPTIONS`，其余 `process.env` 原样继承。
 4. [`apps/desktop-host/src/index.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop-host/src/index.ts) 的 `runDesktopHost`：
    - `loadLayeredEnv('dsh desktop')` 再次 `resolveDshHome()`，并读 `$DSH_HOME/.env`
    - `boot('dsh desktop', …)` 加载 `profiles/desktop` 的 bundle（`dsh-base` + `dsh-web-app`）再叠 [`desktop.cordis.patch.yml`](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop-host/config/desktop.cordis.patch.yml)
@@ -239,7 +239,7 @@ flowchart LR
 
 ### 8.2 和本方案的差异
 
-| 点 | 官方 `apps/desktop` | 本仓库 DSH Desktop（本方案） |
+| 点 | 官方 `apps/desktop` | 本仓库 LingDock（本方案） |
 | --- | --- | --- |
 | 默认 `DSH_HOME` | `~/.dsh` | `{userData}/harness` |
 | 与网页版数据关系 | 实时共用，无需导入 | 首次启动复制一次，之后独立 |

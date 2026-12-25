@@ -27,7 +27,7 @@ async function verifyRegistryMetadata(appRoot, executable) {
     await fsp.writeFile(path.join(temporary, 'package.json'), '{"private":true}')
     const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^npm_config_/iu.test(key) && !/^path$/iu.test(key)))
     const { stdout } = await promisify(execFile)(executable, [
-      path.join(appRoot, 'node_modules/dsh-desktop-market-installer/pnpm-runner.mjs'),
+      path.join(appRoot, 'node_modules/lingdock-market-installer/pnpm-runner.mjs'),
       path.join(appRoot, 'node_modules/pnpm/bin/pnpm.cjs'),
       'view', 'dsh-registry-fixture', 'name', 'version', 'dsh', '--json',
       `--registry=http://127.0.0.1:${server.address().port}/`
@@ -122,11 +122,11 @@ async function verifyHarness(appRoot, resources, executable) {
   const child = spawn(executable, ['--expose-internals', hostEntry, appRoot, profile, path.join(resources, 'office-runtime', 'primary-runtime')], {
     cwd: profile, windowsHide: true,
     env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', DSH_HOME: path.join(home, 'harness'),
-      DSH_DESKTOP_PROFILE: 'desktop-safe-mode', DSH_DESKTOP_PATCH_FILE: patchFile, DEEPSEEK_BASE_URL: 'https://api.deepseek.com/anthropic' },
+      LINGDOCK_PROFILE: 'desktop-safe-mode', LINGDOCK_PATCH_FILE: patchFile, DEEPSEEK_BASE_URL: 'https://api.deepseek.com/anthropic' },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc']
   })
   const secret = randomBytes(32).toString('base64url')
-  const cookie = `dsh-desktop-session=${secret}`
+  const cookie = `lingdock-session=${secret}`
   let delivered = false
   let output = ''
   let failure

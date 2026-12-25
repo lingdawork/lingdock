@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as work:
         for _, name in names:
             (directory / name).write_bytes(b'installer')
     for suffix, platform, arch in [('mac-arm64', 'darwin', 'arm64'), ('mac-x64', 'darwin', 'x64'), ('windows-x64', 'win32', 'x64')]:
-        (directory / f'dsh-desktop-{suffix}.runtime.json').write_text(json.dumps(dict(schemaVersion=1, stage='signed', release='1.0.0-test.1', platform=platform, arch=arch, files=[], packages=[])))
+        (directory / f'lingdock-{suffix}.runtime.json').write_text(json.dumps(dict(schemaVersion=1, stage='signed', release='1.0.0-test.1', platform=platform, arch=arch, files=[], packages=[])))
     (directory / 'latest.yml').write_text('not an installer')
     (directory / 'qualification-diagnostic.json').write_text('must not upload')
     for target, count in [('all', 3), ('macos', 2), ('windows', 1)]:
@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as work:
         assert 'Windows x64' in (directory / 'summary').read_text(encoding='utf-8')
         notify.reset_mock()
         for suffix in ['mac-arm64', 'mac-x64']:
-            (directory / f'dsh-desktop-{suffix}.runtime.json').unlink()
+            (directory / f'lingdock-{suffix}.runtime.json').unlink()
         assert len(build.runtime_paths(directory, 'windows', '1.0.0-test.1')) == 1
         sidecar = directory / 'lingdock-windows-x64.runtime.json'
         original = json.loads(sidecar.read_text())

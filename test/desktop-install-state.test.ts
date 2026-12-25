@@ -11,7 +11,7 @@ import {
 const roots: string[] = []
 
 async function freshRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-desktop-install-state-'))
+  const root = await mkdtemp(join(tmpdir(), 'lingdock-install-state-'))
   roots.push(root)
   return root
 }

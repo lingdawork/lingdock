@@ -10,7 +10,7 @@
 | 桌面壳与 Host 入口移植基线 | 仓库 `deepseek-ai/deepseek-harness`，tag `dsh-v0.2.2-rc.5`，提交 `9c2670d3bce5275e0d1610272958121af87787bb` |
 | 选择性接入的 P1 模块 | tag `dsh-v0.2.3-alpha.3`，提交 `841f76d3c51966375ebed9b25512ebce4ac02079`（私有认证、退出确认、有界诊断） |
 | 逐模块对应关系与有意差异 | 仓库根 `upstream-baseline.json`（`modules` 40 项、`skipped` 35 项） |
-| 桌面壳上游 | 仓库 `dataelement/dsh-desktop`（MIT），版权行保留在仓库根 `LICENSE` |
+| 桌面壳上游 | 仓库 `dataelement/lingdock`（MIT），版权行保留在仓库根 `LICENSE` |
 
 ## 随包分发的第三方组件
 
@@ -62,7 +62,7 @@ SOFTWARE.
 
 ## 商标与品牌
 
-「DeepSeek」「DeepSeek Harness」及其标识归其权利人所有，本产品只在描述兼容对象时使用，不代表上游对本产品的授权、背书或支持。「灵搭」「Lingda」「灵坞」「LingDock」「LingDa DSH Desktop」为本产品品牌。上述许可只授权代码，不授权商标。
+「DeepSeek」「DeepSeek Harness」及其标识归其权利人所有，本产品只在描述兼容对象时使用，不代表上游对本产品的授权、背书或支持。「灵搭」「Lingda」「灵坞」「LingDock」为本产品品牌。上述许可只授权代码，不授权商标。
 
 ## 自研部分
 

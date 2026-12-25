@@ -17,7 +17,7 @@ import {
   registryLayout,
   writeDesired,
   writeGenerationMeta
-} from '../packages/dsh-desktop-market-installer/generations/registry'
+} from '../packages/lingdock-market-installer/generations/registry'
 
 /**
  * Regression tests for the failure paths called out in the Windows 0.7.1
@@ -93,10 +93,10 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   }
 })
 
-vi.mock('dsh-desktop-market-installer/generations/installer', async () => {
+vi.mock('lingdock-market-installer/generations/installer', async () => {
   const actual = await vi.importActual<
-    typeof import('../packages/dsh-desktop-market-installer/generations/installer')
-  >('../packages/dsh-desktop-market-installer/generations/installer')
+    typeof import('../packages/lingdock-market-installer/generations/installer')
+  >('../packages/lingdock-market-installer/generations/installer')
   return {
     ...actual,
     installGeneration: async (
@@ -302,7 +302,7 @@ describe('migration failure paths (issue #250)', () => {
       kind: 'peer-validation-fail',
       problems: [
         '@deepseek-ai/cordis resolves outside the installation closure: ' +
-          'C:\\Program Files\\DSH Desktop\\resources\\app\\node_modules\\@deepseek-ai\\cordis'
+          'C:\\Program Files\\LingDock\\resources\\app\\node_modules\\@deepseek-ai\\cordis'
       ]
     }
     const home = await preUpgradeProfile({ 'dsh-agent-teams': '1.0.0' })

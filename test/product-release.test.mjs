@@ -136,7 +136,7 @@ for value in ['', '../Product', 'Sample ', 'Bad\nName', '[link](https://host)', 
 with tempfile.TemporaryDirectory() as work:
     root = Path(work)
     for names in build.INSTALLERS.values():
-        for _, name in names: (root / name.replace('dsh-desktop', 'sample-desktop')).write_bytes(b'fixture')
+        for _, name in names: (root / name.replace('lingdock', 'sample-desktop')).write_bytes(b'fixture')
     for target, count in [('all', 3), ('macos', 2), ('windows', 1)]:
         assert len(build.installer_paths(root, target, 'sample-desktop')) == count
     (root / 'sample-desktop-windows-x64.runtime.json').write_text(json.dumps(dict(schemaVersion=1, stage='signed', release='1.2.3-test.1', platform='win32', arch='x64', files=[], packages=[])))

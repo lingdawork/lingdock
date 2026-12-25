@@ -9,8 +9,8 @@ describe('enterprise entry', () => {
     expect(enterpriseMenuLabel('en-US')).toBe('Explore Enterprise')
     expect(updateMenuLabel('zh-CN')).toBe('检查更新…')
     expect(updateMenuLabel('en-US')).toBe('Check for Updates…')
-    expect(aboutMenuLabel('zh-CN', 'DSH Desktop')).toBe('关于 DSH Desktop')
-    expect(aboutMenuLabel('en-US', 'DSH Desktop')).toBe('About DSH Desktop')
+    expect(aboutMenuLabel('zh-CN', 'LingDock')).toBe('关于 LingDock')
+    expect(aboutMenuLabel('en-US', 'LingDock')).toBe('About LingDock')
     expect(safeModeMenuLabel('zh-CN')).toBe('以安全模式重启…')
     expect(safeModeMenuLabel('en-US')).toBe('Restart as Safe Mode…')
     expect(aboutUsesPage('dsh-app://app/', 'dsh-app')).toBe(true)
@@ -34,7 +34,7 @@ describe('enterprise entry', () => {
     const quit = vi.fn()
     const menu = buildDarwinDesktopMenu({
       locale,
-      appName: 'DSH Desktop Shell',
+      appName: 'LingDock Shell',
       openEnterprise,
       showAbout,
       checkForUpdates,
@@ -47,7 +47,7 @@ describe('enterprise entry', () => {
       quit
     })
     const submenu = menu[0]?.submenu ?? []
-    expect(submenu[0]?.label).toBe(locale.startsWith('zh') ? '关于 DSH Desktop Shell' : 'About DSH Desktop Shell')
+    expect(submenu[0]?.label).toBe(locale.startsWith('zh') ? '关于 LingDock Shell' : 'About LingDock Shell')
     expect(submenu[1]?.label).toBe(locale.startsWith('zh') ? '检查更新…' : 'Check for Updates…')
     expect(submenu[1]?.accelerator).toBe('CmdOrCtrl+U')
     expect(submenu[2]?.label).toBe(locale.startsWith('zh') ? '了解企业版' : 'Explore Enterprise')
@@ -78,7 +78,7 @@ describe('enterprise entry', () => {
     const standard = standardMenuLabels(locale)
     expect(standard.pasteAndMatchStyle).toBe(locale.startsWith('zh') ? '粘贴并匹配样式' : 'Paste and Match Style')
     expect(menu.map(item => item.label)).toEqual([
-      'DSH Desktop Shell',
+      'LingDock Shell',
       standard.edit,
       locale.startsWith('zh') ? '视图' : 'View',
       standard.window
@@ -108,7 +108,7 @@ describe('enterprise entry', () => {
     expect(menu[3]?.submenu?.[1]).toMatchObject({ role: 'close', label: standard.close })
     const withoutSafeMode = buildDarwinDesktopMenu({
       locale,
-      appName: 'DSH Desktop Shell',
+      appName: 'LingDock Shell',
       openEnterprise,
       showAbout,
       checkForUpdates,
@@ -128,10 +128,10 @@ describe('enterprise entry', () => {
   it('places the file menu after the application menu', () => {
     const labels = shortcutFileMenuLabels('zh-CN')
     const menu = insertFileMenu([
-      { label: 'DSH Desktop Shell', submenu: [{ label: '关于 DSH Desktop' }] },
+      { label: 'LingDock Shell', submenu: [{ label: '关于 LingDock' }] },
       { label: 'Edit' }
     ], { label: labels.fileMenu, submenu: [{ label: labels.closePage }] })
-    expect(menu[0]?.submenu?.[0]?.label).toBe('关于 DSH Desktop')
+    expect(menu[0]?.submenu?.[0]?.label).toBe('关于 LingDock')
     expect(menu[1]?.label).toBe('文件')
     expect(menu[1]?.submenu?.[0]?.label).toBe('关闭页面或窗口')
     expect(menu[2]?.label).toBe('Edit')

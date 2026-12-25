@@ -37,7 +37,7 @@ describe('Linux native packaging', () => {
   it('keeps development executable and desktop identity separate', () => {
     expect(development.appId).not.toBe(manifest.build.appId)
     expect(development.linux.executableName).toBe('lingdock-dev')
-    expect(development.extraMetadata.dshDesktopChannel).toBe('development')
+    expect(development.extraMetadata.lingdockChannel).toBe('development')
     expect(development.linux.target).toEqual(manifest.build.linux.target)
     expect(development.afterPack).toBe(manifest.build.afterPack)
   })

@@ -5,15 +5,15 @@
 export const HOST_PLUGIN_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u
 
 /**
- * Parse and validate explicit `dshDesktopHostPlugins` declarations from application metadata.
+ * Parse and validate explicit `lingdockHostPlugins` declarations from application metadata.
  * Returns `undefined` when absent; throws on malformed declarations so Main and Host fail closed identically.
  */
 export function parseDeclaredHostPlugins(metadata: unknown): string[] | undefined {
   if (metadata === null || typeof metadata !== 'object' || Array.isArray(metadata)) return undefined
-  const names: unknown = Reflect.get(metadata, 'dshDesktopHostPlugins')
+  const names: unknown = Reflect.get(metadata, 'lingdockHostPlugins')
   if (names === undefined) return undefined
   if (!Array.isArray(names) || !names.every((name: unknown): name is string => typeof name === 'string' && HOST_PLUGIN_NAME.test(name))) {
-    throw new Error('dshDesktopHostPlugins must be an array of bare package names')
+    throw new Error('lingdockHostPlugins must be an array of bare package names')
   }
   return [...new Set(names)]
 }

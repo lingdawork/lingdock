@@ -172,7 +172,7 @@ async function boot(home: string, input: { marker?: string, plugin?: string, bun
     dshHome: home,
     profile: 'desktop',
     environment: {
-      DSH_DESKTOP_PATCH_FILE: patch,
+      LINGDOCK_PATCH_FILE: patch,
       ...(input.marker === undefined ? {} : { DSH_RESOLUTION_MARKER: input.marker })
     },
     primaryRuntime: join(home, 'unused-runtime')

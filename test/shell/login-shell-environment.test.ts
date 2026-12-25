@@ -46,9 +46,9 @@ describe('desktop login shell environment', () => {
 
   it('uses ten seconds unless a positive timeout is configured', () => {
     expect(resolveDesktopLoginShellConfig({})).toEqual({ timeoutMs: 10_000 })
-    expect(resolveDesktopLoginShellConfig({ DSH_DESKTOP_LOGIN_SHELL_TIMEOUT_MS: '2500' })).toEqual({ timeoutMs: 2500 })
-    expect(resolveDesktopLoginShellConfig({ DSH_DESKTOP_LOGIN_SHELL_TIMEOUT_MS: '0' })).toEqual({ timeoutMs: 10_000 })
-    expect(resolveDesktopLoginShellConfig({ DSH_DESKTOP_LOGIN_SHELL_TIMEOUT_MS: 'later' })).toEqual({ timeoutMs: 10_000 })
+    expect(resolveDesktopLoginShellConfig({ LINGDOCK_LOGIN_SHELL_TIMEOUT_MS: '2500' })).toEqual({ timeoutMs: 2500 })
+    expect(resolveDesktopLoginShellConfig({ LINGDOCK_LOGIN_SHELL_TIMEOUT_MS: '0' })).toEqual({ timeoutMs: 10_000 })
+    expect(resolveDesktopLoginShellConfig({ LINGDOCK_LOGIN_SHELL_TIMEOUT_MS: 'later' })).toEqual({ timeoutMs: 10_000 })
   })
 
   it('tries the account login shell before the fixed system shells', () => {

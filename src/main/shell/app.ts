@@ -146,7 +146,7 @@ function readDesktopPackageMetadata(): unknown {
 
 function desktopDevelopmentBuild(metadata: unknown = readDesktopPackageMetadata()): boolean {
   if (!app.isPackaged) return true
-  return typeof metadata === 'object' && metadata !== null && (metadata as Record<string, unknown>).dshDesktopChannel === 'development'
+  return typeof metadata === 'object' && metadata !== null && (metadata as Record<string, unknown>).lingdockChannel === 'development'
 }
 
 // False until userData points at the configured identity. Fatal handling must not
@@ -165,7 +165,7 @@ function configureDesktopIdentity(): void {
 let focusExistingInstance: () => void = () => {}
 
 // Attach before app.whenReady so a main-process exception during startup is queued.
-// Every packaged build reports, including dshDesktopChannel=development. Unpackaged dev does not.
+// Every packaged build reports, including lingdockChannel=development. Unpackaged dev does not.
 let readGpuExitContext: () => GpuExitContext = () => emptyGpuExitContext()
 let reportStartupFailure: (error: unknown) => void = () => {}
 
@@ -206,7 +206,7 @@ async function reportFatal(error: unknown, source: CrashReportSource = 'host'): 
   const crashNote = crashPath === undefined ? '' : `\n${chinese ? '崩溃记录：' : 'Crash log: '}${crashPath}`
   const detail = (saved ? 'The desktop host stopped. A recovery report was saved.' : 'The desktop host stopped.') + crashNote
   // Safe Mode cannot repair an unresolved identity, so offer Close only.
-  const alreadySafe = !desktopIdentityConfigured || process.env.DSH_DESKTOP_SAFE_MODE === '1' || shouldStartInSafeMode(process.argv)
+  const alreadySafe = !desktopIdentityConfigured || process.env.LINGDOCK_SAFE_MODE === '1' || shouldStartInSafeMode(process.argv)
   const box = {
     type: 'error' as const,
     message,
@@ -286,8 +286,8 @@ function officeEnvironment(primaryRuntime: string): Record<string, string> {
   const office = officeLaunchPaths(primaryRuntime)
   if (office === undefined) return {}
   return {
-    DSH_DESKTOP_OFFICE_RESOURCES: office.resources,
-    DSH_DESKTOP_OFFICE_CLI: office.cli
+    LINGDOCK_OFFICE_RESOURCES: office.resources,
+    LINGDOCK_OFFICE_CLI: office.cli
   }
 }
 
@@ -299,7 +299,7 @@ function restartInSafeMode(): void {
 
 function exitSafeMode(): void {
   skipQuitConfirmation = true
-  delete process.env.DSH_DESKTOP_SAFE_MODE
+  delete process.env.LINGDOCK_SAFE_MODE
   app.relaunch({ args: normalRelaunchArguments(clearNativeLocaleAttempt(process.argv)) })
   app.quit()
 }
@@ -539,7 +539,7 @@ async function main(): Promise<void> {
     app.exit(1)
     return
   }
-  const safeMode = process.env.DSH_DESKTOP_SAFE_MODE === '1' || shouldStartInSafeMode(process.argv)
+  const safeMode = process.env.LINGDOCK_SAFE_MODE === '1' || shouldStartInSafeMode(process.argv)
   const harnessLog = new HarnessLog(join(app.getPath('logs'), 'harness.log'))
   const crashUpload = createCrashUpload({
     diagnostics: () => desktopDiagnostics,
@@ -663,7 +663,7 @@ async function main(): Promise<void> {
   }
   refreshApplicationMenu()
   const primaryRuntime = resolvePrimaryRuntime(
-    app.getAppPath(), process.resourcesPath, app.isPackaged, process.env.DSH_DESKTOP_PRIMARY_RUNTIME_DIR
+    app.getAppPath(), process.resourcesPath, app.isPackaged, process.env.LINGDOCK_PRIMARY_RUNTIME_DIR
   )
   const preload = fileURLToPath(new URL('../preload/app.cjs', import.meta.url))
   const importPage = packagedPagePath('web-import.html')
@@ -1007,9 +1007,9 @@ async function main(): Promise<void> {
       environment: {
         ...hostEnvironment,
         ...(safeMode ? {} : readDesktopProductEnvironment()),
-        DSH_DESKTOP_PRODUCT_NAME: app.getName(),
+        LINGDOCK_PRODUCT_NAME: app.getName(),
         DSH_CLIENT_VERSION: app.getVersion(),
-        DSH_DESKTOP_PATCH_FILE: productPatch,
+        LINGDOCK_PATCH_FILE: productPatch,
         ...(safeMode ? {} : officeEnvironment(primaryRuntime))
       },
       hideConsoleBootstrapPath: packagedPagePath('windows-hide-console-import.mjs'),
@@ -1408,10 +1408,10 @@ async function main(): Promise<void> {
   ipcMain.removeHandler('desktop-titlebar:set-theme')
   ipcMain.handle('desktop-titlebar:set-theme', (event, isDark: unknown, source: unknown) => {
     const owner = assertMain(event)
-    if (typeof isDark !== 'boolean') throw new Error('The DSH Desktop titlebar theme must be a boolean.')
+    if (typeof isDark !== 'boolean') throw new Error('The LingDock titlebar theme must be a boolean.')
     const themeSource = source === 'light' || source === 'dark' || source === 'system' ? source : undefined
     if (source !== undefined && themeSource === undefined) {
-      throw new Error('The DSH Desktop native theme source must be light, dark or system.')
+      throw new Error('The LingDock native theme source must be light, dark or system.')
     }
     // themeSource drives prefers-color-scheme on every platform. A resolved
     // boolean would freeze "system". macOS also restyles the sidebar material;
@@ -1559,7 +1559,7 @@ async function main(): Promise<void> {
             log: message => { console.info(message) }
           })
           if (result.failures.length > 0) {
-            throw new Error('Unable to stop background services before replacing DSH Desktop.')
+            throw new Error('Unable to stop background services before replacing LingDock.')
           }
         }
         installingUpdate = true

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { launchWindowsJob } from '@deepseek-ai/dsh-subprocess-local/src/windows-job.ts'
 import { spawnSubprocess } from '@deepseek-ai/dsh-subprocess-local/src/spawn.ts'
 
-const marker = 'DSH_DESKTOP_HIDDEN_CONSOLE'
+const marker = 'LINGDOCK_HIDDEN_CONSOLE'
 
 function fakeProcess() {
   const stream = { on() {}, once() {}, end() {} }

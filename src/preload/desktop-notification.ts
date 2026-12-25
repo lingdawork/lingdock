@@ -3,8 +3,8 @@ import { ipcRenderer } from 'electron'
 export function setupDesktopNotificationBridge(): void {
   const injectionScript = `
 (function() {
-  if (window.__DSH_DESKTOP_NOTIFICATION_INSTALLED__) return;
-  window.__DSH_DESKTOP_NOTIFICATION_INSTALLED__ = true;
+  if (window.__LINGDOCK_NOTIFICATION_INSTALLED__) return;
+  window.__LINGDOCK_NOTIFICATION_INSTALLED__ = true;
 
   let nextId = 1;
   const activeNotifications = new Map();

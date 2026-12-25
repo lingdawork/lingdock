@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { apply } from '../packages/dsh-desktop-market-installer/index.js'
+import { apply } from '../packages/lingdock-market-installer/index.js'
 
 // The recommendation uses the authenticated Plugin Manager transport. There
 // must be no parallel HTTP mutation route with its own Origin/auth policy.
@@ -18,7 +18,7 @@ describe('recommended market host integration', () => {
   it('provides ordinary plugin services without registering market HTTP routes', async () => {
     home = await mkdtemp(join(tmpdir(), 'recommended-market-'))
     vi.stubEnv('DSH_HOME', home)
-    vi.stubEnv('DSH_DESKTOP_PROFILE', 'desktop')
+    vi.stubEnv('LINGDOCK_PROFILE', 'desktop')
     const services = new Map()
     const register = vi.fn()
     const inject = vi.fn()

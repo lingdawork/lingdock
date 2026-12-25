@@ -5,13 +5,13 @@ const report = process.env.FIXTURE_REPORT
 if (typeof report === 'string' && report.length > 0) {
   writeFileSync(report, JSON.stringify(process.env.FIXTURE_MODE === 'launch-args'
     ? {
-      bootstrap: process.env.DSH_DESKTOP_HIDE_CONSOLE_BOOTSTRAP ?? '',
+      bootstrap: process.env.LINGDOCK_HIDE_CONSOLE_BOOTSTRAP ?? '',
       execArgv: process.execArgv
     }
     : {
       home: process.env.DSH_HOME ?? '',
-      profile: process.env.DSH_DESKTOP_PROFILE ?? '',
-      productName: process.env.DSH_DESKTOP_PRODUCT_NAME ?? '',
+      profile: process.env.LINGDOCK_PROFILE ?? '',
+      productName: process.env.LINGDOCK_PRODUCT_NAME ?? '',
       execPath: process.execPath
     }))
 }

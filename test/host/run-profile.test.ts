@@ -42,10 +42,10 @@ const DESKTOP_ENABLED_PLUGINS: readonly string[] = [
   'include:deepseek-llm-api-extensions',
   'include:deliverable-file-references',
   'include:directory-picker',
-  'include:dsh-desktop-client-ui',
-  'include:dsh-desktop-market-installer',
-  'include:dsh-desktop-office',
-  'include:dsh-desktop-workbenches',
+  'include:lingdock-client-ui',
+  'include:lingdock-market-installer',
+  'include:lingdock-office',
+  'include:lingdock-workbenches',
   'include:dsh-ppt-composer',
   'include:entry-customization',
   'include:file-reference-local',
@@ -242,7 +242,7 @@ const SAFE_MODE_ENABLED_PLUGINS: readonly string[] = [
   'include:deepseek-llm-api-extensions',
   'include:deliverable-file-references',
   'include:directory-picker',
-  'include:dsh-desktop-client-ui',
+  'include:lingdock-client-ui',
   'include:entry-customization',
   'include:file-reference-local',
   'include:file-upload',
@@ -425,10 +425,10 @@ function expectEnabledBoundaries(ids: readonly string[] | undefined, mode: 'desk
   expect(ids.filter(id => id === 'include:skill-office')).toHaveLength(1)
   expect(ids.filter(id => id === 'include:workspace-dependencies')).toHaveLength(mode === 'desktop' ? 1 : 0)
   expect(ids.filter(id => id.includes('cua') || id.includes('chat-import'))).toEqual([])
-  for (const id of ['include:dsh-desktop-office', 'include:dsh-ppt-composer', 'include:dsh-desktop-workbenches', 'include:dsh-desktop-market-installer']) {
+  for (const id of ['include:lingdock-office', 'include:dsh-ppt-composer', 'include:lingdock-workbenches', 'include:lingdock-market-installer']) {
     expect(ids.includes(id)).toBe(mode === 'desktop')
   }
-  expect(ids).toContain('include:dsh-desktop-client-ui')
+  expect(ids).toContain('include:lingdock-client-ui')
 }
 
 const require = createRequire(import.meta.url)
@@ -475,7 +475,7 @@ it('boots runProfile on a temporary home with private cookie admission', async (
     projectDir: profile,
     dshHome: home,
     profile: 'desktop',
-    environment: { DSH_DESKTOP_PATCH_FILE: await writeDesktopProductPatch(home) },
+    environment: { LINGDOCK_PATCH_FILE: await writeDesktopProductPatch(home) },
     primaryRuntime: join(home, 'unused-runtime')
   })
   try {
@@ -496,7 +496,7 @@ it('boots runProfile on a temporary home with private cookie admission', async (
     expect((await fetch(new URL('/?token=invalid', ready.url), { redirect: 'manual' })).status).toBe(401)
     expect((await fetch(new URL('/api/connect', ready.url), { method: 'POST', redirect: 'manual' })).status).not.toBe(200)
     const injections = JSON.stringify(ready.injections)
-    expect(injections).toContain('dsh-desktop-office')
+    expect(injections).toContain('lingdock-office')
     expect(injections).toContain('dsh-ppt-composer')
     expectEnabledBoundaries(ready.enabledPlugins, 'desktop')
     expect(ready.enabledPlugins).toEqual(expectedEnabledPlugins(DESKTOP_ENABLED_PLUGINS))
@@ -532,7 +532,7 @@ it('boots safe mode without creating the shared profile modules directory', asyn
     projectDir: profile,
     dshHome: home,
     profile: SAFE_MODE_PROFILE,
-    environment: { DSH_DESKTOP_PATCH_FILE: await writeDesktopProductPatch(home, 'safe') },
+    environment: { LINGDOCK_PATCH_FILE: await writeDesktopProductPatch(home, 'safe') },
     primaryRuntime: join(home, 'unused-runtime')
   })
   try {
@@ -546,7 +546,7 @@ it('boots safe mode without creating the shared profile modules directory', asyn
     expect(manifest).toMatchObject({ dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] } } })
     await expect(lstat(join(home, 'profiles', 'node_modules'))).rejects.toMatchObject({ code: 'ENOENT' })
     const injections = JSON.stringify(ready.injections)
-    expect(injections).not.toContain('dsh-desktop-office')
+    expect(injections).not.toContain('lingdock-office')
     expect(injections).not.toContain('dsh-ppt-composer')
     expectEnabledBoundaries(ready.enabledPlugins, 'safe')
     expect(ready.enabledPlugins).toEqual(expectedEnabledPlugins(SAFE_MODE_ENABLED_PLUGINS))

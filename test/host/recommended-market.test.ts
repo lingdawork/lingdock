@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { expect, it } from 'vitest'
-import { listGenerations, readDesired } from 'dsh-desktop-market-installer/generations/registry'
+import { listGenerations, readDesired } from 'lingdock-market-installer/generations/registry'
 import { prepareGenerationsForLaunch } from '../../src/main/profile/generation-launch'
 import { DesktopHostProcess } from '../../src/main/shell/backend/host-process'
 import { writeDesktopProductPatch } from '../../src/main/shell/product-patch'
@@ -42,7 +42,7 @@ it('installs recommended dshmarket through ordinary Remote RPC generations and p
       dshHome: home,
       profile: 'desktop',
       environment: {
-        DSH_DESKTOP_PATCH_FILE: await writeDesktopProductPatch(home),
+        LINGDOCK_PATCH_FILE: await writeDesktopProductPatch(home),
         npm_config_offline: 'true',
         npm_config_update_notifier: 'false',
         npm_config_registry: 'http://127.0.0.1:1',

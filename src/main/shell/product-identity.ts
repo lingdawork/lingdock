@@ -23,23 +23,23 @@ export function resolveDesktopIdentity(metadata: unknown, isPackaged: boolean, a
   userData: string
 } {
   const source = record(metadata) ? metadata : {}
-  const configured = source.dshDesktopIdentity
+  const configured = source.lingdockIdentity
   let identity: DesktopIdentityMetadata = {
-    productName: 'DSH Desktop', userDataDirectory: 'dsh-desktop', developmentUserDataDirectory: 'dsh-desktop-dev'
+    productName: 'LingDock', userDataDirectory: 'lingdock', developmentUserDataDirectory: 'lingdock-dev'
   }
   if (configured !== undefined) {
-    if (!record(configured)) throw new Error('dshDesktopIdentity must be an object.')
+    if (!record(configured)) throw new Error('lingdockIdentity must be an object.')
     const productName = configured.productName
     if (typeof productName !== 'string' || !productName.trim() || productName !== productName.trim() || productName.length > 128 || /[\x00-\x1f\x7f/\\]/.test(productName)) {
-      throw new Error('dshDesktopIdentity.productName must be a non-empty display name without control characters or path separators.')
+      throw new Error('lingdockIdentity.productName must be a non-empty display name without control characters or path separators.')
     }
     identity = {
       productName,
-      userDataDirectory: directory(configured.userDataDirectory, 'dshDesktopIdentity.userDataDirectory'),
-      developmentUserDataDirectory: directory(configured.developmentUserDataDirectory, 'dshDesktopIdentity.developmentUserDataDirectory')
+      userDataDirectory: directory(configured.userDataDirectory, 'lingdockIdentity.userDataDirectory'),
+      developmentUserDataDirectory: directory(configured.developmentUserDataDirectory, 'lingdockIdentity.developmentUserDataDirectory')
     }
   }
-  const development = !isPackaged || source.dshDesktopChannel === 'development'
+  const development = !isPackaged || source.lingdockChannel === 'development'
   const devDirectory = development && env.DSH_DEV_PROFILE
     ? directory(env.DSH_DEV_PROFILE, 'DSH_DEV_PROFILE')
     : identity.developmentUserDataDirectory

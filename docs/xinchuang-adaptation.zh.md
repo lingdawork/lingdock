@@ -1,6 +1,6 @@
-# 信创环境适配评估（DSH Desktop）
+# 信创环境适配评估（LingDock）
 
-评估对象：`lingda-ai/dsh-desktop` `main@f9bbb94`（v0.12.1）。本文只写代码里能验证的事实与由此推出的工作量，不含未实测的结论。
+评估对象：`lingdawork/lingdock` `main@f9bbb94`（v0.12.1）。本文只写代码里能验证的事实与由此推出的工作量，不含未实测的结论。
 
 ## 一、结论
 

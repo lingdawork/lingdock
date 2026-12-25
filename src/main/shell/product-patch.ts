@@ -44,27 +44,27 @@ const DESKTOP_PRODUCT_PATCH_BASE_ENTRIES: readonly DesktopPatchEntry[] = [
 ]
 
 const DESKTOP_CLIENT_UI_ROW: DesktopInsertRow = {
-  id: 'dsh-desktop-client-ui',
-  name: 'dsh-desktop-client-ui'
+  id: 'lingdock-client-ui',
+  name: 'lingdock-client-ui'
 }
 
 function desktopNormalRows(): DesktopInsertRow[] {
   return [
     {
-      id: 'dsh-desktop-workbenches',
-      name: 'dsh-desktop-workbenches',
+      id: 'lingdock-workbenches',
+      name: 'lingdock-workbenches',
       config: { root: jsExpr("dshHomePath('desktop-workbenches')") }
     },
     {
-      id: 'dsh-desktop-market-installer',
-      name: 'dsh-desktop-market-installer'
+      id: 'lingdock-market-installer',
+      name: 'lingdock-market-installer'
     },
     {
-      id: 'dsh-desktop-office',
-      name: 'dsh-desktop-office',
+      id: 'lingdock-office',
+      name: 'lingdock-office',
       config: {
-        resources: jsExpr('process.env.DSH_DESKTOP_OFFICE_RESOURCES'),
-        cli: jsExpr('process.env.DSH_DESKTOP_OFFICE_CLI')
+        resources: jsExpr('process.env.LINGDOCK_OFFICE_RESOURCES'),
+        cli: jsExpr('process.env.LINGDOCK_OFFICE_CLI')
       }
     },
     // Keep the existing kimi-ppt directory so projects created by the previous shell still open.

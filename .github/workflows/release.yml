@@ -204,7 +204,7 @@ jobs:
           path: |
             .build/office-template-cache
             .build/ppt-runtime
-          key: desktop-generated-assets-v1-${{ hashFiles('scripts/office-runtime/**', 'packages/dsh-desktop-office/**', 'scripts/*ppt*.mjs', 'scripts/ppt/**', 'packages/ppt-runtime/**', 'package-lock.json') }}
+          key: desktop-generated-assets-v1-${{ hashFiles('scripts/office-runtime/**', 'packages/lingdock-office/**', 'scripts/*ppt*.mjs', 'scripts/ppt/**', 'packages/ppt-runtime/**', 'package-lock.json') }}
           restore-keys: desktop-generated-assets-v1-
       - run: npm run build
       - name: Typecheck shared code on macOS
@@ -428,7 +428,7 @@ jobs:
           path: |
             .build/office-template-cache
             .build/ppt-runtime
-          key: desktop-generated-assets-v1-${{ hashFiles('scripts/office-runtime/**', 'packages/dsh-desktop-office/**', 'scripts/*ppt*.mjs', 'scripts/ppt/**', 'packages/ppt-runtime/**', 'package-lock.json') }}
+          key: desktop-generated-assets-v1-${{ hashFiles('scripts/office-runtime/**', 'packages/lingdock-office/**', 'scripts/*ppt*.mjs', 'scripts/ppt/**', 'packages/ppt-runtime/**', 'package-lock.json') }}
           restore-keys: desktop-generated-assets-v1-
       - run: npm run build
       - name: Typecheck shared code on Windows

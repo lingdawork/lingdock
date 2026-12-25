@@ -26,7 +26,7 @@ describe('main window title', () => {
   it('does not give the startup page an empty document title', async () => {
     const splash = await readFile(join(sourceRoot, 'build/splash.html'), 'utf8')
 
-    expect(splash).toContain('<title>DSH Desktop</title>')
+    expect(splash).toContain('<title>LingDock</title>')
     const script = splash.match(/<script>([\s\S]*?)<\/script>/)?.[1]
     expect(script).toBeDefined()
     const main = { label: '', setAttribute(_name: string, value: string) { this.label = value } }

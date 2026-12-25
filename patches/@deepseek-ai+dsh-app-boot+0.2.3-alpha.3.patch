@@ -183,7 +183,7 @@ index 7aded8f380..1cd0de4689 100644
 +		owner.packageDir = packageDir;
  		const bundleManifest = readProfileManifest(binName, packageDir);
 +		owner.version = bundleManifest.version;
-+		owner.workbench = Array.isArray(bundleManifest.dsh?.client?.inject) && bundleManifest.dsh.client.inject.includes("dsh-desktop-workbenches");
++		owner.workbench = Array.isArray(bundleManifest.dsh?.client?.inject) && bundleManifest.dsh.client.inject.includes("lingdock-workbenches");
  		const bundle = bundleManifest.dsh?.bundle;
  		if (bundle === void 0) throw new Error(`${binName}: profile bundle ${JSON.stringify(packageName)} declares no dsh.bundle in its package.json`);
  		assertBundlePlatform(bundle.platforms, process.platform);
