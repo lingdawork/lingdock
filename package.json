@@ -508,7 +508,7 @@
       }
     ],
     "detectUpdateChannel": false,
-    "artifactName": "lingwu-${os}-${arch}.${ext}",
+    "artifactName": "lingdock-${os}-${arch}.${ext}",
     "mac": {
       "notarize": false,
       "category": "public.app-category.developer-tools",
@@ -559,11 +559,11 @@
           ]
         }
       ],
-      "executableName": "lingwu",
+      "executableName": "lingdock",
       "maintainer": "lingda-ai",
       "icon": "build/app-icon.png",
       "category": "Utility",
-      "artifactName": "lingwu-linux-${arch}-${version}.${ext}"
+      "artifactName": "lingdock-linux-${arch}-${version}.${ext}"
     },
     "win": {
       "icon": "build/icon.ico",
@@ -585,7 +585,7 @@
       ]
     },
     "nsis": {
-      "artifactName": "lingwu-windows-${arch}-setup.${ext}",
+      "artifactName": "lingdock-windows-${arch}-setup.${ext}",
       "include": "build/installer.nsh",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
