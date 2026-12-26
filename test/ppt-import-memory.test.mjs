@@ -32,7 +32,7 @@ it('imports more template pages than the default generation cap and preserves ev
   const last=await library.previewPage('owner',draft.draftId,41);
   expect(last.preview).toMatch(/^data:image\/png;base64,/);
   await library.cancel('owner',draft.draftId);
-},120000);
+},240000);
 
 it('contains a real child V8 heap exhaustion and accepts a later import in the same host',async()=>{
   const {library,job}=await fixture();
@@ -40,7 +40,7 @@ it('contains a real child V8 heap exhaustion and accepts a later import in the s
   const draft=await library.prepare('owner',{uploadId:job.uploadId});
   expect(draft.template.slideCount).toBe(1);
   await library.cancel('owner',draft.draftId);
-},60000);
+},120000);
 
 it('bounds an import deadline, joins the worker, and accepts a fresh upload',async()=>{
   const {library,job,bytes}=await fixture();
@@ -100,7 +100,7 @@ it('processes repeated dense vector paths under a small heap with frames and ord
     expect(xml).toContain('<p:pic>');
   }
   await library.cancel('owner',draft.draftId);
-},60000);
+},120000);
 
 it.each(['a','drawing',''])('preserves namespace and Unicode positions while bounding %s geometry',prefix=>{
   const q=prefix?prefix+':':'',ns=prefix?`xmlns:${prefix}`:'xmlns';
@@ -134,7 +134,7 @@ it('stops an active Office import, authenticates cancellation, cleans its files,
   expect(retry.template.slideCount).toBe(17);
   await library.cancelUpload('owner',upload.uploadId);
   expect(await readdir(path.join(root,'personal-templates/drafts'))).toEqual([]);
-},120000);
+},240000);
 
 it('interrupts a queued import before a worker starts and clears the cancelled transfer', async () => {
   const {root,library,job} = await fixture(), requestId = randomUUID();

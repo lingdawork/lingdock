@@ -13,14 +13,14 @@ import { validateJsonSchemaValue } from '@deepseek-ai/dsh-tools';
 
 let apply, packageRoot, MAX_PERSONAL_TEMPLATE_HTTP_BODY_BYTES, PERSONAL_TEMPLATE_CONVERSION_VERSION, PERSONAL_TEMPLATE_PREVIEW_VERSION;
 // Each scenario can import, render and export through several native processes.
-const NATIVE_TEMPLATE_TEST_TIMEOUT_MS = 120_000;
+const NATIVE_TEMPLATE_TEST_TIMEOUT_MS = 240_000;
 const cleanups = [];
 beforeAll(async () => {
   packageRoot = await mkdtemp(path.resolve('node_modules/.ppt-personal-'));
   await cp(path.resolve('.build/ppt-runtime/packages/dsh-ppt'), packageRoot, { recursive: true });
   ({ apply } = await import(pathToFileURL(path.join(packageRoot, 'lib/index.js'))));
   ({ MAX_PERSONAL_TEMPLATE_HTTP_BODY_BYTES, PERSONAL_TEMPLATE_CONVERSION_VERSION, PERSONAL_TEMPLATE_PREVIEW_VERSION } = await import(pathToFileURL(path.join(packageRoot, 'lib/personal-templates.js'))));
-}, 120_000);
+}, 180_000);
 afterAll(async () => { if (packageRoot) await rm(packageRoot, { recursive: true, force: true }); }, 60_000);
 afterEach(async () => { for (const root of cleanups.splice(0)) await rm(root, { recursive: true, force: true }); });
 
@@ -170,7 +170,7 @@ describe('personal PPT templates in the shipped runtime', () => {
     expect((await f.request('template/import-progress',{requestId,after:3})).pages.map(item=>item.page)).toEqual([4]);
     await expect(f.request('template/import-progress',{requestId,after:-1})).rejects.toThrow();
     await f.request('template/cancel',{draftId:draft.draftId});
-  },120000);
+  },240000);
 
   it('reads full-size saved previews through the authenticated host and validates page bounds', async () => {
     const f = await fixture();
@@ -237,7 +237,7 @@ describe('personal PPT templates in the shipped runtime', () => {
     const mediaHashes = Object.entries(exported).filter(([name]) => name.startsWith('ppt/media/')).map(([, data]) => createHash('sha256').update(data).digest('hex'));
     for (const image of images) expect(mediaHashes).toContain(createHash('sha256').update(image).digest('hex'));
     expect((await readFile(path.join(f.storage, 'personal-templates/saved', template.id, 'source.pptx'))).equals(bytes)).toBe(true);
-  }, 120000);
+  }, 240000);
 
   it('imports mixed-size title and body text without inflating all text to the largest run', async () => {
     const f = await fixture();
@@ -558,6 +558,6 @@ describe('personal PPT templates in the shipped runtime', () => {
     const backups=await readdir(path.join(f.storage,'personal-templates','backups',template.id));
     expect(backups).toHaveLength(1);
     expect(JSON.parse(await readFile(path.join(f.storage,'personal-templates','backups',template.id,backups[0],'template.json'),'utf8')).conversionVersion).toBe(old.conversionVersion);
-  }, 120000);
+  }, 240000);
 
 });

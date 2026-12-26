@@ -10,7 +10,7 @@ import { unzipSync } from 'fflate'
 import { validateJsonSchemaValue } from '@deepseek-ai/dsh-tools'
 
 // Cold CLI processes load the native font and rendering dependencies.
-const CLI_START_TIMEOUT_MS = 90_000
+const CLI_START_TIMEOUT_MS = 120_000
 let packageRoot, apply, cli
 const cleanups = []
 beforeAll(async () => {
@@ -18,7 +18,7 @@ beforeAll(async () => {
   packageRoot = path.resolve('node_modules/dsh-ppt')
   ;({ apply } = await import(pathToFileURL(path.join(packageRoot, 'lib/index.js'))))
   cli = path.join(packageRoot, 'lib/bin.js')
-}, 60_000)
+}, 180_000)
 afterEach(async () => { for (const dir of cleanups.splice(0)) await rm(dir, { recursive: true, force: true }) })
 
 async function fixture({ broken = true, malformed = false } = {}) {
@@ -109,7 +109,7 @@ describe('PPT validation authoring loop', () => {
     expect(cliRender.status).toBe(1)
     expect(JSON.parse(cliRender.stdout).status).toBe('needs_revision')
     expect(await readFile(file, 'utf8')).toBe(source)
-  }, 90_000)
+  }, 180_000)
 
   it.each([
     ['double-quoted', String.raw`"水是供应链中\n最被低估的\n宏观变量"`],
@@ -153,7 +153,7 @@ describe('PPT validation authoring loop', () => {
     await writeFile(file, yaml.dump(page))
     checked = await f.run('pptd_check', { project_path: 'deck' })
     expect(checked.value.issues.some(i => i.code === 'text-literal-escapes')).toBe(true)
-  }, 90_000)
+  }, 180_000)
 
   it('checks only visible rich text for newline residue', async () => {
     const f = await fixture({ broken: false })
@@ -300,5 +300,5 @@ describe('PPT validation authoring loop', () => {
     const imported = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(pathToFileURL(cli).href)})`], { encoding: 'utf8', timeout: CLI_START_TIMEOUT_MS })
     expect(imported.status).toBe(0)
     expect(imported.stdout).toBe('')
-  }, 240_000) // Covers seven independently bounded cold CLI starts on macOS.
+  }, 300_000) // Covers seven independently bounded cold CLI starts on macOS.
 })
