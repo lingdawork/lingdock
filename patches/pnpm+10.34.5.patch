@@ -35,9 +35,9 @@ index 0ace97c..89c59b8 100644
  async function passThruToNpm() {
 +  // Desktop supplies a metadata-only adapter; reuse pnpm's actual config and
 +  // network/auth stack instead of requiring a second package manager on PATH.
-+  if (["view", "info", "show", "v"].includes(argv[0]) && process.env.DSH_DESKTOP_REGISTRY_VIEW) {
++  if (["view", "info", "show", "v"].includes(argv[0]) && process.env.LINGDOCK_REGISTRY_VIEW) {
 +    try {
-+      const { registryView } = await import(require("node:url").pathToFileURL(process.env.DSH_DESKTOP_REGISTRY_VIEW).href);
++      const { registryView } = await import(require("node:url").pathToFileURL(process.env.LINGDOCK_REGISTRY_VIEW).href);
 +      const output = await registryView(argv.slice(1), {
 +        loadConfig: async (cliOptions) => (await require_lib24().getConfig({ cliOptions, packageManager: require_lib4().packageManager, rcOptionsTypes: require_lib24().types })).config,
 +        createFetch: require_lib31().createFetchFromRegistry,

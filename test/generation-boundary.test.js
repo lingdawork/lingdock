@@ -13,15 +13,15 @@ function readInstalledVersion(_profile, name, explicitDir) {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createDesktopPnpmService } from '../packages/dsh-desktop-market-installer/index.js'
-import { installGeneration } from '../packages/dsh-desktop-market-installer/generations/installer.mjs'
-import { projectGenerations, publishGenerationManifest, publishInstalledGeneration } from '../packages/dsh-desktop-market-installer/generations/projection.mjs'
+import { createDesktopPnpmService } from '../packages/lingdock-market-installer/index.js'
+import { installGeneration } from '../packages/lingdock-market-installer/generations/installer.mjs'
+import { projectGenerations, publishGenerationManifest, publishInstalledGeneration } from '../packages/lingdock-market-installer/generations/projection.mjs'
 import {
   listGenerations,
   sweepRegistry,
   readDesired,
   writeDesired
-} from '../packages/dsh-desktop-market-installer/generations/registry.mjs'
+} from '../packages/lingdock-market-installer/generations/registry.mjs'
 
 const renameFault = vi.hoisted(() => ({ phase: '', persist: false }))
 vi.mock('node:fs/promises', async importOriginal => {

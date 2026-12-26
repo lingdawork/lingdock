@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { ensureStoreDirPinned, inspectStoreConsistency } from '../src/main/profile/profile-store'
-import { readDesired } from '../packages/dsh-desktop-market-installer/generations/registry.mjs'
+import { readDesired } from '../packages/lingdock-market-installer/generations/registry.mjs'
 import {
   buildPnpmEnvironment,
   marketProfile,
@@ -19,7 +19,7 @@ import {
   resolvePnpmEntry,
   stagePnpmRunner,
   updateProfileNpmrc
-} from '../packages/dsh-desktop-market-installer/index.js'
+} from '../packages/lingdock-market-installer/index.js'
 
 describe('desktop plugin market installer', () => {
   it('ships a resolvable pnpm binary instead of relying on the user PATH', () => {
@@ -97,7 +97,7 @@ describe('desktop plugin market installer', () => {
     // A directory that cannot hold the staged copy still leaves pnpm reachable
     // through the packaged original rather than taking the shims down.
     await expect(stagePnpmRunner(join(binDir, 'missing', 'deeper'))).resolves.toMatch(
-      /packages[/\\]dsh-desktop-market-installer[/\\]pnpm-runner\.mjs$/u
+      /packages[/\\]lingdock-market-installer[/\\]pnpm-runner\.mjs$/u
     )
 
     if (process.platform === 'win32') {
@@ -131,7 +131,7 @@ describe('desktop plugin market installer', () => {
     const bootstrap = join(dir, 'windows-hide-console-import.mjs')
     const entry = join(dir, 'bin.js')
     await writeFile(bootstrap, '')
-    const env = { DSH_DESKTOP_HIDE_CONSOLE_BOOTSTRAP: bootstrap }
+    const env = { LINGDOCK_HIDE_CONSOLE_BOOTSTRAP: bootstrap }
     expect(pluginCommandArguments(entry, ['add', 'dshmarket@^1.66.47'], env, 'win32')).toEqual([
       '--import',
       pathToFileURL(bootstrap).href,
@@ -147,11 +147,11 @@ describe('desktop plugin market installer', () => {
 
   it('restores the console-hide bootstrap from the Windows pnpm shim', async () => {
     const home = await mkdtemp(join(tmpdir(), 'dsh-console-hide-shim-'))
-    const bootstrap = 'C:\\Program Files (x86)\\DSH Desktop\\resources\\windows-hide-console-import.mjs'
+    const bootstrap = 'C:\\Program Files (x86)\\LingDock\\resources\\windows-hide-console-import.mjs'
     await ensurePnpmShim(home, { hideConsoleBootstrapPath: bootstrap })
     if (process.platform !== 'win32') return
     const pnpmCmd = await readFile(join(home, '.desktop-bin', 'pnpm.cmd'), 'utf8')
-    expect(pnpmCmd).toContain(`@set "DSH_DESKTOP_HIDE_CONSOLE_BOOTSTRAP=${bootstrap}"`)
+    expect(pnpmCmd).toContain(`@set "LINGDOCK_HIDE_CONSOLE_BOOTSTRAP=${bootstrap}"`)
     expect(existsSync(join(home, '.desktop-bin', 'windows-hide-console.mjs'))).toBe(true)
   })
 
@@ -213,7 +213,7 @@ describe('desktop plugin market installer', () => {
   })
 
   it('exposes the active Desktop profile without inferring it from argv', async () => {
-    const home = join('C:\\Users\\tester', 'AppData', 'Roaming', 'dsh-desktop', 'harness')
+    const home = join('C:\\Users\\tester', 'AppData', 'Roaming', 'lingdock', 'harness')
     const profiles = createDesktopProfilesService(home)
 
     expect(profiles.current).toEqual({
@@ -225,26 +225,26 @@ describe('desktop plugin market installer', () => {
     await expect(profiles.select('other')).rejects.toThrow('only exposes the web profile')
     await expect(profiles.select('desktop')).rejects.toThrow('only exposes the web profile')
 
-    const desktop = createDesktopProfilesService(home, { DSH_DESKTOP_PROFILE: 'desktop' })
+    const desktop = createDesktopProfilesService(home, { LINGDOCK_PROFILE: 'desktop' })
     expect(desktop.current).toEqual({
       name: 'desktop',
       dir: join(home, 'profiles', 'desktop')
     })
     await expect(desktop.select('desktop')).resolves.toBeUndefined()
     await expect(desktop.select('web')).rejects.toThrow('only exposes the desktop profile')
-    const branded = createDesktopProfilesService(home, { DSH_DESKTOP_PRODUCT_NAME: 'Example 桌面' })
+    const branded = createDesktopProfilesService(home, { LINGDOCK_PRODUCT_NAME: 'Example 桌面' })
     await expect(branded.select('other')).rejects.toThrow('Example 桌面 only exposes the web profile')
     expect(marketProfile({})).toBe('web')
-    expect(marketProfile({ DSH_DESKTOP_PROFILE: '../web' })).toBe('web')
+    expect(marketProfile({ LINGDOCK_PROFILE: '../web' })).toBe('web')
     expect(resolveDshEntry(['node', '/app/dsh/bin.js'])).toBe(resolve('/app/dsh/bin.js'))
     expect(resolveDshEntry(['node', '/tmp/host.js'])).toMatch(/[/\\]@deepseek-ai[/\\]dsh[/\\]lib[/\\]bin\.js$/u)
     expect(pluginCliEntry('/app/dsh/bin.js', {})).toBe('/app/dsh/bin.js')
-    expect(pluginCommandArguments('/app/dsh/bin.js', ['add', 'demo'], { DSH_DESKTOP_PROFILE: 'desktop' }, 'darwin')[0])
+    expect(pluginCommandArguments('/app/dsh/bin.js', ['add', 'demo'], { LINGDOCK_PROFILE: 'desktop' }, 'darwin')[0])
       .toMatch(/desktop-plugin-cli\.mjs$/u)
   })
 
   it('runs plugin mutations through one packaged pnpm operation boundary', async () => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-desktop-pnpm-service-')))
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'lingdock-pnpm-service-')))
     const binDirectory = join(root, '.desktop-bin')
     const fakeDshEntry = join(root, 'fake-dsh.mjs')
     await mkdir(binDirectory, { recursive: true })
@@ -252,14 +252,14 @@ describe('desktop plugin market installer', () => {
       fakeDshEntry,
       [
         "process.stdout.write(JSON.stringify({ args: process.argv.slice(2), cwd: process.cwd(), path: process.env.PATH, runAsNode: process.env.ELECTRON_RUN_AS_NODE }))",
-        "await new Promise((resolve) => setTimeout(resolve, Number(process.env.DSH_DESKTOP_TEST_DELAY_MS ?? '0')))"
+        "await new Promise((resolve) => setTimeout(resolve, Number(process.env.LINGDOCK_TEST_DELAY_MS ?? '0')))"
       ].join('\n'),
       'utf8'
     )
 
     const environment = {
       ...process.env,
-      DSH_DESKTOP_TEST_DELAY_MS: '80',
+      LINGDOCK_TEST_DELAY_MS: '80',
       ELECTRON_RUN_AS_NODE: '1'
     }
     // An isolated home: removals clear the package switch in the Profile.
@@ -385,7 +385,7 @@ describe('desktop plugin market installer', () => {
   })
 
   it('rejects a package operation that was already aborted', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-desktop-pnpm-abort-'))
+    const root = await mkdtemp(join(tmpdir(), 'lingdock-pnpm-abort-'))
     const controller = new AbortController()
     controller.abort(new Error('cancelled before start'))
     const service = createDesktopPnpmService({

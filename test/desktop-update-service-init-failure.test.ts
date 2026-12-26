@@ -10,7 +10,7 @@ vi.mock('electron', () => ({
     getAppPath: () => harness.appPath,
     isPackaged: true,
     getVersion: () => '0.12.1',
-    getPath: () => '/tmp/dsh-desktop-update-service',
+    getPath: () => '/tmp/lingdock-update-service',
     whenReady: () => Promise.resolve(),
     getGPUInfo: async () => ({}),
     isHardwareAccelerationEnabled: () => true,
@@ -38,7 +38,7 @@ beforeEach(() => {
   harness.constructed = 0
   harness.appPath = mkdtempSync(join(tmpdir(), 'desktop-update-service-failure-'))
   writeFileSync(join(harness.appPath, 'package.json'), JSON.stringify({
-    dshDesktopUpdates: { updatesBaseUrl: 'https://updates.example/', strategy: 'policy', policyUrl: 'https://updates.example/policy' }
+    lingdockUpdates: { updatesBaseUrl: 'https://updates.example/', strategy: 'policy', policyUrl: 'https://updates.example/policy' }
   }))
 })
 

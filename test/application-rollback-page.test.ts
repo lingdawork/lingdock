@@ -27,7 +27,7 @@ function render(stage: string, action = vi.fn().mockResolvedValue({ ok: true }),
 describe('application rollback standalone page', () => {
   it('renders the configured name as text', () => {
     expect(render('confirm', undefined, 'en', 'system', 'BISHENG <Dev>').element('brand').textContent).toBe('BISHENG <Dev>')
-    expect(render('confirm').element('brand').textContent).toBe('DSH Desktop')
+    expect(render('confirm').element('brand').textContent).toBe('LingDock')
   })
   it('honors explicit light and dark themes and falls back to system', () => {
     for (const theme of ['light', 'dark', 'system']) expect(render('confirm', undefined, 'zh', theme).root.dataset.theme).toBe(theme)

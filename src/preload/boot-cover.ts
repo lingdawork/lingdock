@@ -2,11 +2,11 @@ import { desktopLocale, type DesktopLocale } from '../shared/desktop-locale'
 import { updateText } from '../shared/desktop-update-messages'
 import { isHarnessBootPage } from '../shared/harness-boot'
 
-export const BOOT_COVER_ID = 'dsh-desktop-boot-cover'
-export const BOOT_COVER_STYLE_ID = 'dsh-desktop-boot-cover-style'
+export const BOOT_COVER_ID = 'lingdock-boot-cover'
+export const BOOT_COVER_STYLE_ID = 'lingdock-boot-cover-style'
 export const BOOT_COVER_STALL_MS = 20_000
 /** Same files splash.html loads, served by the desktop protocol so the Harness origin can paint them. */
-export const BOOT_COVER_MARK_URL = 'dsh-desktop://desktop/startup-whale.gif'
+export const BOOT_COVER_MARK_URL = 'lingdock://desktop/startup-whale.gif'
 
 // The supplied GIF has an opaque background and an embedded caption. Match
 // splash.html in both themes rather than recoloring or duplicating that caption.
@@ -159,7 +159,7 @@ export function mountBootCover(href: string, options: BootCoverOptions): BootCov
   const relabel = (): void => {
     const active = desktopLocale(doc.documentElement?.lang) ?? locale
     const stalled = cover.hasAttribute('data-stalled')
-    title.textContent = updateText(active, stalled ? 'stalled' : 'starting', { app: options.productName ?? 'DSH Desktop' })
+    title.textContent = updateText(active, stalled ? 'stalled' : 'starting', { app: options.productName ?? 'LingDock' })
     status.textContent = updateText(active, stalled ? 'stillLoading' : 'firstLaunch')
   }
   relabel()

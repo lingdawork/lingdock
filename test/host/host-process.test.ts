@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { electronNodeExecutable } from '../../src/main/shell/backend/electron-node-executable'
 import { DesktopHostFatalError, DesktopHostProcess, hostLaunchArguments, redactHostOutput } from '../../src/main/shell/backend/host-process'
 import { packageManagerEnvironment } from '../../src/host/index'
-import { HIDE_CONSOLE_BOOTSTRAP_ENV } from 'dsh-desktop-market-installer/windows-hide-console'
+import { HIDE_CONSOLE_BOOTSTRAP_ENV } from 'lingdock-market-installer/windows-hide-console'
 
 const require = createRequire(import.meta.url)
 const electron = require('electron') as string
@@ -31,7 +31,7 @@ describe('desktop host process', () => {
       projectDir: directory,
       dshHome: join(directory, 'harness'),
       profile: 'desktop',
-      environment: { FIXTURE_REPORT: report, DSH_DESKTOP_PRODUCT_NAME: 'Example 桌面' }
+      environment: { FIXTURE_REPORT: report, LINGDOCK_PRODUCT_NAME: 'Example 桌面' }
     })
     await expect(host.start()).resolves.toEqual({ url: 'http://127.0.0.1:9/', injections: ['boot'] })
     expect(JSON.parse(await readFile(report, 'utf8'))).toEqual({
@@ -225,7 +225,7 @@ describe('package manager environment', () => {
     }, 'electron.exe', 'desktop-bin')
     expect(environment).toEqual({
       ELECTRON_RUN_AS_NODE: '1',
-      DSH_DESKTOP_NODE_EXECUTABLE: 'electron.exe',
+      LINGDOCK_NODE_EXECUTABLE: 'electron.exe',
       PATH: `desktop-bin${process.platform === 'win32' ? ';' : ':'}system-bin`,
       [HIDE_CONSOLE_BOOTSTRAP_ENV]: 'C:\\DSH\\windows-hide-console-import.mjs'
     })

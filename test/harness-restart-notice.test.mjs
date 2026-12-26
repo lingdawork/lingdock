@@ -6,7 +6,7 @@ import * as ReactDOM from 'react-dom'
 import { JSDOM } from 'jsdom'
 import { describe, expect, it, vi } from 'vitest'
 
-const source = await readFile(new URL('../packages/dsh-desktop-workbenches/client.js', import.meta.url), 'utf8')
+const source = await readFile(new URL('../packages/lingdock-workbenches/client.js', import.meta.url), 'utf8')
 
 describe('global Harness restart notice', () => {
   it('renders outside conversations, expands actual causes, prevents duplicate restart and retains failed changes', async () => {
@@ -16,7 +16,7 @@ describe('global Harness restart notice', () => {
     let resolveRestart
     const restartHarness = vi.fn(() => new Promise(resolve => { resolveRestart = resolve }))
     let Notice
-    vm.runInNewContext(source, { document: dom.window.document, dshDesktop: { restartHarness }, window: { localStorage: { getItem: () => null }, __ModuleLoader__: { load({ factory }) {
+    vm.runInNewContext(source, { document: dom.window.document, lingdock: { restartHarness }, window: { localStorage: { getItem: () => null }, __ModuleLoader__: { load({ factory }) {
       Notice = factory(name => name === 'react' ? React : name === 'react-dom' ? ReactDOM : name === '@deepseek-ai/cordis' ? { Service: { tracker: Symbol() } } : {}).RestartNotice
     } } } })
     let snapshot = { restartNeeded: true, restartReasons: ['@team/plugin', 'market'] }

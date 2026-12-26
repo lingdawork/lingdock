@@ -3,7 +3,7 @@ import { extname, isAbsolute, relative, resolve } from 'node:path'
 
 import { isHarnessShellUrl, type HarnessBootPayload } from '../shared/harness-boot'
 export { HARNESS_SHELL_URL, isHarnessShellUrl } from '../shared/harness-boot'
-const SHELL_ORIGIN = 'dsh-desktop://harness'
+const SHELL_ORIGIN = 'lingdock://harness'
 const TIMEOUT_MS = 30_000
 // The verified market install waits for download, pnpm and activation. pnpm
 // alone allows ten minutes without output, so the regular API limit is too short.

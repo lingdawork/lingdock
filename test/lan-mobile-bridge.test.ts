@@ -1957,7 +1957,7 @@ describe('LAN vs tunnel pairing authorization', () => {
     expect(bootstrap.status).toBe(303)
     expect(bootstrap.headers.get('location')).toBe('/desktop')
     const setCookie = bootstrap.headers.get('set-cookie') ?? ''
-    expect(setCookie).toContain('dsh_desktop=')
+    expect(setCookie).toContain('lingdock=')
     expect(setCookie).toContain('HttpOnly')
     expect(setCookie).toContain('SameSite=Strict')
     const cookie = setCookie.split(';', 1)[0]!
@@ -1977,7 +1977,7 @@ describe('LAN vs tunnel pairing authorization', () => {
     expect(await status.json()).toMatchObject({ pairingPin: '246810' })
 
     const fabricated = await fetch(`http://127.0.0.1:${snapshot.port}/desktop/tunnel/status`, {
-      headers: { cookie: `dsh_desktop=${'B'.repeat(43)}` }
+      headers: { cookie: `lingdock=${'B'.repeat(43)}` }
     })
     expect(fabricated.status).toBe(403)
     expect(await fabricated.text()).not.toContain('246810')

@@ -1,4 +1,4 @@
-# DSH Desktop Release Notes
+# 灵坞 LingDock Release Notes
 
 本文件是发布说明的风格参考。CI 在生成 GitHub Release 正文时读取前 120 行作为 `<style-reference>`。手工维护，无需每次发布都更新。
 

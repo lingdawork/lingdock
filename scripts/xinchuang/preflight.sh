@@ -128,8 +128,8 @@ else
 fi
 
 # 9. 是否已有实例在跑（避免装完以为没生效）
-if pgrep -x "dsh-desktop" >/dev/null 2>&1; then
-  add WARN "运行中实例" "检测到 dsh-desktop 进程" "装新版前先完全退出，包括托盘与后台 Host"
+if pgrep -x "lingdock" >/dev/null 2>&1; then
+  add WARN "运行中实例" "检测到 lingdock 进程" "装新版前先完全退出，包括托盘与后台 Host"
 else
   add OK "运行中实例" "无" "—"
 fi

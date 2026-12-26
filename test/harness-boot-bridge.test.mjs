@@ -21,7 +21,7 @@ beforeEach(() => {
   })
   vi.stubGlobal('document', dom.window.document)
   vi.stubGlobal('window', dom.window)
-  vi.stubGlobal('location', { href: 'dsh-desktop://harness/' })
+  vi.stubGlobal('location', { href: 'lingdock://harness/' })
 })
 afterEach(() => {
   dom.window.close()
@@ -37,7 +37,7 @@ describe('local Harness boot bridge', () => {
     expect(dom.window.localStorage.getItem('session')).toBe('old-session')
     installHarnessBootBridge()
     const [name, bridge] = electron.contextBridge.exposeInMainWorld.mock.calls[0]
-    expect(name).toBe('dshDesktopBoot')
+    expect(name).toBe('lingdockBoot')
     expect(Object.keys(bridge)).toEqual(['ready', 'failed'])
     const payload = { injections: [{ kind: 'global', name: '__DSH_BOOT__', value: {} }], streamBaseUrl: 'http://127.0.0.1:1234' }
     electron.ipcRenderer.invoke.mockResolvedValue(payload)
@@ -63,7 +63,7 @@ describe('local Harness boot bridge', () => {
     await second.failed('genuine new error')
     expect(electron.ipcRenderer.invoke).toHaveBeenLastCalledWith('harness:boot-failed', 'genuine new error', secondId)
   })
-  it.each(['dsh-desktop://desktop/splash.html', 'https://example.com/', 'dsh-desktop://harness.evil/'])('does not expose backend boot to %s', href => {
+  it.each(['lingdock://desktop/splash.html', 'https://example.com/', 'lingdock://harness.evil/'])('does not expose backend boot to %s', href => {
     vi.stubGlobal('location', { href })
     installHarnessBootBridge()
     expect(electron.contextBridge.exposeInMainWorld).not.toHaveBeenCalled()
@@ -105,12 +105,12 @@ describe('local Harness boot bridge', () => {
 describe('local shell origin boundary', () => {
   it('preserves notification and clipboard-write grants only for the Harness main frame', () => {
     for (const permission of ['notifications', 'clipboard-sanitized-write']) {
-      expect(canGrantWindowPermission(permission, 'dsh-desktop://harness/', true)).toBe(true)
-      expect(canGrantWindowPermission(permission, 'dsh-desktop://harness/', false)).toBe(false)
-      expect(canGrantWindowPermission(permission, 'dsh-desktop://desktop/safe-mode.html', true)).toBe(false)
+      expect(canGrantWindowPermission(permission, 'lingdock://harness/', true)).toBe(true)
+      expect(canGrantWindowPermission(permission, 'lingdock://harness/', false)).toBe(false)
+      expect(canGrantWindowPermission(permission, 'lingdock://desktop/safe-mode.html', true)).toBe(false)
     }
-    expect(canGrantWindowPermission('clipboard-read', 'dsh-desktop://harness/', true)).toBe(false)
-    expect(isHarnessShellUrl('dsh-desktop://user:pass@harness/')).toBe(false)
-    expect(isHarnessShellUrl('dsh-desktop://harness:1234/')).toBe(false)
+    expect(canGrantWindowPermission('clipboard-read', 'lingdock://harness/', true)).toBe(false)
+    expect(isHarnessShellUrl('lingdock://user:pass@harness/')).toBe(false)
+    expect(isHarnessShellUrl('lingdock://harness:1234/')).toBe(false)
   })
 })

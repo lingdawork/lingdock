@@ -6,7 +6,7 @@ import { updateText } from '../shared/desktop-update-messages'
 export type UpdateLocale = DesktopLocale
 
 /** Internal presentation marker: keep generic failures translatable after a locale change. */
-export const UPDATE_ACTION_FAILED = 'dsh-desktop:update-action-failed'
+export const UPDATE_ACTION_FAILED = 'lingdock:update-action-failed'
 
 export function shouldShowUpdate(status: UpdateStatus, allowManualPresentation = true): boolean {
   if (['available', 'downloading', 'downloaded'].includes(status.phase)) return true
@@ -59,7 +59,7 @@ export function updateHeadline(status: UpdateStatus, locale: UpdateLocale): Upda
   }
 }
 
-export function updateMessage(status: UpdateStatus, locale: UpdateLocale, productName = 'DSH Desktop'): string {
+export function updateMessage(status: UpdateStatus, locale: UpdateLocale, productName = 'LingDock'): string {
   const version = status.availableVersion ? ` ${status.availableVersion}` : ''
   const percent = Math.round(status.percent ?? 0)
   if (status.downgrade && status.availableVersion) {

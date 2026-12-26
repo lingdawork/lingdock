@@ -7,7 +7,7 @@ import {
   type DesktopProductFactory
 } from './product-runtime'
 
-const PRODUCT_ENTRY_FIELD = 'dshDesktopProductEntry'
+const PRODUCT_ENTRY_FIELD = 'lingdockProductEntry'
 
 type ProductEntryModule = {
   registerDesktopProduct?: (register: typeof registerDesktopProduct) => void | Promise<void>

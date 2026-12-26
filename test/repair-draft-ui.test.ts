@@ -11,8 +11,8 @@ async function load(bridge: unknown) {
   document.head.replaceChildren()
   const dom = { window }
   let definition: { factory: (require: (name: string) => unknown) => { apply: (ctx: unknown) => void } } | undefined
-  vm.runInNewContext(await readFile(resolve('packages/dsh-desktop-client-ui/client.js'), 'utf8'), {
-    window: { dshDesktop: bridge, __ModuleLoader__: { load: (value: typeof definition) => { definition = value } } },
+  vm.runInNewContext(await readFile(resolve('packages/lingdock-client-ui/client.js'), 'utf8'), {
+    window: { lingdock: bridge, __ModuleLoader__: { load: (value: typeof definition) => { definition = value } } },
     document: dom.window.document, console
   })
   const plugin = definition!.factory(name => name === 'react' ? {
@@ -38,9 +38,9 @@ describe('repair draft admission', () => {
     const { dom } = await load({ openRepairAgent: vi.fn(), openMobilePairing: vi.fn() })
     try {
       const { document } = dom.window
-      document.body.innerHTML = '<div data-slot="settings.launcher.action"><button id="other">Long plugin action</button><div data-dsh-desktop-utilities data-wide="false"><button id="repair">Repair</button></div></div>'
+      document.body.innerHTML = '<div data-slot="settings.launcher.action"><button id="other">Long plugin action</button><div data-lingdock-utilities data-wide="false"><button id="repair">Repair</button></div></div>'
       const button = document.querySelector('#repair')!
-      const group = document.querySelector('[data-dsh-desktop-utilities]')!
+      const group = document.querySelector('[data-lingdock-utilities]')!
       const style = dom.window.getComputedStyle(button)
       expect(style.display).toBe('inline-flex')
       expect(style.width).toBe('32px')

@@ -1,7 +1,7 @@
 {
-  "name": "lingwu",
-  "version": "1.0.0",
-  "description": "灵坞（Lingda Dock）—— 基于 DeepSeek Harness 的跨平台桌面 Agent 客户端。",
+  "name": "lingdock",
+  "version": "0.13.0",
+  "description": "LingDock (灵坞) — a cross-platform desktop host for the DeepSeek Harness runtime.",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -9,18 +9,19 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-desktop.git"
+    "url": "git+https://github.com/lingdawork/lingdock.git"
   },
   "bugs": {
-    "url": "https://github.com/lingda-ai/dsh-desktop/issues"
+    "url": "https://github.com/lingdawork/lingdock/issues"
   },
-  "homepage": "https://github.com/lingda-ai/dsh-desktop#readme",
+  "homepage": "https://github.com/lingdawork/lingdock#readme",
   "keywords": [
     "deepseek",
     "harness",
     "electron",
     "desktop",
-    "agent"
+    "agent",
+    "lingdock"
   ],
   "scripts": {
     "postinstall": "patch-package && node scripts/release/install-brand-assets.mjs && install-electron --no",
@@ -281,14 +282,14 @@
     "@deepseek-ai/dsh-workflow-ptc": "0.3.0-rc.3",
     "@deepseek-ai/dsh-workspace": "0.3.0-rc.3",
     "@deepseek-ai/schemastery": "3.20.1",
-    "dsh-desktop-client-ui": "file:packages/dsh-desktop-client-ui",
-    "dsh-desktop-hmr-fallback": "file:packages/dsh-desktop-hmr-fallback",
-    "dsh-desktop-log-bridge": "file:packages/dsh-desktop-log-bridge",
-    "dsh-desktop-market-installer": "file:packages/dsh-desktop-market-installer",
-    "dsh-desktop-office": "file:packages/dsh-desktop-office",
-    "dsh-desktop-onboarding": "file:packages/dsh-desktop-onboarding",
-    "dsh-desktop-preset-transfer": "file:packages/dsh-desktop-preset-transfer",
-    "dsh-desktop-workbenches": "file:packages/dsh-desktop-workbenches",
+    "lingdock-client-ui": "file:packages/lingdock-client-ui",
+    "lingdock-hmr-fallback": "file:packages/lingdock-hmr-fallback",
+    "lingdock-log-bridge": "file:packages/lingdock-log-bridge",
+    "lingdock-market-installer": "file:packages/lingdock-market-installer",
+    "lingdock-office": "file:packages/lingdock-office",
+    "lingdock-onboarding": "file:packages/lingdock-onboarding",
+    "lingdock-preset-transfer": "file:packages/lingdock-preset-transfer",
+    "lingdock-workbenches": "file:packages/lingdock-workbenches",
     "dsh-ppt": "file:packages/ppt-runtime/core",
     "dsh-ppt-composer": "file:packages/ppt-runtime/adapter",
     "electron-updater": "^6.8.9",
@@ -299,7 +300,7 @@
     "saxes": "6.0.0",
     "ws": "^8.21.3",
     "@deepseek-ai/dsh-session-data": "0.3.0-rc.3",
-    "dsh-desktop-bundle": "file:packages/dsh-desktop-bundle"
+    "lingdock-bundle": "file:packages/lingdock-bundle"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.11",
@@ -317,9 +318,9 @@
     "patch-package": "^8.0.1",
     "tar": "7.5.22",
     "typescript": "5.9.3",
-    "vite": "^7.3.6",
     "vitest": "^4.1.10",
-    "yaml": "^2.8.3"
+    "yaml": "^2.8.3",
+    "vite": "^7.3.6"
   },
   "overrides": {
     "@deepseek-ai/libreoffice-kit": "0.2.3",
@@ -327,8 +328,8 @@
     "koffi": "3.1.5"
   },
   "build": {
-    "appId": "ai.lingda.lingwu.desktop",
-    "productName": "Lingda Dock",
+    "appId": "ai.lingda.lingdock.desktop",
+    "productName": "LingDock",
     "asar": true,
     "asarUnpack": [
       "**/*.{node,dylib,dll,so,exe}",
@@ -370,8 +371,8 @@
       "node_modules/**/*",
       "!node_modules/dsh-ppt-composer{,/**}",
       "!node_modules/dsh-ppt{,/**}",
-      "!node_modules/dsh-desktop-office/sources{,/**}",
-      "!node_modules/dsh-desktop-office/business-skills{,/**}",
+      "!node_modules/lingdock-office/sources{,/**}",
+      "!node_modules/lingdock-office/business-skills{,/**}",
       {
         "from": ".build/ppt-runtime/packages/dsh-ppt-composer",
         "to": "node_modules/dsh-ppt-composer",
@@ -440,16 +441,16 @@
         "to": "windows-hide-console-import.mjs"
       },
       {
-        "from": "build/dsh-desktop.patch.yml",
-        "to": "dsh-desktop.patch.yml"
+        "from": "build/lingdock.patch.yml",
+        "to": "lingdock.patch.yml"
       },
       {
-        "from": "build/dsh-desktop-market.patch.yml",
-        "to": "dsh-desktop-market.patch.yml"
+        "from": "build/lingdock-market.patch.yml",
+        "to": "lingdock-market.patch.yml"
       },
       {
-        "from": "build/dsh-desktop-safe.patch.yml",
-        "to": "dsh-desktop-safe.patch.yml"
+        "from": "build/lingdock-safe.patch.yml",
+        "to": "lingdock-safe.patch.yml"
       },
       {
         "from": "build/splash.html",
@@ -503,12 +504,12 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "lingda-ai",
-        "repo": "dsh-desktop"
+        "owner": "lingdawork",
+        "repo": "lingdock"
       }
     ],
     "detectUpdateChannel": false,
-    "artifactName": "lingwu-${os}-${arch}.${ext}",
+    "artifactName": "lingdock-${os}-${arch}.${ext}",
     "mac": {
       "notarize": false,
       "category": "public.app-category.developer-tools",
@@ -559,11 +560,11 @@
           ]
         }
       ],
-      "executableName": "lingwu",
+      "executableName": "lingdock",
       "maintainer": "lingda-ai",
       "icon": "build/app-icon.png",
       "category": "Utility",
-      "artifactName": "lingwu-linux-${arch}-${version}.${ext}"
+      "artifactName": "lingdock-linux-${arch}-${version}.${ext}"
     },
     "win": {
       "icon": "build/icon.ico",
@@ -585,7 +586,7 @@
       ]
     },
     "nsis": {
-      "artifactName": "lingwu-windows-${arch}-setup.${ext}",
+      "artifactName": "lingdock-windows-${arch}-setup.${ext}",
       "include": "build/installer.nsh",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -597,17 +598,17 @@
     "afterPack": "scripts/release/after-pack.cjs",
     "afterSign": "scripts/release/notarize-macos.mjs",
     "extraMetadata": {
-      "dshDesktopIdentity": {
-        "productName": "Lingda Dock",
-        "userDataDirectory": "lingwu",
-        "developmentUserDataDirectory": "lingwu-dev"
+      "lingdockIdentity": {
+        "productName": "灵坞 LingDock",
+        "userDataDirectory": "lingdock",
+        "developmentUserDataDirectory": "lingdock-dev"
       },
-      "productName": "Lingda Dock"
+      "productName": "LingDock"
     }
   },
-  "dshDesktopIdentity": {
-    "productName": "Lingda Dock",
-    "userDataDirectory": "lingwu",
-    "developmentUserDataDirectory": "lingwu-dev"
+  "lingdockIdentity": {
+    "productName": "灵坞 LingDock",
+    "userDataDirectory": "lingdock",
+    "developmentUserDataDirectory": "lingdock-dev"
   }
 }

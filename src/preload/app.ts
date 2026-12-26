@@ -73,7 +73,7 @@ if (appDocument) {
   if (document.documentElement) mountUpdateUi()
   else document.addEventListener('DOMContentLoaded', mountUpdateUi, { once: true })
   mountSafeModeFrame()
-  contextBridge.exposeInMainWorld('dshDesktopBoot', {
+  contextBridge.exposeInMainWorld('lingdockBoot', {
     ready: () => ipcRenderer.invoke(DESKTOP_IPC.boot) as Promise<unknown>,
     failed: (message: string) => ipcRenderer.invoke(DESKTOP_IPC.bootFailed, message) as Promise<void>
   })
@@ -177,5 +177,5 @@ if (appDocument) {
     }
   })
 }
-contextBridge.exposeInMainWorld('dshDesktop', desktopBridge)
+contextBridge.exposeInMainWorld('lingdock', desktopBridge)
 if (appDocument && process.platform === 'darwin') installScrollDragRegionRefresh(document)

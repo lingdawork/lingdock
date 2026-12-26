@@ -10,8 +10,8 @@ const locales: DesktopLocale[] = ['zh', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'
 describe('daily update and About translations', () => {
   it('decodes window identity and falls back for missing or malformed arguments', () => {
     expect(preloadProductName(['--dsh-product-name=Product%20%24%26'])).toBe('Product $&')
-    expect(preloadProductName([])).toBe('DSH Desktop')
-    expect(preloadProductName(['--dsh-product-name=%'])).toBe('DSH Desktop')
+    expect(preloadProductName([])).toBe('LingDock')
+    expect(preloadProductName(['--dsh-product-name=%'])).toBe('LingDock')
   })
   it.each(locales)('renders all update states and About in %s without unresolved placeholders', locale => {
     for (const phase of ['checking', 'available', 'downloading', 'downloaded', 'up-to-date', 'unsupported', 'error'] as const) {
@@ -31,12 +31,12 @@ describe('daily update and About translations', () => {
     for (const key of ['about', 'updateLabel', 'desktopVersion', 'harnessUpdated', 'downloaded', 'appLatest', 'starting'] as const) {
       const text = updateText(locale, key, { app: name, version: '1' })
       expect(text).toContain(name)
-      expect(text).not.toContain('DSH Desktop')
+      expect(text).not.toContain('LingDock')
     }
     expect(aboutDetail('1', '2', locale, name)).toContain('Harness')
     expect(aboutDetail('1', '2', locale, name)).toContain(name)
     expect(updateMessage({ phase: 'downloaded', currentVersion: '1', manual: true }, locale, name)).toContain(name)
-    expect(updateText(locale, 'about')).toContain('DSH Desktop')
+    expect(updateText(locale, 'about')).toContain('LingDock')
   })
 
   it('uses the approved English release prose for all non-Chinese UI locales', () => {

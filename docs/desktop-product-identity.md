@@ -8,7 +8,7 @@
 
 ```json
 {
-  "dshDesktopIdentity": {
+  "lingdockIdentity": {
     "productName": "BISHENG",
     "userDataDirectory": "bisheng",
     "developmentUserDataDirectory": "bisheng-dev"
@@ -16,7 +16,7 @@
 }
 ```
 
-对象缺省时保持原有 DSH 默认值：正式版应用名 DSH Desktop、userData 为 appData/dsh-desktop；未打包启动与顶层 dshDesktopChannel=development 的开发包使用 DSH Desktop Dev、appData/dsh-desktop-dev。显示名变更不会推导或改写数据目录。
+对象缺省时保持原有 DSH 默认值：正式版应用名 LingDock、userData 为 appData/lingdock；未打包启动与顶层 lingdockChannel=development 的开发包使用 LingDock Dev、appData/lingdock-dev。显示名变更不会推导或改写数据目录。
 
 对象存在时三个字段全部必填。目录必须是便于跨平台使用的单级目录名（英文字母或数字开头，其后可有字母、数字、点、下划线或短横线，最长 128 字符），不接受绝对路径、路径分隔符、末尾点及 Windows 保留设备名。显示名拒绝控制字符和路径分隔符。开发和正式目录不得相同（含大小写等价）；非法显式配置直接报错，不静默回退到另一份用户数据。读取元数据失败同样不回退。
 
@@ -25,7 +25,7 @@
 ## 下游迁移要求
 
 - 下游源码 package.json 顶层增加该对象，供未打包开发运行读取。
-- 下游构建必须把同一对象保留在最终应用 package.json 顶层；若使用 electron-builder extraMetadata，则在 build.extraMetadata 中加入相同的 dshDesktopIdentity。仅设置 build.productName、build.appId 或 extraMetadata.productName 不再影响数据目录。
+- 下游构建必须把同一对象保留在最终应用 package.json 顶层；若使用 electron-builder extraMetadata，则在 build.extraMetadata 中加入相同的 lingdockIdentity。仅设置 build.productName、build.appId 或 extraMetadata.productName 不再影响数据目录。
 - 对 BISHENG 必须显式配置 bisheng / bisheng-dev，才能继续访问已有会话和设置。底座不扫描旧目录，不复制或移动用户数据；未配置时只会使用默认 DSH 路径，不能把缺少旧会话误认为数据被删除。
 - BISHENG_DEV_USER_DATA 不再读取。开发启动脚本应迁移为 DSH_DEV_PROFILE=<独立单级目录名>；原来指定绝对目录的脚本需要自行调整，不能直接照搬绝对路径。
 - 下游当前仅声明 build.productName=BISHENG 与 build.extraMetadata.productName=BISHENG，尚未提供新对象。必须先完成上述配置再分发基于此变更的版本。本次未修改下游。

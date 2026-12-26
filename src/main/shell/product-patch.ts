@@ -49,15 +49,15 @@ const DESKTOP_PRODUCT_PATCH_BASE_ENTRIES: readonly DesktopPatchEntry[] = [
   { id: 'cua-runtime', disabled: true }
 ]
 
-// The Desktop-owned plugin rows (client UI, workbenches, market installer,
-// Office, PPT) are inserted by `dsh-desktop-bundle` (packages/dsh-desktop-bundle):
+// The LingDock-owned plugin rows (client UI, workbenches, market installer,
+// Office, PPT) are inserted by `lingdock-bundle` (packages/lingdock-bundle):
 // app-boot 0.3 only resolves a plugin package through the bundle that inserts
 // it. Safe Mode still selects that bundle and switches the four normal-mode
 // rows off here; the brand client UI stays on.
 const SAFE_MODE_DISABLED_ROWS: readonly DesktopPatchEntry[] = [
-  { id: 'dsh-desktop-workbenches', disabled: true },
-  { id: 'dsh-desktop-market-installer', disabled: true },
-  { id: 'dsh-desktop-office', disabled: true },
+  { id: 'lingdock-workbenches', disabled: true },
+  { id: 'lingdock-market-installer', disabled: true },
+  { id: 'lingdock-office', disabled: true },
   { id: 'dsh-ppt-composer', disabled: true }
 ]
 

@@ -13,13 +13,13 @@ import { SystemPrompt } from '@deepseek-ai/dsh-system-prompt'
 import { LocalSandboxProvider } from '@deepseek-ai/dsh-sandbox-local'
 import { LocalSubprocessRuntime } from '@deepseek-ai/dsh-subprocess-local'
 import { Session, SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { createDocxWorkflow, docxWorkerArgv, docxWorkerEnvironment, docxWorkerPython, docxWriteTool, registerDocxDelivery } from '../packages/dsh-desktop-office/lib/docx-workflow.js'
+import { createDocxWorkflow, docxWorkerArgv, docxWorkerEnvironment, docxWorkerPython, docxWriteTool, registerDocxDelivery } from '../packages/lingdock-office/lib/docx-workflow.js'
 const cleanups = []
 afterEach(async () => { for (const fn of cleanups.splice(0).reverse()) await fn() })
 const sha = data => createHash('sha256').update(data).digest('hex')
 
 it('treats empty native property containers as inherited while still rejecting new formatting', () => {
-  const worker = resolve('packages/dsh-desktop-office/lib/docx-layout.py')
+  const worker = resolve('packages/lingdock-office/lib/docx-layout.py')
   const program = `import runpy, copy
 from lxml import etree as E
 w=runpy.run_path(${JSON.stringify(worker)});q=w['Q']
@@ -45,8 +45,8 @@ async function fixture(templateId = 'government-notice') {
   const workspace = await realpath(await mkdtemp(join(tmpdir(), 'docx-layout-'))); cleanups.push(() => rm(workspace, { recursive: true, force: true }))
   const ctx = new Context()
   for (const plugin of [SessionStore, SessionProjectionRegistry, SystemPrompt, ToolRuntime, NativeToolRegistry, LocalSandboxProvider, LocalSubprocessRuntime]) { const fork = ctx.plugin(plugin, {}); await fork; cleanups.push(() => fork.dispose()) }
-  const catalog = JSON.parse(await readFile(resolve('packages/dsh-desktop-office/sources/catalog.json'), 'utf8'))
-  const sourceRoot = resolve('packages/dsh-desktop-office/sources', catalog.find(item => item.id === templateId).source)
+  const catalog = JSON.parse(await readFile(resolve('packages/lingdock-office/sources/catalog.json'), 'utf8'))
+  const sourceRoot = resolve('packages/lingdock-office/sources', catalog.find(item => item.id === templateId).source)
   const source = await readFile(join(sourceRoot, 'example.docx'))
   const profile = await readFile(join(sourceRoot, 'generation.json')).catch(error => { if (error.code === 'ENOENT') return null; throw error })
   const item = { id: 'notice', mode: 'word', revision: 'a'.repeat(24), sampleFile: 'example.docx', files: { 'example.docx': sha(source), ...(profile ? { 'generation.json': sha(profile) } : {}) } }
@@ -97,12 +97,12 @@ it('keeps the Word worker off the Windows confinement command line', () => {
 it('returns Chinese layout JSON when the Windows code page is charmap', async () => {
   const { spawn } = await import('node:child_process')
   const python = resolve('.build/office-runtime/primary-runtime/dependencies/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3')
-  const sourceRoot = resolve('packages/dsh-desktop-office/sources/curated/government-notice')
+  const sourceRoot = resolve('packages/lingdock-office/sources/curated/government-notice')
   const source = await readFile(join(sourceRoot, 'example.docx'))
   const profile = JSON.parse(await readFile(join(sourceRoot, 'generation.json'), 'utf8'))
   const workspace = await realpath(await mkdtemp(join(tmpdir(), 'docx-encoding-'))); cleanups.push(() => rm(workspace, { recursive: true, force: true }))
   await writeFile(join(workspace, 'working.docx'), source)
-  const script = await readFile(resolve('packages/dsh-desktop-office/lib/docx-layout.py'), 'utf8')
+  const script = await readFile(resolve('packages/lingdock-office/lib/docx-layout.py'), 'utf8')
   // -I ignores PYTHONIOENCODING, matching the host. Force the charmap code page on the text streams.
   const forced = "import sys,io\nsys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='cp1252')\nsys.stderr=io.TextIOWrapper(sys.stderr.buffer,encoding='cp1252')\n" + script
   const input = JSON.stringify({ command: 'prepare', args: { path: 'working.docx' }, profile, source: source.toString('base64'), sourceSha256: sha(source) })
@@ -185,7 +185,7 @@ except ValueError as error:
     print(str(error))
 else:
     raise SystemExit('ambiguous removable tables were accepted')
-`, resolve('packages/dsh-desktop-office/lib/docx-layout.py'), resolve('packages/dsh-desktop-office/sources/curated/government-notice')])
+`, resolve('packages/lingdock-office/lib/docx-layout.py'), resolve('packages/lingdock-office/sources/curated/government-notice')])
   expect(stdout.trim()).toBe('The removable table profile requires one uniquely marked template table')
 })
 it('removes one government notice copy entry and keeps the remaining entry', async () => {

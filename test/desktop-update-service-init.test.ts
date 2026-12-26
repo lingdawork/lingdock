@@ -16,7 +16,7 @@ vi.mock('electron', () => ({
     getAppPath: () => harness.appPath,
     get isPackaged() { return harness.packaged },
     getVersion: () => '0.12.1',
-    getPath: () => '/tmp/dsh-desktop-update-service',
+    getPath: () => '/tmp/lingdock-update-service',
     whenReady: () => Promise.resolve(),
     getGPUInfo: async () => ({}),
     isHardwareAccelerationEnabled: () => true,
@@ -47,7 +47,7 @@ beforeEach(() => {
   harness.attached = 0
   harness.appPath = mkdtempSync(join(tmpdir(), 'desktop-update-service-'))
   writeFileSync(join(harness.appPath, 'package.json'), JSON.stringify({
-    dshDesktopUpdates: { updatesBaseUrl: 'https://updates.example/', strategy: 'policy', policyUrl: 'https://updates.example/policy' }
+    lingdockUpdates: { updatesBaseUrl: 'https://updates.example/', strategy: 'policy', policyUrl: 'https://updates.example/policy' }
   }))
 })
 
@@ -61,7 +61,7 @@ afterEach(() => {
 describe('official desktop update service', () => {
   it('does not initialize a policy service or diagnostics for a feed-only update check', async () => {
     writeFileSync(join(harness.appPath, 'package.json'), JSON.stringify({
-      dshDesktopUpdates: { updatesBaseUrl: 'https://updates.example/', strategy: 'feed' }
+      lingdockUpdates: { updatesBaseUrl: 'https://updates.example/', strategy: 'feed' }
     }))
     harness.packaged = true
     const { initializeDesktopUpdateService } = await import('../src/main/desktop-service')

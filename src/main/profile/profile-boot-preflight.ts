@@ -35,7 +35,7 @@ export async function inspectProfileBootInputs(
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
       throw error
     }
-    const loaded = loadProfileDirectory('dsh-desktop', profile, join(dirname(dshEntryPath), '..', 'package.json'))
+    const loaded = loadProfileDirectory('lingdock', profile, join(dirname(dshEntryPath), '..', 'package.json'))
     if (desktopPatchPath !== undefined) {
       const hostNames = new Set(hostInsertedPluginNames(
         await readFile(desktopPatchPath, 'utf8'),
@@ -54,7 +54,7 @@ export async function inspectProfileBootInputs(
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
       throw error
     }
-    loadOverlayPatches('dsh-desktop', homePatch)
+    loadOverlayPatches('lingdock', homePatch)
     return undefined
   } catch (error) {
     const messages: string[] = []

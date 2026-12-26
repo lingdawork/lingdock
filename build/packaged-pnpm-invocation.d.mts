@@ -1,5 +1,5 @@
-export const PACKAGED_PNPM_ENTRY_ENV: 'DSH_DESKTOP_PNPM_ENTRY'
-export const PACKAGED_PNPM_RUNNER_ENV: 'DSH_DESKTOP_PNPM_RUNNER'
+export const PACKAGED_PNPM_ENTRY_ENV: 'LINGDOCK_PNPM_ENTRY'
+export const PACKAGED_PNPM_RUNNER_ENV: 'LINGDOCK_PNPM_RUNNER'
 
 export interface PackagedPnpmInvocation {
   command: string

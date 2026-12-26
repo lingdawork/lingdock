@@ -20,7 +20,7 @@ Modular Logistics System, Swiss Signal Grid, and Nordic Operating Report origina
 
 Engineering Blueprint and Course Workshop adapt the design directions in `deck-blueprint` and `deck-course-module` from https://github.com/nexu-io/html-anything at `c31204544230578ac814026fecc153c6e36587ae`, licensed under Apache-2.0. Copyright and attribution to the HTML Anything / Nexu contributors are retained. The corresponding source Skill excerpts and license are included in licenses/html-anything.
 
-Modified 2026-09-06 by DSH Desktop contributors: added native PPTD layouts, original example text, editable vectors, previews and semantic indexes. Editorial Notebook is separately authored by DSH and does not reuse guizang-ppt-skill.
+Modified 2026-09-06 by LingDock contributors: added native PPTD layouts, original example text, editable vectors, previews and semantic indexes. Editorial Notebook is separately authored by DSH and does not reuse guizang-ppt-skill.
 
 Other runtime dependencies retain their own package licenses. No font binary is included in these template packs; font names request installed fonts or renderer fallback.
 

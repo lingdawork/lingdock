@@ -473,5 +473,5 @@ const messages: Record<DesktopLocale, Messages> = {
 
 /** Small feature-owned dictionary, usable before Harness starts; never changes preferences. */
 export function updateText(locale: DesktopLocale, key: UpdateMessageKey, values: Readonly<Record<string, string | number>> = {}): string {
-  return messages[locale][key].replace(/\{(\w+)\}/g, (token, name: string) => String(values[name] ?? (name === 'app' ? 'DSH Desktop' : token)))
+  return messages[locale][key].replace(/\{(\w+)\}/g, (token, name: string) => String(values[name] ?? (name === 'app' ? 'LingDock' : token)))
 }

@@ -35,7 +35,7 @@ export function aboutDetail(
   desktopVersion: string,
   harnessVersion: string | undefined,
   locale: DesktopLocale,
-  productName = 'DSH Desktop'
+  productName = 'LingDock'
 ): string {
   const harness = harnessVersion ?? updateText(locale, 'unknown')
   return `${updateText(locale, 'desktopVersion', { version: desktopVersion, app: productName })}\n${updateText(locale, 'harnessVersion', { version: harness })}\n\n${updateText(locale, 'harnessUpdated', { app: productName })}`

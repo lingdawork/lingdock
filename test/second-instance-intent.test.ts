@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { isUserInitiatedInstance } from '../src/main/launchd-guard'
 
-const mainBinary = '/Applications/DSH Desktop.app/Contents/MacOS/DSH Desktop'
+const mainBinary = '/Applications/LingDock.app/Contents/MacOS/LingDock'
 const helperBinary =
-  '/Applications/DSH Desktop.app/Contents/Frameworks/DSH Desktop Helper.app/Contents/MacOS/DSH Desktop Helper'
+  '/Applications/LingDock.app/Contents/Frameworks/LingDock Helper.app/Contents/MacOS/LingDock Helper'
 
 describe('second instance intent', () => {
   it('treats a plain application launch as the user asking for the window', () => {

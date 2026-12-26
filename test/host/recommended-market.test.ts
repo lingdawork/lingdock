@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { expect, it } from 'vitest'
-import { listGenerations, readDesired } from 'dsh-desktop-market-installer/generations/registry'
+import { listGenerations, readDesired } from 'lingdock-market-installer/generations/registry'
 import { prepareGenerationsForLaunch } from '../../src/main/profile/generation-launch'
 import { DesktopHostProcess } from '../../src/main/shell/backend/host-process'
 import { writeDesktopProductPatch } from '../../src/main/shell/product-patch'
@@ -44,7 +44,7 @@ it('installs recommended dshmarket through ordinary Remote RPC generations and p
       environment: {
         // The Host spawns `pnpm` for the install stage; without PATH it reports spawn pnpm ENOENT.
         PATH: process.env.PATH ?? '',
-        DSH_DESKTOP_PATCH_FILE: await writeDesktopProductPatch(home),
+        LINGDOCK_PATCH_FILE: await writeDesktopProductPatch(home),
         npm_config_offline: 'true',
         npm_config_update_notifier: 'false',
         npm_config_registry: 'http://127.0.0.1:1',
@@ -97,7 +97,7 @@ it('installs recommended dshmarket through ordinary Remote RPC generations and p
     await mkdir(fixture, { recursive: true })
     await writeFile(join(profile, 'package.json'), JSON.stringify({
       name: 'dsh-profile-desktop', private: true, dependencies: {},
-      dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-desktop-bundle'] } }
+      dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'lingdock-bundle'] } }
     }))
     await writeFile(join(profile, 'cordis.yml'), '[]\n')
     await writeFile(join(profile, 'cordis.patch.yml'), '[]\n')

@@ -69,7 +69,7 @@ export interface DesktopLoginShellReadOptions {
  * The official helper lives in `duration-env.ts`; this shell reads only this one variable.
  */
 export function resolveDesktopLoginShellConfig(env: NodeJS.ProcessEnv): DesktopLoginShellConfig {
-  const raw = env.DSH_DESKTOP_LOGIN_SHELL_TIMEOUT_MS
+  const raw = env.LINGDOCK_LOGIN_SHELL_TIMEOUT_MS
   if (typeof raw !== 'string' || raw.trim() === '') return { timeoutMs: DEFAULT_TIMEOUT_MS }
   const value = Number(raw)
   if (!Number.isFinite(value) || value <= 0) return { timeoutMs: DEFAULT_TIMEOUT_MS }

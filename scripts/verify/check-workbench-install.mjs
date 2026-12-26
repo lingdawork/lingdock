@@ -186,7 +186,7 @@ async function verifyHostSession() {
   await new Promise(resolve => setTimeout(resolve, 20_000))
   // V0.14.0 publishes readiness through the current Host generation's IPC boot
   // bridge. The older stdout URL and "Harness is ready" markers no longer exist.
-  const boot = await evaluate('window.dshDesktopBoot.ready()')
+  const boot = await evaluate('window.lingdockBoot.ready()')
   assert(Array.isArray(boot.injections) && boot.streamBaseUrl, 'The current Host must remain ready after workspace/session creation')
   results.push({ stage: 'host-session', workspaceCreated: true, sessionCreated: true, readyAfter20Seconds: true })
   console.log('Packaged Windows Harness smoke test passed.')
@@ -198,7 +198,7 @@ async function makeFixture(name, title, scripts) {
   await writeFile(join(directory, 'package.json'), JSON.stringify({
     name, version: '1.0.0', type: 'module',
     exports: { '.': './index.js', './client': './client.js', './package.json': './package.json', './cordis.patch.yml': './cordis.patch.yml' },
-    dsh: { bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web', inject: ['dsh-desktop-workbenches'] } },
+    dsh: { bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web', inject: ['lingdock-workbenches'] } },
     ...(scripts ? { scripts: { postinstall: `"${executable}" build.cjs` } } : {})
   }))
   await writeFile(join(directory, 'index.js'), `export const name = ${JSON.stringify(name)}\nexport function apply() {}\n`)

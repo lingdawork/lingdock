@@ -8,7 +8,7 @@ import { writeDesktopProductPatch } from '../src/main/shell/product-patch'
 const root = process.cwd()
 
 describe('Desktop account UI composition', () => {
-  it.each(['dsh-desktop.patch.yml', 'dsh-desktop-safe.patch.yml'])(
+  it.each(['lingdock.patch.yml', 'lingdock-safe.patch.yml'])(
     '%s disables account UI while preserving model settings',
     (filename) => {
       const web = loadOverlayPatches('test', join(root, 'node_modules/@deepseek-ai/dsh-web-app/cordis.patch.yml'))
@@ -39,18 +39,18 @@ describe('Desktop account UI composition', () => {
       expect(entries.find((entry) => entry.id === 'desktop-product-telemetry')?.disabled).toBe(true)
       expect(entries.find((entry) => entry.id === 'product-analytics')?.disabled).toBe(true)
       expect(entries.find((entry) => entry.id === 'ui-brand-official')?.disabled).toBe(true)
-      expect(entries.find((entry) => entry.id === 'dsh-desktop-client-ui')?.name).toBe('dsh-desktop-client-ui')
-      expect(entries.find((entry) => entry.id === 'dsh-desktop-workbenches')).toMatchObject({
-        name: 'dsh-desktop-workbenches',
+      expect(entries.find((entry) => entry.id === 'lingdock-client-ui')?.name).toBe('lingdock-client-ui')
+      expect(entries.find((entry) => entry.id === 'lingdock-workbenches')).toMatchObject({
+        name: 'lingdock-workbenches',
         config: { root: { __jsExpr: "dshHomePath('desktop-workbenches')" } }
       })
-      expect(entries.find((entry) => entry.id === 'dsh-desktop-market-installer')?.name)
-        .toBe('dsh-desktop-market-installer')
-      expect(entries.find((entry) => entry.id === 'dsh-desktop-office')).toMatchObject({
-        name: 'dsh-desktop-office',
+      expect(entries.find((entry) => entry.id === 'lingdock-market-installer')?.name)
+        .toBe('lingdock-market-installer')
+      expect(entries.find((entry) => entry.id === 'lingdock-office')).toMatchObject({
+        name: 'lingdock-office',
         config: {
-          resources: { __jsExpr: 'process.env.DSH_DESKTOP_OFFICE_RESOURCES' },
-          cli: { __jsExpr: 'process.env.DSH_DESKTOP_OFFICE_CLI' }
+          resources: { __jsExpr: 'process.env.LINGDOCK_OFFICE_RESOURCES' },
+          cli: { __jsExpr: 'process.env.LINGDOCK_OFFICE_CLI' }
         }
       })
       expect(entries.find((entry) => entry.id === 'hmr')?.disabled).not.toBe(true)
@@ -61,9 +61,9 @@ describe('Desktop account UI composition', () => {
       const safePatch = await writeDesktopProductPatch(home, 'safe')
       const safeEntries = composeEntries([base, web, loadOverlayPatches('test', safePatch)])
       expect(safeEntries.find((entry) => entry.id === 'ui-account-notifications')?.disabled).toBe(true)
-      expect(safeEntries.find((entry) => entry.id === 'dsh-desktop-workbenches')).toBeUndefined()
-      expect(safeEntries.find((entry) => entry.id === 'dsh-desktop-market-installer')).toBeUndefined()
-      expect(safeEntries.find((entry) => entry.id === 'dsh-desktop-office')).toBeUndefined()
+      expect(safeEntries.find((entry) => entry.id === 'lingdock-workbenches')).toBeUndefined()
+      expect(safeEntries.find((entry) => entry.id === 'lingdock-market-installer')).toBeUndefined()
+      expect(safeEntries.find((entry) => entry.id === 'lingdock-office')).toBeUndefined()
       expect(safeEntries.find((entry) => entry.id === 'dsh-ppt-composer')).toBeUndefined()
       for (const name of ['@deepseek-ai/dsh-client-ui-settings-general', '@deepseek-ai/dsh-client-ui-settings-models']) {
         expect(entries.filter((entry) => entry.name === name && !entry.disabled)).toHaveLength(1)

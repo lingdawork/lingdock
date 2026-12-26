@@ -10,10 +10,10 @@ interface Registration {
   component: (props: Record<string, unknown>) => unknown
 }
 
-describe('DSH Desktop client slot occupants', () => {
+describe('LingDock client slot occupants', () => {
   it('registers one occupant per brand seat and keeps the official name mark-free', async () => {
     const source = await readFile(
-      path.join(projectRoot, 'packages', 'dsh-desktop-client-ui', 'client.js'),
+      path.join(projectRoot, 'packages', 'lingdock-client-ui', 'client.js'),
       'utf8'
     )
     expect(source).not.toMatch(/Bisheng|enterprise\.work|dshEnterprise|desktop\.chatWork|remote\.skills|SharedCollection|WorkResource/)
@@ -35,7 +35,7 @@ describe('DSH Desktop client slot occupants', () => {
       document,
       navigator: { language: 'en-US' },
       window: {
-        dshDesktop: { getRepairDraft: vi.fn(), openRepairAgent: vi.fn() },
+        lingdock: { getRepairDraft: vi.fn(), openRepairAgent: vi.fn() },
         __ModuleLoader__: {
           load: (value: typeof definition) => {
             definition = value
@@ -103,7 +103,7 @@ describe('DSH Desktop client slot occupants', () => {
     expect(enterprise?.config.id).toBe('desktop-enterprise-entry')
     const entry = enterprise!.component({ t: () => '了解企业版' }) as { type: unknown; props: Record<string, unknown> }
     expect(entry.type).toBe('a')
-    expect(entry.props.href).toBe('https://github.com/lingda-ai/dsh-desktop/zh/enterprise/')
+    expect(entry.props.href).toBe('https://github.com/lingdawork/lingdock/zh/enterprise/')
     expect(entry.props.target).toBe('_blank')
     expect(entry.props.rel).toBe('noopener noreferrer')
     expect(entry.props.children).toContain('了解企业版')

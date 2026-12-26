@@ -46,7 +46,7 @@ async function verifyRuntime(appRoot) {
   ]) {
     await fs.access(path.join(physicalCore, script))
   }
-  process.env.DSH_DESKTOP_OFFICE_RESOURCES = path.join(resources, 'office-runtime')
+  process.env.LINGDOCK_OFFICE_RESOURCES = path.join(resources, 'office-runtime')
   const references = path.join(core, 'skills', 'dsh-ppt', 'references')
   await fs.access(path.join(core, 'skills', 'dsh-ppt', 'SKILL.md'))
 

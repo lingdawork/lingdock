@@ -5,7 +5,7 @@ import { parsePluginOperationRecord, type PluginOperationRecord } from '@deepsee
 import {
   HIDE_CONSOLE_BOOTSTRAP_ENV,
   hideConsoleImportArguments
-} from 'dsh-desktop-market-installer/windows-hide-console'
+} from 'lingdock-market-installer/windows-hide-console'
 import { desktopNodeEnvironment } from './node-environment'
 import { DesktopParentAuthentication } from './parent-authentication'
 
@@ -174,7 +174,7 @@ export class DesktopHostProcess {
     const primaryRuntime = this.options.primaryRuntime ?? join(this.options.runtimeDir, '..', 'runtime', 'primary-runtime')
     const environment: NodeJS.ProcessEnv = {
       ...this.options.environment,
-      DSH_DESKTOP_PROFILE: this.options.profile ?? 'desktop',
+      LINGDOCK_PROFILE: this.options.profile ?? 'desktop',
       ...(this.options.hideConsoleBootstrapPath === undefined
         ? {}
         : { [HIDE_CONSOLE_BOOTSTRAP_ENV]: this.options.hideConsoleBootstrapPath })

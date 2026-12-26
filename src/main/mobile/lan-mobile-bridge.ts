@@ -1318,7 +1318,7 @@ export class LanMobileBridge {
     this.desktopBootstrapToken = undefined
     response.setHeader(
       'set-cookie',
-      `dsh_desktop=${this.desktopSessionToken}; HttpOnly; SameSite=Strict; Path=/`
+      `lingdock=${this.desktopSessionToken}; HttpOnly; SameSite=Strict; Path=/`
     )
     response.statusCode = 303
     response.setHeader('location', '/desktop')
@@ -1327,7 +1327,7 @@ export class LanMobileBridge {
   }
 
   private hasDesktopSession(request: IncomingMessage): boolean {
-    const token = this.cookieValue(request, 'dsh_desktop')
+    const token = this.cookieValue(request, 'lingdock')
     return Boolean(token && this.pinsEqual(token, this.desktopSessionToken))
   }
 

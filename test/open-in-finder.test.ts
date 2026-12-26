@@ -7,12 +7,12 @@ const projectRoot = path.resolve(import.meta.dirname, '..')
 
 describe('workspace Open in file manager integration', () => {
   it('resolves the selected session directory through the current session list', async () => {
-    const source = await readFile(path.join(projectRoot, 'packages/dsh-desktop-client-ui/client.js'), 'utf8')
+    const source = await readFile(path.join(projectRoot, 'packages/lingdock-client-ui/client.js'), 'utf8')
     let definition: { factory: (require: (name: string) => unknown) => { apply: (ctx: unknown) => void } } | undefined
     const openInFinder = vi.fn(async () => undefined)
     const window = {
       __ModuleLoader__: { load: (value: typeof definition) => { definition = value } },
-      dshDesktop: { openInFinder }
+      lingdock: { openInFinder }
     }
     vm.runInNewContext(source, { window, document: { documentElement: { lang: 'en' } } })
     const MenuItemButton = () => null

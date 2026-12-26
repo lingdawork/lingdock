@@ -9,10 +9,10 @@ describe('installed Desktop product entry', () => {
   it('skips loading the product entry in Safe Mode even if metadata or entry throws', async () => {
     const root = await mkdtemp(join(tmpdir(), 'desktop-product-safe-mode-'))
     try {
-      await expect(loadDesktopProductEntry({ dshDesktopProductEntry: '../escape.mjs' }, '/tmp/desktop-app', true))
+      await expect(loadDesktopProductEntry({ lingdockProductEntry: '../escape.mjs' }, '/tmp/desktop-app', true))
         .resolves.toBeUndefined()
       await writeFile(join(root, 'throwing.mjs'), 'throw new Error("broken product entry")\n')
-      await expect(loadDesktopProductEntry({ dshDesktopProductEntry: 'throwing.mjs' }, root, true))
+      await expect(loadDesktopProductEntry({ lingdockProductEntry: 'throwing.mjs' }, root, true))
         .resolves.toBeUndefined()
       expect(isDesktopProductRegistered()).toBe(false)
     } finally {
@@ -28,7 +28,7 @@ describe('installed Desktop product entry', () => {
   })
 
   it('rejects entries outside the installed application', async () => {
-    await expect(loadDesktopProductEntry({ dshDesktopProductEntry: '../product.mjs' }, '/tmp/desktop-app'))
+    await expect(loadDesktopProductEntry({ lingdockProductEntry: '../product.mjs' }, '/tmp/desktop-app'))
       .rejects.toThrow('must stay inside')
   })
 
@@ -39,7 +39,7 @@ describe('installed Desktop product entry', () => {
       const target = join(outside, 'escape.mjs')
       await writeFile(target, 'export function registerDesktopProduct() {}\n')
       await symlink(target, join(root, 'escape-link.mjs'))
-      await expect(loadDesktopProductEntry({ dshDesktopProductEntry: 'escape-link.mjs' }, root))
+      await expect(loadDesktopProductEntry({ lingdockProductEntry: 'escape-link.mjs' }, root))
         .rejects.toThrow('must stay inside')
     } finally {
       await rm(root, { recursive: true, force: true })
@@ -59,7 +59,7 @@ describe('installed Desktop product entry', () => {
           }))
         }
       `)
-      await loadDesktopProductEntry({ dshDesktopProductEntry: 'product.mjs' }, root)
+      await loadDesktopProductEntry({ lingdockProductEntry: 'product.mjs' }, root)
       expect(isDesktopProductRegistered()).toBe(true)
     } finally {
       await disposeDesktopProduct()

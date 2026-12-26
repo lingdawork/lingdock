@@ -1,4 +1,4 @@
-export const HARNESS_SHELL_URL = 'dsh-desktop://harness/'
+export const HARNESS_SHELL_URL = 'lingdock://harness/'
 export const HARNESS_BOOT_DOCUMENT_CHANNEL = 'harness:boot-document'
 export const HARNESS_BOOT_CHANNEL = 'harness:boot'
 export const HARNESS_BOOT_FAILED_CHANNEL = 'harness:boot-failed'
@@ -11,7 +11,7 @@ export interface HarnessBootPayload {
 export function isHarnessShellUrl(rawUrl: string): boolean {
   try {
     const url = new URL(rawUrl)
-    return url.protocol === 'dsh-desktop:' && url.host === 'harness' && url.username === '' && url.password === ''
+    return url.protocol === 'lingdock:' && url.host === 'harness' && url.username === '' && url.password === ''
   } catch {
     return false
   }

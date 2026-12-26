@@ -42,7 +42,7 @@ function mountHarnessCover(options: Partial<BootCoverOptions> = {}) {
   const timers = createTimers()
   const unsubscribePageHide = vi.fn()
   let pageHide: (() => void) | undefined
-  const cover = mountBootCover('dsh-desktop://harness/', {
+  const cover = mountBootCover('lingdock://harness/', {
     document: doc,
     locale: 'en',
     schedule: timers.schedule,
@@ -58,13 +58,13 @@ function mountHarnessCover(options: Partial<BootCoverOptions> = {}) {
 
 describe('boot cover target', () => {
   it('covers the packaged shell and legacy loopback page, but not other documents', () => {
-    expect(isHarnessBootCoverTarget('dsh-desktop://harness/')).toBe(true)
+    expect(isHarnessBootCoverTarget('lingdock://harness/')).toBe(true)
     expect(isHarnessBootCoverTarget('http://127.0.0.1:43129/')).toBe(true)
-    expect(isHarnessBootCoverTarget('dsh-desktop://harness.evil/')).toBe(false)
-    expect(isHarnessBootCoverTarget('dsh-desktop://user@harness/')).toBe(false)
+    expect(isHarnessBootCoverTarget('lingdock://harness.evil/')).toBe(false)
+    expect(isHarnessBootCoverTarget('lingdock://user@harness/')).toBe(false)
     expect(isHarnessBootCoverTarget('https://example.com/')).toBe(false)
     expect(isHarnessBootCoverTarget('file:///tmp/plugin-recovery.html')).toBe(false)
-    expect(isHarnessBootCoverTarget('dsh-desktop://desktop/safe-mode.html')).toBe(false)
+    expect(isHarnessBootCoverTarget('lingdock://desktop/safe-mode.html')).toBe(false)
   })
 
   it('keeps the cover when a failure is still pending beside a ready shell', () => {
@@ -85,7 +85,7 @@ describe('boot cover lifecycle', () => {
     doc.documentElement.lang = 'ja'
     await Promise.resolve()
     const root = doc.getElementById(BOOT_COVER_ID)?.shadowRoot
-    expect(root?.querySelector('h1')?.textContent).toBe('DSH Desktop を起動中')
+    expect(root?.querySelector('h1')?.textContent).toBe('LingDock を起動中')
     timers.fire()
     expect(root?.querySelector('h1')?.textContent).toBe('起動に通常より時間がかかっています')
     doc.documentElement.lang = 'de'
@@ -101,7 +101,7 @@ describe('boot cover lifecycle', () => {
   it('mounts one cover on a Harness document and none on a desktop page', () => {
     const harness = mountHarnessCover()
     const first = harness.doc.getElementById(BOOT_COVER_ID)
-    const repeat = mountBootCover('dsh-desktop://harness/', {
+    const repeat = mountBootCover('lingdock://harness/', {
       document: harness.doc,
       locale: 'en'
     })
@@ -109,10 +109,10 @@ describe('boot cover lifecycle', () => {
     expect(harness.doc.querySelectorAll(`#${BOOT_COVER_ID}`)).toHaveLength(1)
     expect(repeat).toBe(harness.cover)
     const shadow = first?.shadowRoot
-    expect(shadow?.querySelector('h1')?.textContent).toBe('Starting DSH Desktop')
+    expect(shadow?.querySelector('h1')?.textContent).toBe('Starting LingDock')
     expect(shadow?.querySelector('img.mark')?.getAttribute('src')).toBe(BOOT_COVER_MARK_URL)
     expect(shadow?.querySelectorAll('img')).toHaveLength(1)
-    expect(BOOT_COVER_MARK_URL).toBe('dsh-desktop://desktop/startup-whale.gif')
+    expect(BOOT_COVER_MARK_URL).toBe('lingdock://desktop/startup-whale.gif')
     expect(shadow?.querySelector('.markFrame')?.getAttribute('aria-hidden')).toBe('true')
 
     const desktop = document.implementation.createHTMLDocument()
@@ -125,7 +125,7 @@ describe('boot cover lifecycle', () => {
     const doc = document.implementation.createHTMLDocument()
     doc.body?.remove()
     const timers = createTimers()
-    const cover = mountBootCover('dsh-desktop://harness/', {
+    const cover = mountBootCover('lingdock://harness/', {
       document: doc,
       locale: 'zh',
       schedule: timers.schedule,
@@ -134,7 +134,7 @@ describe('boot cover lifecycle', () => {
     })
     expect(doc.body).toBeNull()
     const painted = doc.getElementById(BOOT_COVER_ID)
-    expect(painted?.shadowRoot?.querySelector('h1')?.textContent).toBe('正在启动 DSH Desktop')
+    expect(painted?.shadowRoot?.querySelector('h1')?.textContent).toBe('正在启动 LingDock')
     expect(painted?.shadowRoot?.querySelector('img.mark')?.getAttribute('src')).toBe(BOOT_COVER_MARK_URL)
     expect(doc.getElementById(BOOT_COVER_STYLE_ID)?.textContent).toContain('body, body *')
 
@@ -155,7 +155,7 @@ describe('boot cover lifecycle', () => {
 
   it('uses the Chinese startup copy', () => {
     const { doc, cover } = mountHarnessCover({ locale: 'zh' })
-    expect(doc.getElementById(BOOT_COVER_ID)?.shadowRoot?.querySelector('h1')?.textContent).toBe('正在启动 DSH Desktop')
+    expect(doc.getElementById(BOOT_COVER_ID)?.shadowRoot?.querySelector('h1')?.textContent).toBe('正在启动 LingDock')
     cover?.dispose()
   })
 
@@ -170,7 +170,7 @@ describe('boot cover lifecycle', () => {
     expect(css).not.toContain('pixelated')
     expect(css).not.toContain('brightness')
     expect(root?.hasAttribute('data-stalled')).toBe(false)
-    expect(root?.shadowRoot?.querySelector('.startupCopy h1')?.textContent).toBe('Starting DSH Desktop')
+    expect(root?.shadowRoot?.querySelector('.startupCopy h1')?.textContent).toBe('Starting LingDock')
     cover?.dispose()
   })
 
@@ -275,7 +275,7 @@ describe('boot cover lifecycle', () => {
 
   it('clears the timer when the real page is hidden', () => {
     const timers = createTimers()
-    const cover = mountBootCover('dsh-desktop://harness/', {
+    const cover = mountBootCover('lingdock://harness/', {
       document,
       locale: 'en',
       schedule: timers.schedule,

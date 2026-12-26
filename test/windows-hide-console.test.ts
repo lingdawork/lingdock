@@ -3,16 +3,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { installPnpmArguments } from 'dsh-desktop-market-installer/generations/installer'
-import { pnpmLaunchArguments } from '../packages/dsh-desktop-market-installer/pnpm-runner.mjs'
+import { installPnpmArguments } from 'lingdock-market-installer/generations/installer'
+import { pnpmLaunchArguments } from '../packages/lingdock-market-installer/pnpm-runner.mjs'
 import {
   HIDE_CONSOLE_BOOTSTRAP_ENV,
   hideConsoleBootstrapPath,
   hideConsoleCmdAssignment,
   hideConsoleImportArguments
-} from 'dsh-desktop-market-installer/windows-hide-console'
+} from 'lingdock-market-installer/windows-hide-console'
 
-const bootstrap = 'C:\\Program Files (x86)\\DSH Desktop\\resources\\windows-hide-console-import.mjs'
+const bootstrap = 'C:\\Program Files (x86)\\LingDock\\resources\\windows-hide-console-import.mjs'
 
 describe('windows console hide launch arguments', () => {
   it('rejects paths that a quoted cmd assignment cannot carry', () => {

@@ -5,13 +5,13 @@ import { electronNodeExecutable } from '../src/main/shell/backend/electron-node-
 
 describe('electronNodeExecutable', () => {
   it('uses the app Helper on macOS', () => {
-    expect(electronNodeExecutable('/Applications/DSH Desktop.app/Contents/MacOS/DSH Desktop', 'darwin'))
-      .toBe('/Applications/DSH Desktop.app/Contents/Frameworks/DSH Desktop Helper.app/Contents/MacOS/DSH Desktop Helper')
+    expect(electronNodeExecutable('/Applications/LingDock.app/Contents/MacOS/LingDock', 'darwin'))
+      .toBe('/Applications/LingDock.app/Contents/Frameworks/LingDock Helper.app/Contents/MacOS/LingDock Helper')
   })
 
   it('uses the main executable elsewhere', () => {
-    expect(electronNodeExecutable('C:\\DSH Desktop\\DSH Desktop.exe', 'win32')).toBe('C:\\DSH Desktop\\DSH Desktop.exe')
-    expect(electronNodeExecutable('/opt/dsh/dsh-desktop', 'linux')).toBe('/opt/dsh/dsh-desktop')
+    expect(electronNodeExecutable('C:\\LingDock\\LingDock.exe', 'win32')).toBe('C:\\LingDock\\LingDock.exe')
+    expect(electronNodeExecutable('/opt/dsh/lingdock', 'linux')).toBe('/opt/dsh/lingdock')
   })
 
   it('resolves an existing binary for the Electron build in use', () => {

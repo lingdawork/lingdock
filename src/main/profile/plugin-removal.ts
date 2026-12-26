@@ -26,10 +26,10 @@ import {
   withRegistryLock,
   writeDesired,
   writeGenerationMeta
-} from 'dsh-desktop-market-installer/generations/registry'
-import { projectGenerations } from 'dsh-desktop-market-installer/generations/projection'
-import { verifyGenerationPeers } from 'dsh-desktop-market-installer/generations/installer'
-import { forgetPlugin, setPluginDisabled } from 'dsh-desktop-market-installer/plugin-state'
+} from 'lingdock-market-installer/generations/registry'
+import { projectGenerations } from 'lingdock-market-installer/generations/projection'
+import { verifyGenerationPeers } from 'lingdock-market-installer/generations/installer'
+import { forgetPlugin, setPluginDisabled } from 'lingdock-market-installer/plugin-state'
 import {
   isThirdPartyPackageName,
   pluginDeclaredEntryIds,

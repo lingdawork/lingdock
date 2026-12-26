@@ -33,9 +33,9 @@ function loadPlugin(page: {
   open?: (url: string, target: string, features: string) => void
 }): LinkPlugin {
   let definition: { factory: (require: (id: string) => unknown) => LinkPlugin } | undefined
-  const source = readFileSync(path.join(projectRoot, 'packages', 'dsh-desktop-client-ui', 'client.js'), 'utf8')
+  const source = readFileSync(path.join(projectRoot, 'packages', 'lingdock-client-ui', 'client.js'), 'utf8')
   const window = {
-    dshDesktop: {},
+    lingdock: {},
     __ModuleLoader__: { load: (value: typeof definition) => { definition = value } },
     ...page
   }
@@ -177,7 +177,7 @@ describe('configured http link clicks', () => {
 
     external.mockClear()
     browser = true
-    const outside = click(sessionLink('https://github.com/lingda-ai/dsh-desktop/zh/enterprise/', null))
+    const outside = click(sessionLink('https://github.com/lingdawork/lingdock/zh/enterprise/', null))
     listener(outside)
     expect(outside.defaultPrevented).toBeUndefined()
     expect(outside.propagationStopped).toBeUndefined()

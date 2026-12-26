@@ -12,8 +12,8 @@ import {
   isGenerationPlugin,
   resolveEnabledGenerations,
   sweepRegistry
-} from 'dsh-desktop-market-installer/generations/registry'
-import { projectGenerations } from 'dsh-desktop-market-installer/generations/projection'
+} from 'lingdock-market-installer/generations/registry'
+import { projectGenerations } from 'lingdock-market-installer/generations/projection'
 
 /**
  * The launch-process half of the generation model. The market plugin installs
@@ -33,9 +33,9 @@ type Note = (line: string) => void
  * Stopped Harness is the only moment a removal is safe — a plugin could still
  * be importing from a generation while it runs.
  */
-// dsh-desktop-bundle carries Desktop's own plugin rows; app-boot 0.3 only
+// lingdock-bundle carries Desktop's own plugin rows; app-boot 0.3 only
 // resolves a row's package through the bundle that inserted it.
-const DESKTOP_PROFILE_BUNDLES = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-desktop-bundle'] as const
+const DESKTOP_PROFILE_BUNDLES = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'lingdock-bundle'] as const
 
 export async function prepareGenerationsForLaunch(dshHome: string, note: Note, profile = 'web'): Promise<void> {
   // Projection must not invent an empty profile manifest. On a first launch,

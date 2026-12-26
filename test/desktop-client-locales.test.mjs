@@ -9,13 +9,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 beforeEach(() => { globalThis.IS_REACT_ACT_ENVIRONMENT = true })
 afterEach(() => {
   document.body.replaceChildren()
-  delete window.dshDesktop
+  delete window.lingdock
   delete globalThis.IS_REACT_ACT_ENVIRONMENT
   vi.restoreAllMocks()
 })
 
 it('uses Harness locale for every desktop client action and keeps registrations disposable', async () => {
-  const source = await readFile(resolve('packages/dsh-desktop-client-ui/client.js'), 'utf8')
+  const source = await readFile(resolve('packages/lingdock-client-ui/client.js'), 'utf8')
   let definition
   let active = 'ja'
   const dictionaries = new Map()
@@ -24,7 +24,7 @@ it('uses Harness locale for every desktop client action and keeps registrations 
   const confirm = vi.fn(() => false)
   vm.runInNewContext(source, {
     document: { getElementById: () => true, documentElement: { get lang() { throw new Error('DOM language must not be read') } } },
-    window: { __ModuleLoader__: { load: (value) => { definition = value } }, dshDesktop: { openInFinder: vi.fn() }, confirm }
+    window: { __ModuleLoader__: { load: (value) => { definition = value } }, lingdock: { openInFinder: vi.fn() }, confirm }
   })
   const plugin = definition.factory((id) => {
     if (id === 'react') return {
@@ -77,16 +77,16 @@ it('uses Harness locale for every desktop client action and keeps registrations 
 })
 
 async function mountUtilities(bridge) {
-  const source = await readFile(resolve('packages/dsh-desktop-client-ui/client.js'), 'utf8')
+  const source = await readFile(resolve('packages/lingdock-client-ui/client.js'), 'utf8')
   let definition
   let active = 'zh'
   const dictionaries = new Map()
   const effects = []
   let registration
-  window.dshDesktop = bridge
+  window.lingdock = bridge
   vm.runInNewContext(source, {
     document,
-    window: { dshDesktop: bridge, __ModuleLoader__: { load: value => { definition = value } } },
+    window: { lingdock: bridge, __ModuleLoader__: { load: value => { definition = value } } },
     Error
   })
   const plugin = definition.factory(id => {

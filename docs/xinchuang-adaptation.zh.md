@@ -1,6 +1,6 @@
-# 信创环境适配评估（DSH Desktop）
+# 信创环境适配评估（LingDock）
 
-评估对象：`lingda-ai/dsh-desktop` `main@f9bbb94`（v0.12.1）。本文只写代码里能验证的事实与由此推出的工作量，不含未实测的结论。
+评估对象：`lingdawork/lingdock` `main@f9bbb94`（v0.12.1）。本文只写代码里能验证的事实与由此推出的工作量，不含未实测的结论。
 
 ## 一、结论
 
@@ -32,7 +32,7 @@
 3. **沙箱降级路径**：Landlock 探测失败时，`bash-sandbox` 是否能干净降级、Safe Mode 是否可用、Agent 执行命令是否仍受目录边界约束。这条必须真机跑一遍，不能只看测试。
 4. **离线安装**：安装包不联网也要能起；Profile 的 pnpm 商店要能离线解析预置插件。
 
-产出：一个 `dsh-desktop-linux-x64-*-xinchang.deb`，一份《信创环境安装与已知限制》，一张真机验收表。
+产出：一个 `lingdock-linux-x64-*-xinchang.deb`，一份《信创环境安装与已知限制》，一张真机验收表。
 
 ## 四、B 档：arm64（鲲鹏 / 飞腾）
 

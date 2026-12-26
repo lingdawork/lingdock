@@ -1,16 +1,16 @@
 # 工作台开发规范
 
-版本：2026-10-27 · 以本仓库文档为准，DSH Desktop 内附文档副本供离线取用。
+版本：2026-10-27 · 以本仓库文档为准，LingDock 内附文档副本供离线取用。
 
-文档地址：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md
+文档地址：https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md
 
-Markdown 原文（供 Agent 读取）：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md
+Markdown 原文（供 Agent 读取）：https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md
 
-六步速览：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md （[Markdown 原文](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md)）。
+六步速览：https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md （[Markdown 原文](https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md)）。
 
-本文是开发工作台时由 AI 直接执行的规范。**只在本地开发、自己使用时，满足本文即可**：按第 3 节写好包，装到本机 DSH Desktop，按第 8 节自测通过，就可以正常使用，不需要公开代码，也不需要上传到任何地方。
+本文是开发工作台时由 AI 直接执行的规范。**只在本地开发、自己使用时，满足本文即可**：按第 3 节写好包，装到本机 LingDock，按第 8 节自测通过，就可以正常使用，不需要公开代码，也不需要上传到任何地方。
 
-如果之后想把工作台上架到工作台市场，再阅读《工作台市场验收规范》：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md 。仓库公开、发布、简介、截图和收录 PR 的要求都在那一份里，本文不涉及。
+如果之后想把工作台上架到工作台市场，再阅读《工作台市场验收规范》：https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md 。仓库公开、发布、简介、截图和收录 PR 的要求都在那一份里，本文不涉及。
 
 工作台是一种 DSH 插件。它首先必须是一个合格的 DSH 插件包，能被 `dsh plugin add` 安装、被 Harness 加载；在此基础上，再向 Desktop 注册业务面板，并遵守工作台与会话、工作区的交互规则。
 
@@ -24,7 +24,7 @@ Markdown 原文（供 Agent 读取）：https://github.com/lingda-ai/dsh-desktop
 
 每次完成工作台开发后，最终回复必须以醒目的「接下来怎么用」三点提示收尾，放在所有修改说明、自测结果、文件链接和技术附录之后；不能只在开头提醒，也不能在这三点之后追加内容：
 1. 开发结果：用工作台实际名称说明已完成的开发和安装状态。只有确实完成开发并安装后才能说“已开发好并安装到本机”；未完成或安装失败时如实说明卡在哪里，不得声称已加载或全部验收通过。
-2. 如何重启：安装成功且需要重启时，请用户等当前任务结束后，点击顶部提示中的「立即重启」，或使用菜单「Harness → 重启 Harness」；通常只需重启 Harness，无需退出 DSH Desktop。只有重启 Harness 后仍未正常加载且排查确认需要时，才建议完整退出并重新打开 DSH Desktop。不得自行关闭或重启用户正在使用的应用；无需重启或安装未完成时如实说明，不把重启当作安装失败的解决办法。
+2. 如何重启：安装成功且需要重启时，请用户等当前任务结束后，点击顶部提示中的「立即重启」，或使用菜单「Harness → 重启 Harness」；通常只需重启 Harness，无需退出 LingDock。只有重启 Harness 后仍未正常加载且排查确认需要时，才建议完整退出并重新打开 LingDock。不得自行关闭或重启用户正在使用的应用；无需重启或安装未完成时如实说明，不把重启当作安装失败的解决办法。
 3. 去哪里打开：重启后，展开左侧栏，在左上角「工作台」右侧的当前名称／切换区域，选择刚制作的工作台（写出实际名称）。若没看到，进入「工作台市场 → 已安装」查找带「本地」标识的条目并检查运行状态，加载或启用成功后再切换。用户可以直接试用；如需继续验收，也可以回到原对话说「重启好了」，不必返回对话才能使用。安装未完成时明确此入口仍待安装和加载后确认。
 
 **需求确认（先于写代码）**：用渐进对话了解本次要做的工作台，每次只问一个会影响下一步的必要问题。先复用当前请求及已确认的上下文，不重复询问已提供的信息。名称未知时，先问“这个工作台想叫什么名字？”；可以使用暂定名，名称不应成为开工的阻碍。随后按已有信息补问目标使用者、主要功能或业务场景，不使用固定问卷，也不把多个问题塞进一次提问。用户不清楚核心流程时，根据回答提出一个最小流程建议，请用户确认或调整，不要求用户独立填全需求表。业务目标和最小实现范围已足够明确并经用户确认后即可开始，不必补齐每个形式字段。通用“开发指令”、目录名、已有代码或依赖不能自行当作开发意图。在业务意图或实现范围仍不清楚时，等待当前问题的回答；可以只读检查目录、版本、脚本和宿主能力，不创建或修改业务代码、界面或包文件，也不构建、打包、安装或投稿。
@@ -43,11 +43,11 @@ Markdown 原文（供 Agent 读取）：https://github.com/lingda-ai/dsh-desktop
 3. **确定最小业务流程与布局**：写下入口、主要动作、完成状态及失败恢复；按第 4 节明确选择标准分栏或 `customFrame`、首次无会话时的入口，再决定所需宿主能力。
 4. **实现**：按第 3 节建立插件包和注册；第 4–7 节按责任及实际使用的能力落实。
 5. **包校验**：运行 `pnpm pack`，检查 tarball 内 `package.json`、声明的入口和 `cordis.patch.yml`，检查大小和敏感文件。
-6. **本机安装实测**：按 3.6 探测当前 Desktop 的安装能力、安装该 tarball、完成所需重启，并按第 8 节记录真实 UI 与加载证据。在目标 DSH Desktop 内开发时，按下方“同机重启边界”交给用户手动重启。
+6. **本机安装实测**：按 3.6 探测当前 Desktop 的安装能力、安装该 tarball、完成所需重启，并按第 8 节记录真实 UI 与加载证据。在目标 LingDock 内开发时，按下方“同机重启边界”交给用户手动重启。
 
 模型完成构建和包校验后，直接调用 `install_local_workbench({ path: "<本机 .tgz 绝对路径>", replace: false })`，内部统一使用 Plugin Manager 的 `installBundle`，无需用户填写路径或操作安装页面。更新用户已授权修改的同名工作台时传 `replace: true`。读取 `application`：`applied` 时直接核验界面，只有 `restart-required` 才提示用户重启 Harness；失败、取消和 overridden 不算已生效。
 
-**同机重启边界**：Agent 不要自行关闭或重启 DSH Desktop、Harness，也不要用 `ps`、`pgrep` 等进程探测管理重启；请用户手动重启。用户重启 Harness 后，给用户两条可选路径：① 直接试用：展开左侧栏，点击左上角「工作台」右侧的当前工作台名称／切换区域，选择新工作台；若未显示，进入工作台市场的「已安装」检查条目和运行状态，加载或启用成功后再切换。新本地工作台加载后会自动加入切换菜单，不存在单独的「添加」按钮。② 继续 Agent 验收：回到原开发对话告诉 Agent「重启好了」，由 Agent 按第 8 节继续检查加载、已安装列表、切换入口和真实业务界面。用户可自行试用，不必返回对话；Agent 尚未实测的项目仍标为待验证，安装成功不能表述为全部验收通过。运行在目标应用之外的 Agent 可按正常重启流程操作。
+**同机重启边界**：Agent 不要自行关闭或重启 LingDock、Harness，也不要用 `ps`、`pgrep` 等进程探测管理重启；请用户手动重启。用户重启 Harness 后，给用户两条可选路径：① 直接试用：展开左侧栏，点击左上角「工作台」右侧的当前工作台名称／切换区域，选择新工作台；若未显示，进入工作台市场的「已安装」检查条目和运行状态，加载或启用成功后再切换。新本地工作台加载后会自动加入切换菜单，不存在单独的「添加」按钮。② 继续 Agent 验收：回到原开发对话告诉 Agent「重启好了」，由 Agent 按第 8 节继续检查加载、已安装列表、切换入口和真实业务界面。用户可自行试用，不必返回对话；Agent 尚未实测的项目仍标为待验证，安装成功不能表述为全部验收通过。运行在目标应用之外的 Agent 可按正常重启流程操作。
 
 **空目录演练**：目录为空且用户只粘贴通用“开发指令”或说“做个工作台”时，先复用对话中已有的信息。名称未知就只问“这个工作台想叫什么名字？”，并允许暂定名；下一轮再按回答补问一个最影响开发的业务问题，例如“它主要想帮你完成什么事？”。若用户已经说明用途，则跳过这类提问，根据现有信息建议最小流程并确认。可以只读检查目录与 Desktop 能力；业务目标及范围足够明确前，不创建包文件、业务代码或页面，也不构建、安装或投稿。不要把名称答复当作完整的业务需求。
 
@@ -96,7 +96,7 @@ README.md  LICENSE
 | `main` 与 `exports["."]` | 必须 | 指向服务端入口，`cordis.patch.yml` 导入的就是它 |
 | `dsh.bundle.patch` | 必须 | 例如 `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }`，路径相对包根目录。没有它，包只会被当作普通依赖安装，不会激活任何插件层 |
 | `dsh.client.platform` | 必须 | 固定为 `"web"`，否则客户端模块不会被加载 |
-| `dsh.client.inject` | 必须 | 字符串数组，**必须包含 `dsh-desktop-workbenches`**，保证工作台服务先于你的客户端加载；用到其他客户端包时一并列出。这里只决定加载顺序，不是 Cordis 服务注入 |
+| `dsh.client.inject` | 必须 | 字符串数组，**必须包含 `lingdock-workbenches`**，保证工作台服务先于你的客户端加载；用到其他客户端包时一并列出。这里只决定加载顺序，不是 Cordis 服务注入 |
 | `exports["./client"]` | 必须 | 声明了 `dsh.client` 就必须导出已构建的客户端文件，否则启动时报错 |
 | `dsh.client.external` | 可选 | 客户端需要 `require` 共享基线以外的模块（包括子路径）时列出；不能列自己 |
 | `exports["./package.json"]`、`exports["./cordis.patch.yml"]` | 建议 | 与官方包保持一致 |
@@ -240,7 +240,7 @@ React.createElement('header', { 'data-dsh-workbench-toolbar': '' },
 ## 5. 工作台、会话与工作区
 
 - 一个工作台可以关联多个会话，每个会话最多归属一个工作台。
-- 工作区是 DSH Desktop 的项目资料环境；每个会话如绑定工作区，最多绑定一个工作区。同一工作区内的不同会话可以属于不同工作台。
+- 工作区是 LingDock 的项目资料环境；每个会话如绑定工作区，最多绑定一个工作区。同一工作区内的不同会话可以属于不同工作台。
 - 一个工作台可以处理多个工作区，不同工作台也可以使用同一个工作区。
 - 工作台内部的档案、业务项目不等同于 DSH 工作区，不要求重复绑定。例如，玄学档案和选址项目继续使用各自原有的创建、选择流程。DSH 工作区目录是用户资料位置，不因打开或创建业务项目而自动归属某个工作台。
 
@@ -280,7 +280,7 @@ React.createElement('header', { 'data-dsh-workbench-toolbar': '' },
 **包与加载**
 
 - [ ] **插件负责**：第 3 节全部“必须”项通过。运行 `pnpm pack`，用 `tar -tzf <产物.tgz>` 核对 `package.json`、服务端和客户端入口、`cordis.patch.yml`；从该产物安装，而非只从源码启动。
-- [ ] **插件负责**：按 3.6 安装并完成所需重启；若 Agent 在目标 DSH Desktop 内运行，由用户点击顶部提示中的「立即重启」，或使用菜单「Harness → 重启 Harness」，用户选择继续 Agent 验收并确认重启后再实测；自行试用不要求返回对话。`dsh --profile web --dump-config` 中找到本包插件层，在 Desktop 工作台市场的“已安装”找到条目，再从左侧入口打开业务面板。分别记录配置、列表和真实界面证据；重启前这些加载与界面项目保持待验证。
+- [ ] **插件负责**：按 3.6 安装并完成所需重启；若 Agent 在目标 LingDock 内运行，由用户点击顶部提示中的「立即重启」，或使用菜单「Harness → 重启 Harness」，用户选择继续 Agent 验收并确认重启后再实测；自行试用不要求返回对话。`dsh --profile web --dump-config` 中找到本包插件层，在 Desktop 工作台市场的“已安装”找到条目，再从左侧入口打开业务面板。分别记录配置、列表和真实界面证据；重启前这些加载与界面项目保持待验证。
 
 **第 4 节：界面边界**
 
@@ -308,4 +308,4 @@ React.createElement('header', { 'data-dsh-workbench-toolbar': '' },
 ## 参考
 
 - DSH 插件打包与发布：deepseek-harness 仓库 `docs/user/develop/basic/publish.md`、`config.md`；包清单类型 `@deepseek-ai/dsh-package-manifest`；客户端模块加载 `@deepseek-ai/dsh-client-modules`。
-- 上架到工作台市场：《工作台市场验收规范》：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md 。
+- 上架到工作台市场：《工作台市场验收规范》：https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md 。

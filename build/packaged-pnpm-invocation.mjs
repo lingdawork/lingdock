@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs'
 
 /** Injected by the desktop main process; see `buildHarnessSpawnOptions`. */
-export const PACKAGED_PNPM_ENTRY_ENV = 'DSH_DESKTOP_PNPM_ENTRY'
-export const PACKAGED_PNPM_RUNNER_ENV = 'DSH_DESKTOP_PNPM_RUNNER'
+export const PACKAGED_PNPM_ENTRY_ENV = 'LINGDOCK_PNPM_ENTRY'
+export const PACKAGED_PNPM_RUNNER_ENV = 'LINGDOCK_PNPM_RUNNER'
 
 /**
  * The pnpm invocation a packaged Harness should hand to `runCli({ packageManager })`.

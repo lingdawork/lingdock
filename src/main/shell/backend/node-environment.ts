@@ -15,7 +15,7 @@ export function desktopNodeEnvironment(
     DSH_HOME: dshHome,
     ELECTRON_RUN_AS_NODE: '1',
     ...(bin === undefined ? {} : {
-      DSH_DESKTOP_NODE_EXECUTABLE: executable,
+      LINGDOCK_NODE_EXECUTABLE: executable,
       PATH: `${bin}${delimiter}${environment.PATH ?? ''}`
     })
   }

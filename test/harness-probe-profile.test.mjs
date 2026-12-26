@@ -63,6 +63,6 @@ it.each([
 it.each(['probe-electron-node-runtime.mjs', 'verify-packaged-harness.cjs'])(
   '%s passes its disposable product overlay to the Host after inherited environment', async script => {
     const source = await readFile(resolve('scripts/verify', script), 'utf8')
-    expect(source).toMatch(/env: \{ \.\.\.process\.env,[\s\S]*?DSH_DESKTOP_PATCH_FILE: patchFile/u)
+    expect(source).toMatch(/env: \{ \.\.\.process\.env,[\s\S]*?LINGDOCK_PATCH_FILE: patchFile/u)
   }
 )

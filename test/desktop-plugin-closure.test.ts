@@ -8,14 +8,14 @@ import { patchPath, projectRoot } from './patch-path'
 
 interface Manifest {
   dependencies: Record<string, string>
-  dshDesktopHostPlugins?: unknown
-  build?: { extraMetadata?: { dshDesktopHostPlugins?: unknown } }
+  lingdockHostPlugins?: unknown
+  build?: { extraMetadata?: { lingdockHostPlugins?: unknown } }
 }
 
 const profileConfigTags = [{ tag: 'tag:yaml.org,2002:js', resolve: (value: string) => value }]
 
 async function readProfilePatch(): Promise<{ name?: string; insert?: { name?: string }[] }[]> {
-  return parseYaml(await readFile(path.join(projectRoot, 'build/dsh-desktop.patch.yml'), 'utf8'), {
+  return parseYaml(await readFile(path.join(projectRoot, 'build/lingdock.patch.yml'), 'utf8'), {
     customTags: profileConfigTags
   }) as { name?: string; insert?: { name?: string }[] }[]
 }
@@ -43,10 +43,10 @@ describe('desktop plugin closure', () => {
     const installation = readInstallationPlugins(projectRoot, false)
     if (installation) {
       expect(installation.anchor).toBe(path.join(projectRoot, 'package.json'))
-      expect(manifest.build?.extraMetadata?.dshDesktopHostPlugins).toEqual(manifest.dshDesktopHostPlugins)
+      expect(manifest.build?.extraMetadata?.lingdockHostPlugins).toEqual(manifest.lingdockHostPlugins)
     } else {
-      expect(manifest.dependencies['dsh-desktop-enterprise']).toBeUndefined()
-      expect(upstream).not.toContain('dsh-desktop-enterprise')
+      expect(manifest.dependencies['lingdock-enterprise']).toBeUndefined()
+      expect(upstream).not.toContain('lingdock-enterprise')
     }
     assertClosure(mounted, manifest, installation?.names ?? [], upstream)
     expect(readInstallationPlugins(projectRoot, true)).toBeUndefined()
@@ -89,7 +89,7 @@ describe('desktop plugin closure', () => {
 
   it('accepts a product-only installation plugin without patching Harness and rejects missing anchors/dependencies', async () => {
     const root = await mkdtemp(path.join(tmpdir(), 'desktop-closure-'))
-    const manifest: Manifest = { dependencies: { 'sample-plugin': 'file:packages/sample-plugin' }, dshDesktopHostPlugins: ['sample-plugin'] }
+    const manifest: Manifest = { dependencies: { 'sample-plugin': 'file:packages/sample-plugin' }, lingdockHostPlugins: ['sample-plugin'] }
     try {
       await writeFile(path.join(root, 'package.json'), JSON.stringify(manifest))
       const installation = readInstallationPlugins(root, false)
@@ -100,7 +100,7 @@ describe('desktop plugin closure', () => {
       expect(() => assertClosure(['sample-plugin'], manifest, [], ['sample-plugin'])).not.toThrow()
       expect(readInstallationPlugins(root, true)).toBeUndefined()
       for (const invalid of [['../sample-plugin'], ['sample-plugin/subpath'], 'sample-plugin', [false]]) {
-        await writeFile(path.join(root, 'package.json'), JSON.stringify({ ...manifest, dshDesktopHostPlugins: invalid }))
+        await writeFile(path.join(root, 'package.json'), JSON.stringify({ ...manifest, lingdockHostPlugins: invalid }))
         expect(() => readInstallationPlugins(root, false)).toThrow('bare package names')
       }
       await writeFile(path.join(root, 'package.json'), JSON.stringify({ dependencies: manifest.dependencies }))

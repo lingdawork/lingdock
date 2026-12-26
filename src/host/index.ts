@@ -8,7 +8,7 @@ import { authenticateDesktopHost, enabledPluginIds, pluginOperationHost, quitIns
 import { delimiter, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { registerOfficeEngineResolution } from '../../build/office-engine-resolution.mjs'
-import { HIDE_CONSOLE_BOOTSTRAP_ENV } from 'dsh-desktop-market-installer/windows-hide-console'
+import { HIDE_CONSOLE_BOOTSTRAP_ENV } from 'lingdock-market-installer/windows-hide-console'
 import { formatFatalDiagnostic } from './fatal-diagnostic'
 import { installDesktopQuitInspection, type DesktopQuitInspection } from './quit-inspection'
 export { formatFatalDiagnostic } from './fatal-diagnostic'
@@ -25,7 +25,7 @@ export function packageManagerEnvironment(
 ): Readonly<Record<string, string>> {
   return {
     ELECTRON_RUN_AS_NODE: '1',
-    DSH_DESKTOP_NODE_EXECUTABLE: executable,
+    LINGDOCK_NODE_EXECUTABLE: executable,
     PATH: `${nodeBin}${delimiter}${environment.PATH ?? ''}`,
     ...(environment[HIDE_CONSOLE_BOOTSTRAP_ENV] === undefined
       ? {}
@@ -188,15 +188,15 @@ function sendIpc(message: object, callback?: (error: Error | null) => void): voi
 }
 
 function productPatchFiles(): string[] {
-  const configured = process.env.DSH_DESKTOP_PATCH_FILE
+  const configured = process.env.LINGDOCK_PATCH_FILE
   if (configured === undefined || configured === '') return []
   return [configured]
 }
 
 function profileName(): string {
-  const configured = process.env.DSH_DESKTOP_PROFILE
+  const configured = process.env.LINGDOCK_PROFILE
   if (configured === undefined || configured === '') return 'desktop'
-  if (!PROFILE_NAME.test(configured)) throw new Error('dsh desktop host: DSH_DESKTOP_PROFILE must be a short lowercase name')
+  if (!PROFILE_NAME.test(configured)) throw new Error('dsh desktop host: LINGDOCK_PROFILE must be a short lowercase name')
   return configured
 }
 

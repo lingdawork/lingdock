@@ -1,6 +1,6 @@
 # 插件矩阵
 
-DSH Desktop 是 DeepSeek Harness 的桌面宿主，能力来自插件。本页记录灵搭（lingda-ai）在 Harness 生态里维护的一组开源插件：它们解决的是同一个问题域——**花得清楚、改得回来、出事能查**。
+LingDock 是 DeepSeek Harness 的桌面宿主，能力来自插件。本页记录灵搭（lingda-ai）在 Harness 生态里维护的一组开源插件：它们解决的是同一个问题域——**花得清楚、改得回来、出事能查**。
 
 ## 一览
 
@@ -42,7 +42,7 @@ DSH Desktop 是 DeepSeek Harness 的桌面宿主，能力来自插件。本页�
 
 ## 安装
 
-1. 在 DSH Desktop 的插件中心按包名搜索并安装（包名与仓库同名）。
+1. 在 LingDock 的插件中心按包名搜索并安装（包名与仓库同名）。
 2. 或在本机开发：把插件目录放进 profile 的插件路径后重启 Harness。
 3. 元包同样按包名安装，安装后五个面板同时出现。
 

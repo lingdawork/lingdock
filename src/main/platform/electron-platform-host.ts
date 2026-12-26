@@ -74,7 +74,7 @@ export function createElectronPlatformHost(): PlatformHost {
     },
     logWrite(level, message) {
       const sink = level === 'error' ? console.error : level === 'warn' ? console.warn : console.info
-      sink(`[lingwu] ${message}`)
+      sink(`[lingdock] ${message}`)
     },
 
     async updateCheck() {

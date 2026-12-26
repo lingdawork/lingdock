@@ -2,13 +2,13 @@
 export interface DesktopPlatformRoot {
   dataset: {
     platform?: string
-    dshDesktopWebShortcuts?: string
+    lingdockWebShortcuts?: string
   }
 }
 
 export function applyDesktopPlatform(root: DesktopPlatformRoot, platform: string): void {
   root.dataset.platform = platform
-  delete root.dataset.dshDesktopWebShortcuts
+  delete root.dataset.lingdockWebShortcuts
 }
 
 export function markDesktopPlatform(document: Document, platform: string): void {

@@ -31,7 +31,7 @@ function linuxContext(config, metadata = packageJson) {
   return { appOutDir: root, electronPlatformName: 'linux', packager }
 }
 
-it.each([['production', packageJson.build, 'dsh-desktop'], ['development', devConfig, 'dsh-desktop-dev']])(
+it.each([['production', packageJson.build, 'lingdock'], ['development', devConfig, 'lingdock-dev']])(
   'uses the actual %s Linux builder executableName', (_name, config, executableName) => {
     const context = linuxContext(config)
     expect(context.packager.executableName).toBe(executableName)
@@ -39,7 +39,7 @@ it.each([['production', packageJson.build, 'dsh-desktop'], ['development', devCo
   }
 )
 
-it.each([['production', packageJson.build, 'dsh-desktop'], ['development', devConfig, 'dsh-desktop-dev']])(
+it.each([['production', packageJson.build, 'lingdock'], ['development', devConfig, 'lingdock-dev']])(
   'computes real deb metadata for %s without requiring an invented author email', async (_name, config, packageName) => {
     const { packager } = linuxContext(config)
     let sequence = 0
@@ -66,7 +66,7 @@ it('honors builder naming precedence and the package-name fallback, not the disp
   }
 })
 
-it.each(['DSH Desktop', 'DSH Desktop Dev'])('preserves macOS Helper and Windows exe naming for %s', product => {
+it.each(['LingDock', 'LingDock Dev'])('preserves macOS Helper and Windows exe naming for %s', product => {
   const packager = { appInfo: { productFilename: product }, executableName: 'ignored-linux-name' }
   expect(packagedLayout({ appOutDir: root, electronPlatformName: 'darwin', packager })).toEqual({
     resources: join(root, `${product}.app`, 'Contents', 'Resources'),
@@ -104,7 +104,7 @@ describe.each(['linux', 'darwin', 'win32'])('%s verifier dispatch', platform => 
   it.each(['verify-packaged-harness.cjs', 'verify-packaged-ppt-runtime.cjs', 'verify-office-runtime.cjs'])(
     'runs the packaged executable and propagates failed gate in %s', async file => {
       const context = { appOutDir: root, electronPlatformName: platform,
-        packager: { appInfo: { productFilename: 'DSH Desktop Dev' }, executableName: 'dsh-desktop' } }
+        packager: { appInfo: { productFilename: 'LingDock Dev' }, executableName: 'lingdock' } }
       const { resources, executable } = packagedLayout(context)
       await mkdir(resources, { recursive: true })
       const source = join(root, 'asar-source')

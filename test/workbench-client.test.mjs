@@ -3,7 +3,7 @@ import vm from 'node:vm'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { emptyState } from '../packages/dsh-desktop-workbenches/state.mjs'
+import { emptyState } from '../packages/lingdock-workbenches/state.mjs'
 
 const Service = { tracker: Symbol('service-tracker') }
 let sidebarWide = false
@@ -50,7 +50,7 @@ const clientWindow = { sessionStorage, localStorage: {
 } } }
 
 // Windows checkout may rewrite this file to CRLF; source-contract assertions use LF.
-const code = (await readFile(new URL('../packages/dsh-desktop-workbenches/client.js', import.meta.url), 'utf8')).replace(/\r\n/g, '\n')
+const code = (await readFile(new URL('../packages/lingdock-workbenches/client.js', import.meta.url), 'utf8')).replace(/\r\n/g, '\n')
 let apply, clientInject, Workbenches, Market, submissionAgentPrompt, developmentWorkbenchAgentPrompt, submissionWorkbenchAgentPrompt, copySubmissionPrompt
 vm.runInNewContext(code, {
   window: clientWindow,
@@ -731,7 +731,7 @@ describe('desktop workbench client navigation', () => {
     service.showMarket()
     selectIn(list, 'old')
     service.selectionChanged()
-    expect(sessionStorage.getItem('dsh-desktop-workbenches.market-open.v1')).toBeNull()
+    expect(sessionStorage.getItem('lingdock-workbenches.market-open.v1')).toBeNull()
     expect(service.getSnapshot().marketOpen).toBe(false)
 
     const reloaded = new Workbenches(ctx, request)
@@ -775,7 +775,7 @@ describe('desktop workbench client navigation', () => {
     expect(first.ctx.layout.selectPanel).toHaveBeenLastCalledWith(null)
     expect(first.ctx.uiWorkspace.openSession).not.toHaveBeenCalled()
     expect(currentOf(first.list)).toBe('old')
-    expect(sessionStorage.getItem('dsh-desktop-workbenches.market-open.v1')).toBeNull()
+    expect(sessionStorage.getItem('lingdock-workbenches.market-open.v1')).toBeNull()
     expect(clientWindow.localStorage.getItem('dsh.desktop.repair-navigation.v1')).toBeNull()
     first.service.dispose()
     reloaded.dispose()
@@ -822,7 +822,7 @@ describe('desktop workbench client navigation', () => {
     const first = await fixture(boundState())
     first.service.showMarket()
     await first.service.catalogRefresh
-    expect(sessionStorage.getItem('dsh-desktop-workbenches.market-open.v1')).toBe('true')
+    expect(sessionStorage.getItem('lingdock-workbenches.market-open.v1')).toBe('true')
 
     const reloaded = new Workbenches(first.ctx, first.request)
     // The sidebar icon may briefly mount inactive before the async service load
@@ -837,7 +837,7 @@ describe('desktop workbench client navigation', () => {
     expect(first.ctx.layout.selectPanel).toHaveBeenLastCalledWith('desktop-workbenches')
 
     await reloaded.open('writer')
-    expect(sessionStorage.getItem('dsh-desktop-workbenches.market-open.v1')).toBeNull()
+    expect(sessionStorage.getItem('lingdock-workbenches.market-open.v1')).toBeNull()
     const afterLeaving = new Workbenches(first.ctx, first.request)
     expect(afterLeaving.getSnapshot().marketOpen).toBe(false)
     reloaded.dispose()
@@ -1051,7 +1051,7 @@ describe('desktop workbench client navigation', () => {
   it('keeps the workbench stylesheet when a client effect is retired while slots remain mounted', () => {
     const styles = []
     const testDocument = {
-      querySelector: () => styles.find(style => style.dataset.pluginCss === 'dsh-desktop-workbenches') || null,
+      querySelector: () => styles.find(style => style.dataset.pluginCss === 'lingdock-workbenches') || null,
       createElement: () => ({ dataset: {}, textContent: '', remove() { styles.splice(styles.indexOf(this), 1) } }),
       head: { appendChild: style => styles.push(style) }
     }
@@ -1064,7 +1064,7 @@ describe('desktop workbench client navigation', () => {
     const cleanup = styleEffect()
     cleanup?.()
     expect(styles).toHaveLength(1)
-    expect(styles[0].dataset.plugin).toBe('dsh-desktop-workbenches')
+    expect(styles[0].dataset.plugin).toBe('lingdock-workbenches')
     expect(styles[0].textContent).toContain('.dshWbWorkbenchHome')
     expect(styles[0].textContent).toContain('min-height:0;flex:1 1 0')
     expect(styles[0].textContent).toContain('-webkit-line-clamp:3')
@@ -1072,11 +1072,11 @@ describe('desktop workbench client navigation', () => {
     expect(styles).toHaveLength(1)
     styles[0].dataset.plugin = 'another-plugin'
     styleEffect()
-    expect(styles[0].dataset.plugin).toBe('dsh-desktop-workbenches')
+    expect(styles[0].dataset.plugin).toBe('lingdock-workbenches')
     styles[0].remove()
     styleEffect()
     expect(styles).toHaveLength(1)
-    expect(styles[0].dataset.plugin).toBe('dsh-desktop-workbenches')
+    expect(styles[0].dataset.plugin).toBe('lingdock-workbenches')
   })
 
   it('restores workbench styles after head changes without a React rerender and stops observing on disposal', async () => {
@@ -1089,7 +1089,7 @@ describe('desktop workbench client navigation', () => {
     let styleEffect
     applyLocal({ effect: (callback, label) => { if (label === 'workbenches: styles') styleEffect = callback }, slots: { inject: () => {} } })
     const cleanup = styleEffect()
-    const selector = 'style[data-plugin-css="dsh-desktop-workbenches"]'
+    const selector = 'style[data-plugin-css="lingdock-workbenches"]'
     expect(dom.window.document.querySelectorAll(selector)).toHaveLength(1)
 
     dom.window.document.querySelector(selector).remove()
@@ -1223,7 +1223,7 @@ describe('desktop workbench client navigation', () => {
     expect(development).toContain('安装成功不能表述为全部验收通过')
     expect(development).toContain('不要声称已加载')
     // Prompts give the website as the one link; the bundled copies are for offline reading.
-    expect(development).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md')
+    expect(development).toContain('https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.zh.md')
     expect(development).not.toContain('/api/desktop-workbenches/')
     expect(development).toContain('不需要处理市场投稿或发布')
     expect(development).not.toContain('lingda-aient/awesome-dsh-workbench')
@@ -1237,9 +1237,9 @@ describe('desktop workbench client navigation', () => {
     const submission = submissionWorkbenchAgentPrompt()
     expect(submission).toContain('这条通用指令不代表这些前提已经完成')
     expect(submission).toContain('不要凭空声称已验证或直接提交')
-    expect(submission).not.toContain('我的 DSH Desktop 工作台已经做好，也装到本机验证过了')
+    expect(submission).not.toContain('我的 LingDock 工作台已经做好，也装到本机验证过了')
     expect(submission).toContain('工作台市场验收规范')
-    expect(submission).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.zh.md')
+    expect(submission).toContain('https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.zh.md')
     expect(submission).not.toContain('/api/desktop-workbenches/')
     expect(submission).toContain('catalog/README.md')
     expect(submission).toContain('data/workbenches/<owner>__<repo>.yml')
@@ -1276,7 +1276,7 @@ describe('desktop workbench client navigation', () => {
 
   it('provides English Agent prompts and English documentation URLs in English mode', () => {
     const development = developmentWorkbenchAgentPrompt(true)
-    expect(development).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md')
+    expect(development).toContain('https://github.com/lingdawork/lingdock/blob/main/docs/workbench-standard.en.md')
     expect(development).toContain('What would you like to call this workbench?')
     expect(development).toContain('Ask only one necessary question at a time')
     expect(development).toContain('a provisional name is fine')
@@ -1287,7 +1287,7 @@ describe('desktop workbench client navigation', () => {
     expect(development).toContain('wait for my answer')
     expect(development).not.toContain('工作台开发规范')
     const submission = submissionWorkbenchAgentPrompt({ english: true, category: { id: 'other', name: '其他', names: { en: 'Other' } }, suggestion: 'Legal' })
-    expect(submission).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md')
+    expect(submission).toContain('https://github.com/lingdawork/lingdock/blob/main/docs/workbench-market-acceptance.en.md')
     expect(submission).toContain('category to other (Other)')
     expect(submission).toContain('suggest a new category: Legal')
     expect(submission).toContain('description.zh')

@@ -64,10 +64,10 @@ describe('private Desktop authentication receipt', () => {
 
 describe('Desktop cookie verifier', () => {
   it('accepts the private cookie and rejects token and duplicate cookie admission', () => {
-    expect(acceptsDesktopCookie('other=x; dsh-desktop-session=' + secret, secret)).toBe(true)
-    for (const cookie of [undefined, '', 'dsh-token=' + secret, 'dsh-desktop-session=wrong',
-      'dsh-desktop-session=' + secret + '; dsh-desktop-session=' + secret,
-      'dsh-desktop-session=' + randomBytes(32).toString('base64url')]) {
+    expect(acceptsDesktopCookie('other=x; lingdock-session=' + secret, secret)).toBe(true)
+    for (const cookie of [undefined, '', 'dsh-token=' + secret, 'lingdock-session=wrong',
+      'lingdock-session=' + secret + '; lingdock-session=' + secret,
+      'lingdock-session=' + randomBytes(32).toString('base64url')]) {
       expect(acceptsDesktopCookie(cookie, secret)).toBe(false)
     }
   })
