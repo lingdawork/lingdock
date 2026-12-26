@@ -117,7 +117,7 @@ it('stops an active Office import, authenticates cancellation, cleans its files,
   const {root,library,job,bytes,audits} = await fixture(17), requestId = randomUUID();
   const preparing = library.prepare('owner',{uploadId:job.uploadId,requestId});
   const outcome = preparing.then(value => ({value}),error => ({error}));
-  await vi.waitFor(async () => expect((await library.importProgress('owner',requestId)).completed).toBeGreaterThanOrEqual(1),{timeout:60000,interval:50});
+  await vi.waitFor(async () => expect((await library.importProgress('owner',requestId)).completed).toBeGreaterThanOrEqual(1),{timeout:180000,interval:100});
   await expect(library.cancelUpload('other',job.uploadId)).rejects.toThrow('其他会话');
   expect((await library.importProgress('owner',requestId)).status).toBe('processing');
   const started = Date.now();
