@@ -6,9 +6,9 @@
 
 | 项 | 值 |
 |---|---|
-| 运行时依赖 | `@deepseek-ai/dsh` `0.2.3-alpha.3`（`package.json` 锁定） |
-| 桌面壳与 Host 入口移植基线 | 仓库 `deepseek-ai/deepseek-harness`，tag `dsh-v0.2.2-rc.5`，提交 `9c2670d3bce5275e0d1610272958121af87787bb` |
-| 选择性接入的 P1 模块 | tag `dsh-v0.2.3-alpha.3`，提交 `841f76d3c51966375ebed9b25512ebce4ac02079`（私有认证、退出确认、有界诊断） |
+| 运行时依赖 | `@deepseek-ai/dsh` `0.3.0-rc.3`（`package.json` 锁定） |
+| 桌面壳与 Host 入口移植基线 | 仓库 `deepseek-ai/deepseek-harness`，运行时 `dsh-v0.3.0-rc.3` |
+| 选择性接入的模块 | 随运行时 `dsh-v0.3.0-rc.3` 接入（私有认证、退出确认、有界诊断） |
 | 逐模块对应关系与有意差异 | 仓库根 `upstream-baseline.json`（`modules` 40 项、`skipped` 35 项） |
 | 桌面壳上游 | 仓库 `dataelement/lingdock`（MIT），版权行保留在仓库根 `LICENSE` |
 
@@ -16,7 +16,7 @@
 
 | 组件 | 版本 | 许可 | 分发方式 | 我们的义务 |
 |---|---|---|---|---|
-| DeepSeek Harness 运行时与移植壳 | `0.2.3-alpha.3` / 基线 `0.2.2-rc.5` | MIT | 打进安装包 | 保留版权与许可全文（见下节） |
+| DeepSeek Harness 运行时与移植壳 | `0.3.0-rc.3` | MIT | 打进安装包 | 保留版权与许可全文（见下节） |
 | 上游桌面壳（DataElement） | 基线同上 | MIT | 打进安装包 | 保留 `LICENSE` 中的原始版权行 |
 | `@deepseek-ai/libreoffice-kit`（Office 引擎绑定） | 上游 `0.2.3` 系列 | **MPL-2.0** | 打进安装包（`dsoffice` / wasm 资产） | 修改过的 MPL 文件需公开源码；本仓库 `patches/@deepseek-ai+libreoffice-kit+0.2.3.patch` 即该修改的公开来源 |
 | LibreOffice 组件（Office 运行时主运行时） | 由 `office-runtime/lock.json` 锁定 | MPL-2.0 / LGPLv3 | 打进安装包 | 保留许可与源码获取方式；LGPL 部分需保持可替换（动态链接） |
