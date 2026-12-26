@@ -135,6 +135,7 @@ describe('registry metadata without system npm or node on PATH', () => {
   // HTTP responses, so a change in the adapter's error contract is observable.
   const askRegistries = async () => {
     const manager = Object.assign(Object.create(PluginManager.prototype), {
+    metas: new Map(),
       profile: { dir: directory, packageManager: {
         command: process.execPath, args: [runner, pnpm], env: environment
       } },

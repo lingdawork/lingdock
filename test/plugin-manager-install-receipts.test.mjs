@@ -7,6 +7,7 @@ function fixture() {
   let finish
   const transaction = new Promise(resolve => { finish = resolve })
   const manager = Object.assign(Object.create(PluginManager.prototype), {
+    metas: new Map(),
     installs: new Map(),
     change: vi.fn(() => transaction),
     ownerContext: { emit: vi.fn() }

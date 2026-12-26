@@ -35,6 +35,10 @@ vi.mock('../src/main/desktop-service/service', () => ({
   }
 }))
 
+vi.mock('../src/shared/desktop-platform', () => ({
+  desktopPlatformAdapter: () => ({ officialUpdates: true, officialDiagnostics: false })
+}))
+
 vi.mock('../src/main/desktop-service/diagnostics', () => ({
   attachDiagnostics: () => { harness.attached += 1 }
 }))

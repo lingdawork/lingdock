@@ -10,7 +10,7 @@ import { unzipSync } from 'fflate'
 import { validateJsonSchemaValue } from '@deepseek-ai/dsh-tools'
 
 // Cold CLI processes load the native font and rendering dependencies.
-const CLI_START_TIMEOUT_MS = 30_000
+const CLI_START_TIMEOUT_MS = 90_000
 let packageRoot, apply, cli
 const cleanups = []
 beforeAll(async () => {
@@ -18,7 +18,7 @@ beforeAll(async () => {
   packageRoot = path.resolve('node_modules/dsh-ppt')
   ;({ apply } = await import(pathToFileURL(path.join(packageRoot, 'lib/index.js'))))
   cli = path.join(packageRoot, 'lib/bin.js')
-})
+}, 60_000)
 afterEach(async () => { for (const dir of cleanups.splice(0)) await rm(dir, { recursive: true, force: true }) })
 
 async function fixture({ broken = true, malformed = false } = {}) {

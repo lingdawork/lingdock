@@ -251,7 +251,8 @@ it('prevents duplicate installs and lets the user cancel an active task', async 
 })
 it.each(['unknown', 'querying'])('cancels the original active manager task after disconnect in %s', async phase => {
   const ui = await mount('en')
-  const manager = Object.assign(Object.create(PluginManager.prototype), { installs: new Map(), ownerContext: { emit: vi.fn() } })
+  const manager = Object.assign(Object.create(PluginManager.prototype), {
+    metas: new Map(), installs: new Map(), ownerContext: { emit: vi.fn() } })
   let finish
   const outcome = new Promise(resolve => { finish = resolve })
   const abort = new AbortController()
@@ -391,6 +392,7 @@ it('queries an uncertain result without installing the package a second time', a
 it('recovers the actual manager terminal receipt after transport loses the final reply', async () => {
   const ui = await mount('en')
   const manager = Object.assign(Object.create(PluginManager.prototype), {
+    metas: new Map(),
     installs: new Map(),
     ownerContext: { emit: vi.fn() },
     change: vi.fn(async () => ({ application: 'applied', bundle: 'shared-workbench', version: '1.0.0' }))

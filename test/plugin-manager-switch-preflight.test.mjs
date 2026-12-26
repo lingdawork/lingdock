@@ -33,6 +33,7 @@ async function fixture({ selected = false, patch = '[]\n' } = {}) {
     dshHome: home, nodeExecutablePath: process.execPath, pnpmEntryPath: 'unused'
   }) }
   const manager = Object.assign(Object.create(PluginManager.prototype), {
+    metas: new Map(),
     profile: { dir, name: 'web', installAnchor: resolve('node_modules/@deepseek-ai/dsh/package.json') },
     ownerContext: { get: name => name === 'profileBundlePackageBackend' ? backend : undefined, emit: vi.fn(), parallel: vi.fn(async () => {}) },
     abort: new AbortController(),

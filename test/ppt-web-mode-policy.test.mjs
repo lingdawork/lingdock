@@ -76,7 +76,7 @@ it('rejects mismatched assembly identities and ignores agentless assemblies', as
 it('routes the real alpha Office skill without disabling Word/Excel or its scoped document tools', async () => {
   const runtime = await policyRuntime(cleanups), { root } = runtime
   await root.plugin(await import('@deepseek-ai/dsh-skill-office'), {})
-  root.provide('workingDirectory', { ensure: async () => process.cwd() })
+  root.provide('workingDirectory', { ensure: async () => process.cwd(), host: () => undefined })
   root.provide('fs', {})
   await root.plugin(await import('@deepseek-ai/dsh-tool-skill'), {})
   await root.plugin(await import('@deepseek-ai/dsh-tool-document'), {})
@@ -96,7 +96,7 @@ it('routes the real alpha Office skill without disabling Word/Excel or its scope
     expect(visible.invocation.modelInvocable).toBe(true)
     if (agent !== ppt) expect((await root.skills.get('office', { scope: agent })).content).toBe(source.content)
     const loaded = await root.tools.execute({ agent, signal: new AbortController().signal, calls: [{ type: 'tool-call', id: 'office-' + agent.id, name: 'skill', arguments: JSON.stringify({ name: 'office' }) }] })
-    expect(loaded.results[0].result.isError).toBeFalsy()
+    expect(loaded.results[0].result.isError, JSON.stringify(loaded.results[0].result)).toBeFalsy()
     for (const name of ['document_render', 'document_convert', 'document_recalculate']) expect(root.tools.get(name, agent)?.name).toBe(name)
     if (agent === ppt) expect(root.tools.get('document_render', word)).toBeUndefined()
   }

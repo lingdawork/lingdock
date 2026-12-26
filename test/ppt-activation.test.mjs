@@ -7,7 +7,9 @@ import { Context } from '@deepseek-ai/cordis'
 import { agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { createScope } from '@deepseek-ai/dsh-scope'
-import { Session, SessionId, SessionStore } from '@deepseek-ai/dsh-session'
+import { SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
+import { PersistedSessionDataService as SessionDataService } from '@deepseek-ai/dsh-session-data-persisted'
 import { SessionProjectionRegistry } from '@deepseek-ai/dsh-session-projection'
 import { SkillRegistry, isModelInvocable, isUserInvocable } from '@deepseek-ai/dsh-skill'
 import { apply as registerSkillTools } from '@deepseek-ai/dsh-tool-skill'
@@ -26,6 +28,7 @@ async function fixture(existingRoot) {
   if (!existingRoot) cleanups.push(() => rm(root, { recursive: true, force: true }))
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   cleanups.push(() => ctx.fiber.dispose())
   const prompt = ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'Default persona.' })
@@ -68,7 +71,7 @@ async function fixture(existingRoot) {
   cleanups.push(() => plugin.dispose())
 
   async function agent({ id = randomUUID(), seed, complete = false } = {}) {
-    const instance = { id, session: Session.create(SessionId(id), seed) }
+    const data = await ctx.sessionData.create({ version: SESSION_FORMAT_VERSION, id: SessionId(id), createdAt: Date.now(), isSeeded: false }); const instance = { id, session: Session.fromData(data, { mode: 'create' }) }
     const scope = createScope(ctx, instance)
     instance.ctx = scope.ctx
     cleanups.push(() => scope.dispose())

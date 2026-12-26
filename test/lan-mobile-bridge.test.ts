@@ -15,7 +15,9 @@ import {
 
 vi.mock('node:os', async importOriginal => {
   const actual = await importOriginal<typeof import('node:os')>()
-  return { ...actual, networkInterfaces: vi.fn(actual.networkInterfaces) }
+  return { ...actual, networkInterfaces: vi.fn(() => ({
+    en0: [{ address: '192.168.1.8', netmask: '255.255.255.0', family: 'IPv4', mac: '00:00:00:00:00:00', internal: false, cidr: '192.168.1.8/24' }]
+  })) }
 })
 
 const bridges: LanMobileBridge[] = []

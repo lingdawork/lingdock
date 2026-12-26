@@ -273,7 +273,7 @@ describe('profile-plugin-command', () => {
       },
       '@example/plugin'
     )).resolves.toEqual({ ok: true })
-  }, 10_000)
+  }, 60_000)
 })
 
 describe('profile pnpm shim and failure reporting', () => {

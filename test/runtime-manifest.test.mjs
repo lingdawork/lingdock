@@ -201,7 +201,7 @@ it('validates schema, duplicates, hashes and targets before comparing bytes', ()
   expect(() => parseManifest({ ...descriptor, schemaVersion: 2 })).toThrow('Invalid runtime descriptor')
   expect(() => parseManifest({ ...descriptor, files: [...descriptor.files, descriptor.files[0]] })).toThrow('Duplicate')
   expect(() => parseManifest({ ...descriptor, files: [{ ...descriptor.files[0], sha256: 7 }] })).toThrow('Invalid runtime file')
-  expect(() => verifyRuntimeManifest(resources, policy, { platform: 'linux', arch: 'x64' }, descriptor)).toThrow('target or stage')
+  expect(() => verifyRuntimeManifest(resources, policy, { platform: target.platform === 'linux' ? 'darwin' : 'linux', arch: 'x64' }, descriptor)).toThrow('target or stage')
 })
 it.skipIf(process.platform === 'win32')('allows only named internal Python aliases and records their target and executable state', async () => {
   await put(join(resources, 'python/bin/python3.12'), 'python fixture')

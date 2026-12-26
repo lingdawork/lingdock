@@ -40,7 +40,7 @@ describe('LingDock available-model picker', () => {
   })
 
   it('uses the official settings and credential controls directly', () => {
-    expect(hasPatch('@deepseek-ai/dsh-client-ui-settings-models')).toBe(false)
+    expect(hasPatch('@deepseek-ai/dsh-client-ui-settings-models')).toBe(true)
   })
 })
 

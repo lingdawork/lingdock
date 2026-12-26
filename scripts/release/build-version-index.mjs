@@ -60,7 +60,7 @@ export function buildVersionIndex(archiveDirNames, previous = { versions: [] }) 
     .map((version) => existing.get(version) ?? ({
       version,
       tag: `v${version}`,
-      archiveUrl: `https://dshdesktop.com/updates/archive/${version}/`
+      archiveUrl: `https://github.com/lingdawork/lingdock/releases/latest/download/archive/${version}/`
     }))
   return { ...previous, generatedAt: new Date().toISOString(), versions }
 }

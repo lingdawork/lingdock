@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process'
+import { execFile, spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -9,6 +9,7 @@ import { afterEach, expect, it } from 'vitest'
 const require = createRequire(import.meta.url)
 const { confinedRuntime } = require('../scripts/office-runtime/probe.cjs')
 const exec = promisify(execFile)
+const hasBwrap = process.platform === 'linux' && spawnSync('bwrap', ['--version'], { stdio: 'ignore' }).status === 0
 const temporary = []
 const root = resolve(import.meta.dirname, '..')
 async function scratch() {
@@ -34,7 +35,7 @@ it('resolves only the confined runtime alias, preserving installation resource p
   await expect(confinedRuntime(await scratch())).rejects.toMatchObject({ code: 'ENOENT' })
 })
 
-it.runIf(process.platform === 'linux')('executes physical bundled Python under bwrap without exposing host temporary files or widening writes', async () => {
+it.runIf(process.platform === 'linux' && hasBwrap)('executes physical bundled Python under bwrap without exposing host temporary files or widening writes', async () => {
   const resources = await scratch()
   const workspace = await scratch()
   const runtime = join(root, '.build/office-runtime')

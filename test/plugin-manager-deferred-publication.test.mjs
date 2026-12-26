@@ -62,6 +62,7 @@ async function fixture({ installed = true, restartRequired = installed, replaced
   }
   // Exercise the actual manager transaction, file snapshots, selection, patch composition and HMR boundary.
   const manager = Object.assign(Object.create(PluginManager.prototype), {
+    metas: new Map(),
     profile: { dir, name: 'web', startedBundles: [], installAnchor: resolve('node_modules/@deepseek-ai/dsh/package.json') },
     ownerContext: { get: name => name === 'profileBundlePackageBackend' ? backend : name === 'hmr' ? hmr : undefined, emit: vi.fn(), parallel: vi.fn(async () => {}) },
     abort: new AbortController(), installs: new Map(), installedFrom: new Map(), packageOperations: new Set(),
