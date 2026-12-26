@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
-  "author": "lingda-ai",
+  "author": "lingdawork",
   "license": "MIT",
   "allowScripts": {
     "esbuild@0.25.12": true,
@@ -567,7 +567,7 @@
         }
       ],
       "executableName": "lingdock",
-      "maintainer": "lingda-ai",
+      "maintainer": "lingdawork",
       "icon": "build/app-icon.png",
       "category": "Utility",
       "artifactName": "lingdock-linux-${arch}-${version}.${ext}"

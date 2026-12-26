@@ -49,7 +49,7 @@ it.each([['production', packageJson.build, 'lingdock'], ['development', devConfi
     // so their failures cannot escape as unhandled background rejections.
     await target.scriptFiles
     expect(await target.computeFpmMetaInfoOptions()).toEqual({
-      name: packageName, maintainer: 'lingda-ai', vendor: 'lingda-ai', url: packageJson.homepage
+      name: packageName, maintainer: 'lingdawork', vendor: 'lingdawork', url: packageJson.homepage
     })
     delete target.options.maintainer
     await expect(target.computeFpmMetaInfoOptions()).rejects.toThrow('email')

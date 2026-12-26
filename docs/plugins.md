@@ -1,6 +1,6 @@
 # 插件矩阵
 
-LingDock 是 DeepSeek Harness 的桌面宿主，能力来自插件。本页记录灵搭（lingda-ai）在 Harness 生态里维护的一组开源插件：它们解决的是同一个问题域——**花得清楚、改得回来、出事能查**。
+LingDock 是 DeepSeek Harness 的桌面宿主，能力来自插件。本页记录灵搭（LingDaAi）在 Harness 生态里维护的一组开源插件：它们解决的是同一个问题域——**花得清楚、改得回来、出事能查**。
 
 ## 一览
 
@@ -57,14 +57,14 @@ LingDock 是 DeepSeek Harness 的桌面宿主，能力来自插件。本页记�
 
 ## 仓库
 
-- `https://github.com/lingda-ai/dsh-plugin-skyport`
-- `https://github.com/lingda-ai/dsh-plugin-ledger`
-- `https://github.com/lingda-ai/dsh-plugin-quota`
-- `https://github.com/lingda-ai/dsh-plugin-replay`
-- `https://github.com/lingda-ai/dsh-plugin-vault`
-- `https://github.com/lingda-ai/dsh-plugin-tower`
-- `https://github.com/lingda-ai/dsh-plugin-hublink`
-- `https://github.com/lingda-ai/dsh-plugin-skyport-kit`
+- `https://github.com/lingdawork/dsh-plugin-skyport`
+- `https://github.com/lingdawork/dsh-plugin-ledger`
+- `https://github.com/lingdawork/dsh-plugin-quota`
+- `https://github.com/lingdawork/dsh-plugin-replay`
+- `https://github.com/lingdawork/dsh-plugin-vault`
+- `https://github.com/lingdawork/dsh-plugin-tower`
+- `https://github.com/lingdawork/dsh-plugin-hublink`
+- `https://github.com/lingdawork/dsh-plugin-skyport-kit`
 
 ## 许可
 
