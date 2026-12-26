@@ -38,15 +38,14 @@ index b4131a6..40c4cb9 100644
  /** Options for {@link runProfile}. */
  export interface RunProfileOptions {
 diff --git a/node_modules/@deepseek-ai/dsh/package.json b/node_modules/@deepseek-ai/dsh/package.json
-index bc5bba4..34aec5f 100644
 --- a/node_modules/@deepseek-ai/dsh/package.json
 +++ b/node_modules/@deepseek-ai/dsh/package.json
-@@ -121,6 +121,19 @@
-     "@deepseek-ai/dsh-client-ui-connectors": "0.2.3-alpha.3",
-     "@deepseek-ai/dsh-office-frame-forwarding-bundle": "0.2.3-alpha.3"
+@@ -123,6 +123,19 @@
+     "@deepseek-ai/dsh-session-auto-resume": "0.3.0-rc.3",
+     "@deepseek-ai/dsh-client-ui-exec-host": "0.3.0-rc.3"
    },
 +  "optionalDependencies": {
-+    "@deepseek-ai/dsh-deepseek-account": "0.2.3-alpha.3",
++    "@deepseek-ai/dsh-deepseek-account": "0.3.0-rc.3",
 +    "dsh-ppt-composer": "0.1.1-rc.2",
 +    "lingdock-client-ui": "0.1.0",
 +    "lingdock-hmr-fallback": "0.1.0",
@@ -59,5 +58,5 @@ index bc5bba4..34aec5f 100644
 +    "lingdock-office": "0.1.0"
 +  },
    "devDependencies": {
-     "@deepseek-ai/dsh-brand": "0.2.3-alpha.3",
-     "@deepseek-ai/dsh-skill-badge": "0.2.3-alpha.3",
+     "@deepseek-ai/dsh-brand": "0.3.0-rc.3",
+     "@deepseek-ai/dsh-skill-badge": "0.3.0-rc.3",

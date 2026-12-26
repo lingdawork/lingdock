@@ -31,8 +31,9 @@ describe('Desktop account UI composition', () => {
       const patch = await writeDesktopProductPatch(home)
       const base = loadOverlayPatches('test', join(root, 'node_modules/@deepseek-ai/dsh-base/cordis.patch.yml'))
       const web = loadOverlayPatches('test', join(root, 'node_modules/@deepseek-ai/dsh-web-app/cordis.patch.yml'))
+      const bundle = loadOverlayPatches('test', join(root, 'packages/lingdock-bundle/cordis.patch.yml'))
       const shell = loadOverlayPatches('test', patch)
-      const entries = composeEntries([base, web, shell])
+      const entries = composeEntries([base, web, bundle, shell])
       expect(entries.find((entry) => entry.id === 'ui-settings-account')?.disabled).toBe(true)
       expect(entries.find((entry) => entry.id === 'ui-account-notifications')?.disabled).toBe(true)
       expect(entries.find((entry) => entry.id === 'deepseek-account')?.config).toMatchObject({ desktopPlatform: null })
@@ -59,12 +60,12 @@ describe('Desktop account UI composition', () => {
         config: { root: { __jsExpr: "dshHomePath('kimi-ppt')" } }
       })
       const safePatch = await writeDesktopProductPatch(home, 'safe')
-      const safeEntries = composeEntries([base, web, loadOverlayPatches('test', safePatch)])
+      const safeEntries = composeEntries([base, web, bundle, loadOverlayPatches('test', safePatch)])
       expect(safeEntries.find((entry) => entry.id === 'ui-account-notifications')?.disabled).toBe(true)
-      expect(safeEntries.find((entry) => entry.id === 'lingdock-workbenches')).toBeUndefined()
-      expect(safeEntries.find((entry) => entry.id === 'lingdock-market-installer')).toBeUndefined()
-      expect(safeEntries.find((entry) => entry.id === 'lingdock-office')).toBeUndefined()
-      expect(safeEntries.find((entry) => entry.id === 'dsh-ppt-composer')).toBeUndefined()
+      expect(safeEntries.find((entry) => entry.id === 'lingdock-client-ui')?.disabled).not.toBe(true)
+      for (const id of ['lingdock-workbenches', 'lingdock-market-installer', 'lingdock-office', 'dsh-ppt-composer']) {
+        expect(safeEntries.find((entry) => entry.id === id)?.disabled).toBe(true)
+      }
       for (const name of ['@deepseek-ai/dsh-client-ui-settings-general', '@deepseek-ai/dsh-client-ui-settings-models']) {
         expect(entries.filter((entry) => entry.name === name && !entry.disabled)).toHaveLength(1)
       }
