@@ -14,6 +14,7 @@ export interface DesktopBootDocument {
   readonly frontendRoot: string
   readonly hostUrl?: string
   readonly cookie?: string
+  readonly injections?: readonly unknown[]
 }
 
 /**
@@ -64,7 +65,7 @@ export class DesktopBootSession {
   documentTarget(frontendRoot: string): DesktopBootDocument {
     const ready = this.published
     if (ready === undefined || ready.cookie.length === 0) return { frontendRoot }
-    return { frontendRoot, hostUrl: ready.url, cookie: ready.cookie }
+    return { frontendRoot, hostUrl: ready.url, cookie: ready.cookie, injections: ready.injections }
   }
 }
 

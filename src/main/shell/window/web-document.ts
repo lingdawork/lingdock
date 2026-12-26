@@ -12,7 +12,56 @@ const MIME: Readonly<Record<string, string>> = {
   '.ico': 'image/x-icon'
 }
 
-const BOOT = '<script>globalThis.__DSH_BOOT_READY__ = Promise.withResolvers()</script>'
+const READY_MARKUP = '<script>(globalThis.__DSH_BOOT_READY__ ??= Promise.withResolvers()).resolve()<\/script>'
+
+function escapeHtmlAttribute(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+function renderInjectionRow(row: unknown): { placement: 'head' | 'body', markup: string } | undefined {
+  if (typeof row !== 'object' || row === null || !('kind' in row)) return undefined
+  const record = row as Record<string, unknown>
+  switch (record.kind) {
+    case 'global': {
+      const name = JSON.stringify(record.name).replaceAll('<', '\\u003c')
+      const value = record.value === undefined ? 'undefined' : JSON.stringify(record.value).replaceAll('<', '\\u003c')
+      return { placement: 'head', markup: `<script>globalThis[${name}] = ${value}<\/script>` }
+    }
+    case 'script':
+      return { placement: record.placement === 'body' ? 'body' : 'head', markup: `<script>${String(record.text)}<\/script>` }
+    case 'script-src':
+      return { placement: record.placement === 'body' ? 'body' : 'head', markup: `<script src="${escapeHtmlAttribute(String(record.src))}"><\/script>` }
+    case 'script-preload':
+      return { placement: 'head', markup: `<link rel="preload" as="script" href="${escapeHtmlAttribute(String(record.src))}">` }
+    case 'style':
+      return { placement: 'head', markup: `<style>${String(record.text)}</style>` }
+    case 'html':
+      return { placement: record.placement === 'body' ? 'body' : 'head', markup: String(record.html) }
+    default:
+      return undefined
+  }
+}
+
+/** Render Host boot injection rows into the application index document before its scripts run. */
+export function renderIndexInjections(html: string, rows: readonly unknown[]): string {
+  let head = ''
+  let body = ''
+  for (const row of rows) {
+    const rendered = renderInjectionRow(row)
+    if (rendered === undefined) continue
+    if (rendered.placement === 'head') head += rendered.markup
+    else body += rendered.markup
+  }
+  body += READY_MARKUP
+  let out = html
+  if (head !== '') {
+    const open = /<head(?:\s[^>]*)?>/i.exec(out)
+    out = open === null ? `${head}${out}` : `${out.slice(0, open.index + open[0].length)}${head}${out.slice(open.index + open[0].length)}`
+  }
+  const bodyOpen = /<body(?:\s[^>]*)?>/i.exec(out)
+  out = bodyOpen === null ? `${out}${body}` : `${out.slice(0, bodyOpen.index + bodyOpen[0].length)}${body}${out.slice(bodyOpen.index + bodyOpen[0].length)}`
+  return out
+}
 
 const WITHHELD_RESPONSE_HEADERS = [
   'set-cookie',
@@ -35,13 +84,14 @@ export interface AppDocumentTarget {
   frontendRoot: string
   hostUrl?: string
   cookie?: string
+  injections?: readonly unknown[]
 }
 
 /** Serve a static app document, or refuse to proxy until the shell holds a Host cookie. */
 export function dispatchAppDocument(request: Request, target: AppDocumentTarget): Promise<Response> {
   const url = new URL(request.url)
   if (url.hostname !== 'app') return Promise.resolve(new Response(null, { status: 404 }))
-  if (STATIC_DOCUMENT.test(url.pathname)) return serveWebDocument(request, target.frontendRoot)
+  if (STATIC_DOCUMENT.test(url.pathname)) return serveWebDocument(request, target.frontendRoot, target.injections)
   if (target.hostUrl === undefined || target.cookie === undefined || target.cookie.length === 0) {
     return Promise.resolve(new Response(null, { status: 503 }))
   }
@@ -49,7 +99,7 @@ export function dispatchAppDocument(request: Request, target: AppDocumentTarget)
 }
 
 /** Read one application-owned static file. The index waits for Host injections. */
-export async function serveWebDocument(request: Request, root: string): Promise<Response> {
+export async function serveWebDocument(request: Request, root: string, injections: readonly unknown[] = []): Promise<Response> {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405 })
   const url = new URL(request.url)
   const relativePath = documentPath(url.pathname)
@@ -65,7 +115,7 @@ export async function serveWebDocument(request: Request, root: string): Promise<
     throw error
   }
   const content = relativePath === 'index.html'
-    ? body.toString().replace('<head>', `<head>${BOOT}`)
+    ? renderIndexInjections(body.toString(), injections)
     : new Uint8Array(body)
   return new Response(request.method === 'HEAD' ? null : content, {
     headers: { 'content-type': MIME[extname(target)] ?? 'application/octet-stream' }
