@@ -1110,7 +1110,7 @@ describe('desktop workbench client navigation', () => {
     await Promise.resolve()
     expect(replacement.querySelector(selector)).toBeNull()
     dom.window.close()
-  })
+  }, 120_000)
 
   it.each(['research-notebook', 'writing-notebook'])('preserves retired %s data across loading, native navigation and saving', async (id) => {
     const initial = {

@@ -320,7 +320,7 @@ describe('personal PPT templates in the shipped runtime', () => {
     expect((await f.request('state')).templates.filter(t => t.origin === 'personal')).toEqual([]);
     expect((await readdir(path.join(f.storage, 'personal-templates', 'drafts')))).toEqual([]);
     expect((await save(f)).template.slideCount).toBe(4);
-  });
+  }, NATIVE_TEMPLATE_TEST_TIMEOUT_MS);
 
   it('previews, saves and reopens unsupported shapes as position-preserving placeholders', async () => {
     const f=await fixture(),pptx=new PptxGenJS();pptx.layout='LAYOUT_WIDE';

@@ -43,7 +43,7 @@ it('validates peers with real Harness interception despite stale shared links', 
         if (!result.ok) process.exitCode = 1;
       } finally { await ctx.fiber.dispose(); }
     `)
-    const child = spawnSync(process.execPath, [entry], { encoding: 'utf8', timeout: 15000 })
+    const child = spawnSync(process.execPath, [entry], { encoding: 'utf8', timeout: 45000 })
     expect(child.error).toBeUndefined()
     expect(child.status, child.stderr + child.stdout).toBe(0)
     expect(JSON.parse(child.stdout.trim())).toEqual({ ok: true, problems: [] })

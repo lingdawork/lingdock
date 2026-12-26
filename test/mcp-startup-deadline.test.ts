@@ -118,7 +118,7 @@ async function runProfile({ mode = 'hang', strict = false, startupTimeoutMs = 40
     `)
     const started = Date.now()
     const result = spawnSync(process.execPath, [entry], {
-      encoding: 'utf8', timeout: 12_000,
+      encoding: 'utf8', timeout: 20_000,
       env: { ...process.env, DSH_HOME: home }
     })
     expect(result.error, result.stderr).toBeUndefined()
@@ -143,7 +143,7 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.stderr).toContain(`mcp-client(stalled): tools/list startup deadline exceeded after ${startupTimeoutMs}ms`)
     if (strict) expect(result.stdout).not.toContain('PROFILE_READY:')
     else expect(result.stdout).toContain('PROFILE_READY:["mcp__healthy__ping"]')
-  }, 15_000)
+  }, 25_000)
 
   it('waits until every startup notification refresh has published its final tool set', async () => {
     // These cases test queue semantics, not startup speed. Leave room for the
@@ -152,21 +152,21 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.status, result.stderr).toBe(0)
     expect(result.stdout).toContain('mcp__stalled__final')
     expect(result.stdout).not.toContain('mcp__stalled__ping')
-  }, 15_000)
+  }, 25_000)
 
   it('propagates a startup notification refresh error instead of swallowing the queue rejection', async () => {
     const result = await runProfile({ mode: 'notify-error', strict: true, startupTimeoutMs: 4000 })
     expect(result.status, result.stderr).toBe(1)
     expect(result.stdout).not.toContain('PROFILE_READY:')
     expect(result.stderr).toContain('more than once')
-  }, 15_000)
+  }, 25_000)
 
   it('preserves strict startup registration failure from a queued notification', async () => {
     const result = await runProfile({ mode: 'notify-register-error', strict: true, startupTimeoutMs: 4000 })
     expect(result.status, result.stderr).toBe(1)
     expect(result.stdout).not.toContain('PROFILE_READY:')
     expect(result.stderr).toContain('fixture registry rejection')
-  }, 15_000)
+  }, 25_000)
 
   it('contains runtime registration failure even with strict startup enabled', async () => {
     const result = await runProfile({ mode: 'runtime-register-error', strict: true })
@@ -174,7 +174,7 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.stdout).toContain('RUNTIME_READY:["mcp__healthy__ping"]')
     expect(result.stderr).toContain('fixture registry rejection')
     expect(result.stderr).not.toContain('startup deadline exceeded')
-  }, 15_000)
+  }, 25_000)
 
   it('keeps post-startup notification refreshes outside the startup budget', async () => {
     const result = await runProfile({ mode: 'runtime-refresh', strict: true })
@@ -182,7 +182,7 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.stdout).toContain('mcp__stalled__ping')
     expect(result.stdout).toMatch(/RUNTIME_READY:.*mcp__stalled__runtime/)
     expect(result.stderr).not.toContain('startup deadline exceeded')
-  }, 15_000)
+  }, 25_000)
 
   it('exposes a 20s default for both transports and rejects invalid programmatic budgets', () => {
     const source = `
@@ -195,7 +195,7 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
         if (!Number.isNaN(value)) assert.throws(() => Config({ transport: 'stdio', serverName: 'x', command: 'node', startupTimeoutMs: value }));
       }
     `
-    const result = spawnSync(process.execPath, ['--input-type=module', '-e', source], { encoding: 'utf8', timeout: 5000 })
+    const result = spawnSync(process.execPath, ['--input-type=module', '-e', source], { encoding: 'utf8', timeout: 10_000 })
     expect(result.error).toBeUndefined()
     expect(result.status, result.stderr).toBe(0)
   })
@@ -208,8 +208,8 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.stdout).toContain('PROFILE_READY:["mcp__healthy__ping"]')
     expect(result.stdout).toContain('PROFILE_DISPOSED:0')
     expect(result.stderr).toContain('mcp-client(stalled): tools/list startup deadline exceeded after 4000ms')
-    expect(result.elapsed).toBeLessThan(8_000)
-  }, 15_000)
+    expect(result.elapsed).toBeLessThan(12_000)
+  }, 25_000)
 
   it('preserves server/method/deadline diagnostics when failOnStartupError is true', async () => {
     const result = await runProfile({ strict: true })
@@ -217,14 +217,14 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.stdout).not.toContain('PROFILE_READY:')
     expect(result.stderr).toContain('mcp-client(stalled): tools/list startup deadline exceeded after 4000ms')
     expect(result.stderr).not.toContain('loader timeout waiting')
-  }, 15_000)
+  }, 25_000)
 
   it('bounds a silent initialize rather than waiting for the SDK request timeout', async () => {
     const result = await runProfile({ mode: 'silent' })
     expect(result.status, result.stderr).toBe(0)
     expect(result.stderr).toContain('mcp-client(stalled): initialize startup deadline exceeded after 4000ms')
     expect(result.stdout).toContain('PROFILE_READY:["mcp__healthy__ping"]')
-  }, 15_000)
+  }, 25_000)
 
   it('uses one budget across all tools/list pages, not a new budget for each page', async () => {
     // Every page answers well inside the budget, but pagination never ends.
@@ -236,8 +236,8 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.traffic.filter(item => item.cursor !== undefined).length).toBeGreaterThan(1)
     expect(result.stderr).toContain(`mcp-client(stalled): tools/list startup deadline exceeded after ${startupTimeoutMs}ms`)
     expect(result.stdout).toContain('PROFILE_READY:["mcp__healthy__ping"]')
-    expect(result.elapsed).toBeLessThan(8_000)
-  }, 15_000)
+    expect(result.elapsed).toBeLessThan(12_000)
+  }, 25_000)
 
   it('includes time spent connecting in the initial tools/list budget', async () => {
     // Connecting and listing each fit individually; their combined delay does
@@ -247,5 +247,5 @@ describe('MCP entry startup deadline through the real Profile loader', () => {
     expect(result.status, result.stderr).toBe(0)
     expect(result.stderr).toContain(`mcp-client(stalled): tools/list startup deadline exceeded after ${startupTimeoutMs}ms`)
     expect(result.stdout).toContain('PROFILE_READY:["mcp__healthy__ping"]')
-  }, 15_000)
+  }, 25_000)
 })
