@@ -5,8 +5,17 @@
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
-  "author": "lingda-ai",
+  "author": "lingdawork",
   "license": "MIT",
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "koffi@3.1.5": true,
+    "node-pty@1.2.0-beta.15": true,
+    "protobufjs@7.6.6": true,
+    "@google/genai@2.21.0": true,
+    "@deepseek-ai/dsh-subprocess-local@0.3.0-rc.3": true
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lingdawork/lingdock.git"
@@ -561,7 +570,7 @@
         }
       ],
       "executableName": "lingdock",
-      "maintainer": "lingda-ai",
+      "maintainer": "lingdawork",
       "icon": "build/app-icon.png",
       "category": "Utility",
       "artifactName": "lingdock-linux-${arch}-${version}.${ext}"
