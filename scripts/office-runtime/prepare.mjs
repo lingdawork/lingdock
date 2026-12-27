@@ -2,8 +2,8 @@
  * Lock provenance and deployment contract: docs/office-runtime.md.
  */
 import { createHash } from 'node:crypto'
-import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { chmod, cp, mkdir, mkdtemp, readdir, readFile, realpath, rename, rm, stat, unlink, writeFile } from 'node:fs/promises'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { unzipSync } from 'fflate'
 import { x as extractTar } from 'tar'
@@ -113,6 +113,43 @@ async function stripUnusedPythonPayload(dependencies, pythonLib, sitePackages) {
   }
 }
 
+/**
+ * python-build-standalone ships the Linux terminfo database as terminal aliases
+ * (hundreds of relative symlinks). The signed runtime manifest only allows the
+ * explicitly listed core Python aliases, so replace terminfo links with regular
+ * files. The database stays functional and no symlink escapes the payload.
+ */
+export async function materializeTerminfoSymlinks(dependencies) {
+  const pythonRoot = join(dependencies, 'python')
+  const terminfo = join(pythonRoot, 'share', 'terminfo')
+  const visit = async (directory) => {
+    let entries
+    try {
+      entries = await readdir(directory, { withFileTypes: true })
+    } catch (error) {
+      if (error.code === 'ENOENT') return
+      throw error
+    }
+    for (const entry of entries) {
+      const path = join(directory, entry.name)
+      if (entry.isDirectory()) {
+        await visit(path)
+      } else if (entry.isSymbolicLink()) {
+        const target = await realpath(path)
+        const rel = relative(pythonRoot, target)
+        if (rel.startsWith('..' + sep) || isAbsolute(rel)) throw new Error(`Office runtime: terminfo symlink escaped Python payload: ${path}`)
+        const info = await stat(target)
+        if (!info.isFile()) throw new Error(`Office runtime: terminfo symlink is not a file: ${path}`)
+        const bytes = await readFile(target)
+        await unlink(path)
+        await writeFile(path, bytes)
+        await chmod(path, info.mode & 0o777)
+      }
+    }
+  }
+  await visit(terminfo)
+}
+
 /** Always assemble this build's payload. Keep only verified downloads as cache. */
 export async function prepareOfficeRuntime({ target = officeTarget(), output = join(project, '.build/office-runtime'), cache = join(project, '.build/office-downloads') } = {}) {
   const artifact = lock.targets[target]
@@ -136,6 +173,7 @@ export async function prepareOfficeRuntime({ target = officeTarget(), output = j
       await unpackWheel(await downloadAsset(wheel.url, wheel.sha256, cache), sitePackages)
     }
     await stripUnusedPythonPayload(dependencies, pythonLib, sitePackages)
+    if (!windows) await materializeTerminfoSymlinks(dependencies)
     const manifest = {
       desktopVersion: version,
       ...officeRuntimeIdentity(target),

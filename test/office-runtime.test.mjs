@@ -1,12 +1,12 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { copyFile, lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { officeTarget, officeRuntimeIdentity, downloadAsset, unpackWheel, prepareOfficeRuntime } from '../scripts/office-runtime/prepare.mjs'
+import { officeTarget, officeRuntimeIdentity, downloadAsset, unpackWheel, prepareOfficeRuntime, materializeTerminfoSymlinks } from '../scripts/office-runtime/prepare.mjs'
 import { officeCliAttempts, officeCliCommand, officeCliTimedOut, officeCliTimeoutMs, officePreviewFontArgs, officePreviewFontFallbacks, runOfficeCli } from '../scripts/office-runtime/prepare-templates.mjs'
 import { zipSync, unzipSync, strToU8 } from 'fflate'
 import { electronExecutable } from '../scripts/verify/electron-node-loader.mjs'
@@ -82,6 +82,21 @@ describe('Office runtime assembly', () => {
     })
     expect(stdout).toContain('Packaged Office authoring, structure checks and DOCX/PPTX/XLSX PDF conversion passed')
   }, 190_000)
+
+  it('materializes terminfo aliases while keeping core Python aliases untouched', async () => {
+    const dependencies = await temporary()
+    const python = join(dependencies, 'python')
+    const terminfo = join(python, 'share', 'terminfo', 'x')
+    await mkdir(terminfo, { recursive: true })
+    await mkdir(join(python, 'bin'), { recursive: true })
+    await writeFile(join(terminfo, 'real'), 'terminfo-bytes')
+    await symlink('real', join(terminfo, 'alias'))
+    await symlink('python3.12', join(python, 'bin', 'python3'))
+    await materializeTerminfoSymlinks(dependencies)
+    expect((await lstat(join(terminfo, 'alias'))).isFile()).toBe(true)
+    expect(await readFile(join(terminfo, 'alias'), 'utf8')).toBe('terminfo-bytes')
+    expect((await lstat(join(python, 'bin', 'python3'))).isSymbolicLink()).toBe(true)
+  })
 
   it('selects all supported native targets and rejects cross-platform substitutions', () => {
     expect(officeTarget('linux', 'x64')).toBe('linux-x64')
