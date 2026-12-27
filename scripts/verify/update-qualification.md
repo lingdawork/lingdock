@@ -1,6 +1,6 @@
 # 更新下载手动验证
 
-锁定接口为 electron-updater 6.8.9、builder-util-runtime 9.7.0、Electron 44.7.0。生产更新通过局部 executor 使用 Chromium transport；60 秒静默期限从创建请求开始，响应 headers 和每个 data chunk 刷新。它不是完整下载的总时限。Electron 的 request writable close 可先于 headers，响应 close/end/error、取消及 abort 才结束相应监控。9.7.0 的 full-download 未连接 onCancel，适配层同步关联该请求的取消令牌并在完成时解绑；不修改下载同意、版本绑定、历史安装或回滚策略。
+锁定接口为 electron-updater 6.8.9、builder-util-runtime 9.7.0、Electron 44.11.5。生产更新通过局部 executor 使用 Chromium transport；60 秒静默期限从创建请求开始，响应 headers 和每个 data chunk 刷新。它不是完整下载的总时限。Electron 的 request writable close 可先于 headers，响应 close/end/error、取消及 abort 才结束相应监控。9.7.0 的 full-download 未连接 onCancel，适配层同步关联该请求的取消令牌并在完成时解绑；不修改下载同意、版本绑定、历史安装或回滚策略。
 
 在已准备好仓库依赖和 Electron binary 的环境运行；脚本不会安装依赖、下载 Electron、修改用户 Profile、运行安装器或发布。仅在 loopback 服务下载测试材料，所有 Electron userData、下载缓存均在本次独立目录。脚本退出后清理 runtime，保留 result.json、process.json、failure.txt（失败时）和编译 fixture，目录为 .build/update-qualification/<mode>-<random>。
 
